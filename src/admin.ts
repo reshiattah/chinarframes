@@ -146,7 +146,10 @@ const DEFAULT_PASSWORD = 'admin123';
 
 // ─── Security Helpers ───
 
-// Simple hash for password (SHA-256 via Web Crypto)
+/**
+ * SHA-256 Hashing Algorithm using Web Crypto API.
+ * Securely hashes passwords with a static salt to prevent plain-text discovery.
+ */
 async function hashPassword(pw: string): Promise<string> {
     const encoder = new TextEncoder();
     const data = encoder.encode(pw + 'cf_salt_2025');
@@ -155,7 +158,10 @@ async function hashPassword(pw: string): Promise<string> {
     return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-// XSS sanitizer for admin inputs
+/**
+ * XSS Sanitizer.
+ * Escapes potentially dangerous characters in user input before storage or rendering.
+ */
 function sanitizeInput(str: string): string {
     const div = document.createElement('div');
     div.appendChild(document.createTextNode(str));

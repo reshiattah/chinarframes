@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
     content="Chinar Frames — The New Cinema. Premium cinematic presets, LUTs, overlays, and professional color grading services." />
   <meta name="theme-color" content="#D4AF37" />
@@ -14,7 +14,22 @@
     content="Premium cinematic presets, LUTs, and professional color grading by Chinar Frames." />
   <meta property="og:type" content="website" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Chinar Frames",
+    "url": "https://chinarframes.vercel.app",
+    "logo": "https://chinarframes.vercel.app/favicon.svg",
+    "description": "Chinar Frames — The New Cinema. Premium cinematic presets, LUTs, and professional color grading services.",
+    "sameAs": [
+      "https://instagram.com/chinarframes",
+      "https://youtube.com/@chinarframes"
+    ]
+  }
+  </script>
+
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,9 +65,13 @@
 
   </section>
 
+  <footer>
+    <div class="container text-center" style="margin-top:-5rem;position:relative;z-index:2">
+      <p>&copy; <span class="copyright-year">2025</span> Chinar Frames. The New Cinema.</p>
+    </div>
+  </footer>
+
   <script type="module" src="/src/main.ts"></script>
 </body>
 
 </html>
-
-

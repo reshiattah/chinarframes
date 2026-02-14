@@ -8,7 +8,7 @@
         content="Shop premium cinematic presets, LUTs, overlays and editing tools. Elevate your workflow with Chinar Frames." />
     <meta name="theme-color" content="#D4AF37" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="/src/style.css">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<title>Shop | Chinar Frames</title>
+    <title>cinematic presets, luts & overlays shop | chinar frames</title>
 </head>
 
 <body>
@@ -34,22 +34,22 @@
     <!-- Hero -->
     <div class="page-hero container">
         <h1>premium <span class="text-gold">creator tools</span></h1>
-        <p class="lead">Elevate your workflow with professional assets used by top creators.</p>
+        <p class="lead">elevate your workflow with professional assets used by top filmmakers.</p>
     </div>
 
     <!-- Filters -->
     <div class="container filter-bar" role="group" aria-label="Product filters">
-        <button class="btn btn-primary" id="filter-all">All</button>
-        <button class="btn" id="filter-presets">Presets</button>
-        <button class="btn" id="filter-luts">LUTs</button>
-        <button class="btn" id="filter-overlays">Overlays</button>
+        <button class="btn btn-primary" data-filter="all">all</button>
+        <button class="btn" data-filter="presets">presets</button>
+        <button class="btn" data-filter="luts">luts</button>
+        <button class="btn" data-filter="overlays">overlays</button>
     </div>
 
     <!-- Product Grid -->
     <section class="container section" style="padding-top:0">
         <div class="grid-auto">
 
-            <article class="product-card">
+            <article class="product-card" data-category="luts">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=2670&auto=format&fit=crop"
                         alt="Cinematic Master LUTs pack preview" loading="lazy">
@@ -58,31 +58,33 @@
                         SELLER</span>
                 </div>
                 <div class="product-info">
-                    <h3>Cinematic Master LUTs</h3>
+                    <h3>cinematic master luts</h3>
                     <p style="font-size:.9rem;color:rgba(255,255,255,.5)">Complete pack for Log & Rec.709 footage.</p>
                     <div class="flex justify-between items-center mt-2">
                         <span class="price">$39.99</span>
-                        <button class="btn" style="padding:.5rem 1rem;font-size:.75rem">Add to Cart</button>
+                        <button class="btn buy-product-btn" data-price="39.99" data-name="Cinematic Master LUTs"
+                            style="padding:.5rem 1rem;font-size:.75rem">Buy Now</button>
                     </div>
                 </div>
             </article>
 
-            <article class="product-card">
+            <article class="product-card" data-category="presets">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1575936123452-b67c3203c357?q=80&w=2670&auto=format&fit=crop"
                         alt="Moody Travel Presets pack preview" loading="lazy">
                 </div>
                 <div class="product-info">
-                    <h3>Moody Travel Presets</h3>
+                    <h3>moody travel presets</h3>
                     <p style="font-size:.9rem;color:rgba(255,255,255,.5)">10 Mobile + Desktop Presets for travel.</p>
                     <div class="flex justify-between items-center mt-2">
                         <span class="price">$24.99</span>
-                        <button class="btn" style="padding:.5rem 1rem;font-size:.75rem">Add to Cart</button>
+                        <button class="btn buy-product-btn" data-price="24.99" data-name="Moody Travel Presets"
+                            style="padding:.5rem 1rem;font-size:.75rem">Buy Now</button>
                     </div>
                 </div>
             </article>
 
-            <article class="product-card">
+            <article class="product-card" data-category="overlays">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2670&auto=format&fit=crop"
                         alt="35mm Film Grain 4K overlay preview" loading="lazy">
@@ -92,57 +94,62 @@
                     <p style="font-size:.9rem;color:rgba(255,255,255,.5)">Real scanned film grain overlays.</p>
                     <div class="flex justify-between items-center mt-2">
                         <span class="price">$19.99</span>
-                        <button class="btn" style="padding:.5rem 1rem;font-size:.75rem">Add to Cart</button>
+                        <button class="btn buy-product-btn" data-price="19.99" data-name="35mm Film Grain 4K"
+                            style="padding:.5rem 1rem;font-size:.75rem">Buy Now</button>
                     </div>
                 </div>
             </article>
 
-            <article class="product-card">
+            <article class="product-card" data-category="presets">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2564&auto=format&fit=crop"
                         alt="Portrait Retouch Toolkit preview" loading="lazy">
                 </div>
                 <div class="product-info">
-                    <h3>Portrait Retouch Toolkit</h3>
+                    <h3>portrait retouch toolkit</h3>
                     <p style="font-size:.9rem;color:rgba(255,255,255,.5)">Brushes and presets for skin.</p>
                     <div class="flex justify-between items-center mt-2">
                         <span class="price">$29.99</span>
-                        <button class="btn" style="padding:.5rem 1rem;font-size:.75rem">Add to Cart</button>
+                        <button class="btn buy-product-btn" data-price="29.99" data-name="Portrait Retouch Toolkit"
+                            style="padding:.5rem 1rem;font-size:.75rem">Buy Now</button>
                     </div>
                 </div>
             </article>
 
-            <article class="product-card">
+            <article class="product-card" data-category="presets">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1542646675-53c82e6d97a5?q=80&w=2670&auto=format&fit=crop"
                         alt="Street Vibes Pack preview" loading="lazy">
                 </div>
                 <div class="product-info">
-                    <h3>Street Vibes Pack</h3>
+                    <h3>street vibes pack</h3>
                     <p style="font-size:.9rem;color:rgba(255,255,255,.5)">Urban moody presets for city shots.</p>
                     <div class="flex justify-between items-center mt-2">
                         <span class="price">$24.99</span>
-                        <button class="btn" style="padding:.5rem 1rem;font-size:.75rem">Add to Cart</button>
+                        <button class="btn buy-product-btn" data-price="24.99" data-name="Street Vibes Pack"
+                            style="padding:.5rem 1rem;font-size:.75rem">Buy Now</button>
                     </div>
                 </div>
             </article>
 
             <!-- Ultimate Bundle Card -->
-            <article class="product-card" style="border:2px solid var(--gold);box-shadow:0 0 30px rgba(212,175,55,.12)">
+            <article class="product-card" data-category="presets"
+                style="border:2px solid var(--gold);box-shadow:0 0 50px rgba(212,175,55,.15)">
                 <div class="product-image"
-                    style="background:linear-gradient(135deg,#0a0a0a,#1a1a0f);display:flex;align-items:center;justify-content:center">
-                    <h3 class="text-gold" style="font-size:2rem;text-align:center">ULTIMATE<br>BUNDLE</h3>
+                    style="background:rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center">
+                    <h3 class="text-gold" style="font-size:2rem;text-align:center">ultimate<br>bundle</h3>
                 </div>
                 <div class="product-info">
-                    <h3 class="text-gold">The Creator Toolkit</h3>
-                    <p style="font-size:.9rem;color:rgba(255,255,255,.5)">Get EVERYTHING in the store.</p>
+                    <h3 class="text-gold">the creator toolkit</h3>
+                    <p style="font-size:.9rem;color:rgba(255,255,255,.5)">get everything in the store.</p>
                     <div class="flex justify-between items-center mt-2">
                         <div>
                             <span style="text-decoration:line-through;color:#555;font-size:.85rem">$500</span>
                             <span class="price" style="display:inline;margin-left:.5rem">$99.00</span>
                         </div>
-                        <a href="bundle.html" class="btn btn-primary" style="padding:.5rem 1rem;font-size:.75rem">View
-                            Deal</a>
+                        <a href="bundle.html?product=bundle" class="btn btn-primary"
+                            style="padding:.5rem 1rem;font-size:.75rem">view
+                            deal</a>
                     </div>
                 </div>
             </article>
@@ -152,7 +159,7 @@
 
     <footer>
         <div class="container text-center">
-            <p>&copy; 2025 Chinar Frames. The New Cinema.</p>
+            <p>&copy; <span class="copyright-year">2025</span> Chinar Frames. The New Cinema.</p>
         </div>
     </footer>
 
@@ -160,4 +167,3 @@
 </body>
 
 </html>
-

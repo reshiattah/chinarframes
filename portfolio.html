@@ -8,7 +8,7 @@
         content="Explore the cinematic portfolio of Chinar Frames — portraits, landscapes, street photography, and editorial work." />
     <meta name="theme-color" content="#D4AF37" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="/src/style.css">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<title>Portfolio | Chinar Frames</title>
+    <title>professional cinematic portfolio | chinar frames</title>
 </head>
 
 <body>
@@ -33,79 +33,99 @@
 
     <!-- Hero -->
     <div class="page-hero container">
-        <h1>Visual <span class="text-gold">Legacy</span></h1>
-        <p class="lead">A curated selection of our finest cinematic work.</p>
+        <h1>visual <span class="text-gold">legacy</span></h1>
+        <p class="lead">our finest cinematic work.</p>
     </div>
 
     <!-- Filters -->
     <div class="container filter-bar" role="group" aria-label="Portfolio filters">
-        <button class="btn btn-primary">All</button>
-        <button class="btn">Portrait</button>
-        <button class="btn">Landscape</button>
-        <button class="btn">Street</button>
-        <button class="btn">Commercial</button>
+        <button class="btn btn-primary" data-filter="all">all</button>
+        <button class="btn" data-filter="portrait">portrait</button>
+        <button class="btn" data-filter="landscape">landscape</button>
+        <button class="btn" data-filter="street">street</button>
+        <button class="btn" data-filter="commercial">commercial</button>
     </div>
 
     <!-- Gallery Grid -->
     <div class="container gallery-grid mb-4">
 
         <!-- Item 1 (Portrait) -->
-        <div class="gallery-item" style="grid-row: span 2;">
-            <img src="https://images.unsplash.com/photo-1549488497-6a5676ee5218?q=80&w=2670&auto=format&fit=crop"
+        <div class="gallery-item" data-category="portrait">
+            <img src="https://images.unsplash.com/photo-1549032305-e816fabf3dd3?q=80&w=2670&auto=format&fit=crop"
                 alt="Golden Hour portrait photography by Chinar Frames" loading="lazy">
             <div class="gallery-item-overlay">
-                <h3 class="text-gold">Golden Hour</h3>
-                <p>Portrait Retouch</p>
+                <h3 class="text-gold">golden hour</h3>
+                <p>portrait retouch</p>
             </div>
         </div>
 
         <!-- Item 2 (Landscape) -->
-        <div class="gallery-item">
+        <div class="gallery-item" data-category="landscape">
             <img src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&w=2574&auto=format&fit=crop"
                 alt="Moody mountain landscape cinematic edit" loading="lazy">
             <div class="gallery-item-overlay">
-                <h3 class="text-gold">Moody Peaks</h3>
-                <p>Landscape Edit</p>
+                <h3 class="text-gold">moody peaks</h3>
+                <p>landscape edit</p>
             </div>
         </div>
 
         <!-- Item 3 (Street) -->
-        <div class="gallery-item">
+        <div class="gallery-item" data-category="street">
             <img src="https://images.unsplash.com/photo-1542646675-53c82e6d97a5?q=80&w=2670&auto=format&fit=crop"
                 alt="Neon rain street photography cinematic grade" loading="lazy">
             <div class="gallery-item-overlay">
-                <h3 class="text-gold">Neon Rain</h3>
-                <p>Street Photography</p>
+                <h3 class="text-gold">neon rain</h3>
+                <p>street photography</p>
             </div>
         </div>
 
-        <!-- Item 4 (Editorial) -->
-        <div class="gallery-item" style="grid-row: span 2;">
+        <!-- Item 4 (Portrait) -->
+        <div class="gallery-item" data-category="portrait">
             <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2564&auto=format&fit=crop"
                 alt="Vogue style editorial portrait retouch" loading="lazy">
             <div class="gallery-item-overlay">
-                <h3 class="text-gold">Vogue Style</h3>
-                <p>Editorial Retouch</p>
+                <h3 class="text-gold">vogue style</h3>
+                <p>editorial retouch</p>
             </div>
         </div>
 
-        <!-- Item 5 (Wedding) -->
-        <div class="gallery-item">
+        <!-- Item 5 (Commercial) -->
+        <div class="gallery-item" data-category="commercial">
             <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=2538&auto=format&fit=crop"
                 alt="Eternal vows wedding photography color correction" loading="lazy">
             <div class="gallery-item-overlay">
-                <h3 class="text-gold">Eternal Vows</h3>
-                <p>Wedding Correction</p>
+                <h3 class="text-gold">eternal vows</h3>
+                <p>wedding correction</p>
             </div>
         </div>
 
-        <!-- Item 6 (Travel) -->
-        <div class="gallery-item">
+        <!-- Item 6 (Landscape) -->
+        <div class="gallery-item" data-category="landscape">
             <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?q=80&w=2658&auto=format&fit=crop"
                 alt="Wanderlust travel photography color grading" loading="lazy">
             <div class="gallery-item-overlay">
-                <h3 class="text-gold">Wanderlust</h3>
-                <p>Travel Grading</p>
+                <h3 class="text-gold">wanderlust</h3>
+                <p>travel grading</p>
+            </div>
+        </div>
+
+        <!-- Item 7 (Street) -->
+        <div class="gallery-item" data-category="street">
+            <img src="https://images.unsplash.com/photo-1496450681664-3df85efbd29f?q=80&w=2670&auto=format&fit=crop"
+                alt="Neon night street cinematic view" loading="lazy">
+            <div class="gallery-item-overlay">
+                <h3 class="text-gold">neon night</h3>
+                <p>street view</p>
+            </div>
+        </div>
+
+        <!-- Item 8 (Commercial) -->
+        <div class="gallery-item" data-category="commercial">
+            <img src="https://images.unsplash.com/photo-1509233725247-49e657c54213?q=80&w=2549&auto=format&fit=crop"
+                alt="Desert gold landscape commercial edit" loading="lazy">
+            <div class="gallery-item-overlay">
+                <h3 class="text-gold">desert gold</h3>
+                <p>commercial edit</p>
             </div>
         </div>
 
@@ -113,7 +133,7 @@
 
     <footer>
         <div class="container text-center">
-            <p>&copy; 2025 Chinar Frames. The New Cinema.</p>
+            <p>&copy; <span class="copyright-year">2025</span> Chinar Frames. The New Cinema.</p>
         </div>
     </footer>
 
@@ -121,4 +141,3 @@
 </body>
 
 </html>
-

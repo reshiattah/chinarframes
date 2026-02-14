@@ -8,7 +8,7 @@
         content="Get the Ultimate Creator Toolkit by Chinar Frames — 50+ presets, 20+ LUTs, 4K overlays, and more at 80% off." />
     <meta name="theme-color" content="#D4AF37" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="/src/style.css">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<title>Ultimate Bundle | Chinar Frames</title>
+    <title>ultimate creator bundle - 50+ presets & luts | chinar frames</title>
 </head>
 
 <body>
@@ -31,35 +31,56 @@
         <a href="contact.html">Contact</a>
     </nav>
 
-    <!-- Netflix Style Hero -->
     <section class="netflix-hero">
-        <div class="container" style="width:100%">
-            <div style="max-width:650px">
+        <div class="container overflow-hidden">
+            <div class="fade-in-up">
                 <span class="text-gold"
-                    style="font-weight:700;letter-spacing:2px;font-size:.9rem;display:block;margin-bottom:1rem">LIMITED
-                    TIME OFFER</span>
-                <h1 style="font-size:clamp(3rem,6vw,5rem)">The Ultimate<br>Creator Toolkit</h1>
+                    style="font-weight:700;letter-spacing:2px;font-size:.9rem;display:block;margin-bottom:1rem">limited
+                    time offer</span>
+                <h1>the ultimate<br>creator toolkit</h1>
                 <p class="lead" style="color:#ddd;margin-bottom:2.5rem">Everything you need to create cinematic
                     masterpieces. All our presets, LUTs, overlays, and editing guides in one massive collection.</p>
 
-                <div class="flex items-center gap-2 mb-3">
-                    <button class="btn btn-glow" style="padding:1.2rem 3rem">Get Full Access</button>
-                    <a href="#details"
-                        style="text-transform:uppercase;letter-spacing:1px;font-weight:600;font-size:.9rem;margin-left:1rem">Explore
-                        ↓</a>
-                </div>
-                <p style="font-size:.85rem;color:rgba(255,255,255,.5)">Instant Download • Lifetime Updates</p>
+                <p style="font-size:.85rem;color:rgba(255,255,255,.5);text-align:center">Instant Download • Lifetime
+                    Updates</p>
+
             </div>
         </div>
     </section>
 
-    <!-- Bundle Details -->
-    <section id="details" class="section container">
+    <!-- Who is this for? section moved up -->
+    <section class="section container">
+        <div class="section-title">
+            <h2>who is this for?</h2>
+        </div>
+
+        <div class="grid-3">
+            <div class="card-3d fade-in-up">
+                <h3 class="text-gold">photographers</h3>
+                <p class="text-muted">Speed up your workflow and achieve consistent, premium edits across entire shoots.
+                </p>
+            </div>
+            <div class="card-3d fade-in-up delay-1">
+                <h3 class="text-gold">filmmakers</h3>
+                <p class="text-muted">Give your videos that expensive "film look" instantly with our custom LUTs.</p>
+            </div>
+            <div class="card-3d fade-in-up delay-2">
+                <h3 class="text-gold">influencers</h3>
+                <p class="text-muted">Create a cohesive, stunning aesthetic for your feed that stops the scroll.</p>
+            </div>
+        </div>
+    </section>
+
+    <div style="height: 4rem;"></div>
+
+
+    <!-- Bundle Details & Pricing -->
+    <section id="details" class="section container" style="border-top:1px solid rgba(255,255,255,.05)">
         <div class="grid-2" style="align-items:center">
 
             <div class="fade-in-up">
-                <h2 class="mb-2">What's <span class="text-gold">Inside?</span></h2>
-                <p class="text-muted mb-3">Over $500 worth of premium assets.</p>
+                <h2 class="mb-2">what's <span class="text-gold">inside?</span></h2>
+                <p class="text-muted mb-3">Over $1500 worth of premium assets.</p>
 
                 <ul class="feature-list" style="margin-top:2rem" role="list">
                     <li><span class="text-gold mr-2">✓</span> 50+ Cinematic Lightroom Presets</li>
@@ -72,48 +93,26 @@
             </div>
 
             <div class="price-box text-center fade-in-up delay-2">
-                <h3 class="text-gold mb-1">All-In-One Pass</h3>
+                <h3 class="text-gold mb-1">all-in-one pass</h3>
                 <p class="text-muted mb-3" style="font-size:.9rem">One time payment. Forever yours.</p>
 
                 <div class="mb-3">
-                    <span style="font-size:1.5rem;text-decoration:line-through;color:#666">$497</span>
+                    <span style="font-size:1.5rem;text-decoration:line-through;color:#666">$500</span>
                     <br>
                     <span class="text-white" style="font-size:4.5rem;font-weight:700;line-height:1">$99</span>
                 </div>
 
-                <button class="btn btn-primary" style="width:100%;margin-bottom:1rem">Buy Now & Save 80%</button>
+                <button id="buy-bundle-btn" class="btn btn-primary" style="width:100%;margin-bottom:1rem">buy now & save
+                    80%</button>
                 <p style="font-size:.75rem;color:#666">Secure Checkout via Stripe</p>
             </div>
 
         </div>
     </section>
 
-    <!-- Content Grid -->
-    <section class="section container" style="border-top:1px solid rgba(255,255,255,.1)">
-        <div class="section-title">
-            <h2>Who is this for?</h2>
-        </div>
-
-        <div class="grid-3">
-            <div class="card-3d fade-in-up">
-                <h3 class="text-gold">Photographers</h3>
-                <p class="text-muted">Speed up your workflow and achieve consistent, premium edits across entire shoots.
-                </p>
-            </div>
-            <div class="card-3d fade-in-up delay-1">
-                <h3 class="text-gold">Filmmakers</h3>
-                <p class="text-muted">Give your videos that expensive "film look" instantly with our custom LUTs.</p>
-            </div>
-            <div class="card-3d fade-in-up delay-2">
-                <h3 class="text-gold">Influencers</h3>
-                <p class="text-muted">Create a cohesive, stunning aesthetic for your feed that stops the scroll.</p>
-            </div>
-        </div>
-    </section>
-
     <footer>
         <div class="container text-center">
-            <p>&copy; 2025 Chinar Frames. The New Cinema.</p>
+            <p>&copy; <span class="copyright-year">2025</span> Chinar Frames. The New Cinema.</p>
         </div>
     </footer>
 
@@ -121,5 +120,3 @@
 </body>
 
 </html>
-
-

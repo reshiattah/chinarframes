@@ -5,10 +5,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description"
-        content="Professional photo retouching and video color grading services by Chinar Frames. Fast turnaround, cinematic results." />
+        content="Chinar Frames offers expert photo retouching and cinematic video color grading. Affordable packages for weddings, reels, and commercial projects with fast delivery." />
     <meta name="theme-color" content="#D4AF37" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Photo Retouching & Video Color Grading",
+      "provider": {
+        "@type": "Organization",
+        "name": "Chinar Frames"
+      },
+      "description": "Professional photo retouching and cinematic video color grading services for creators and filmmakers."
+    }
+    </script>
+
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +29,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="/src/style.css">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<title>Services | Chinar Frames</title>
+    <title>professional photo retouching & video color grading | chinar frames</title>
 </head>
 
 <body>
@@ -33,8 +46,8 @@
 
     <!-- Hero -->
     <div class="page-hero container">
-        <h1>Professional <span class="text-gold">Grading</span></h1>
-        <p class="lead">From raw footage to cinematic masterpiece. High-end color grading and retouching services.</p>
+        <h1>professional photo retouching & video color grading <span class="text-gold">services</span></h1>
+        <p class="lead">raw footage to cinematic masterpiece. color grading and retouching services.</p>
     </div>
 
     <main class="container mb-4">
@@ -44,21 +57,21 @@
             <div class="grid-2" style="align-items:center;">
                 <div class="card-3d fade-in-up">
                     <div class="before-after">
-                        <img src="https://images.unsplash.com/photo-1549488497-6a5676ee5218?q=80&w=2670&auto=format&fit=crop"
-                            alt="Before and after color grading example by Chinar Frames" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=2670&auto=format&fit=crop"
+                            alt="wedding photo retouched with cinematic grading by chinar frames" loading="lazy">
                         <span class="ba-label">AFTER GRADE</span>
                     </div>
                 </div>
 
                 <div class="fade-in-up delay-2">
-                    <h2>Photo <span class="text-gold">Retouching</span></h2>
-                    <p class="text-muted mb-3">Whether it's wedding photos, portraits, or commercial shots, we bring
-                        out the best in every frame. Fast turnaround, professional results.</p>
+                    <h2>photo retouching <span class="text-gold">packages</span></h2>
+                    <p class="text-muted mb-3">whether it's wedding photos, portraits, or commercial shots, we bring
+                        out the best in every frame. fast turnaround, professional results.</p>
 
                     <div class="grid-auto gap-2">
                         <div class="price-card">
                             <div class="flex justify-between items-center mb-1">
-                                <h3>Standard</h3>
+                                <h3>standard</h3>
                                 <span class="text-gold"
                                     style="font-weight:700;font-size:1.2rem">$5<small>/photo</small></span>
                             </div>
@@ -67,7 +80,7 @@
 
                         <div class="price-card" style="border-color:var(--gold)">
                             <div class="flex justify-between items-center mb-1">
-                                <h3>Premium</h3>
+                                <h3>premium</h3>
                                 <span class="text-gold"
                                     style="font-weight:700;font-size:1.2rem">$15<small>/photo</small></span>
                             </div>
@@ -75,7 +88,8 @@
                         </div>
                     </div>
 
-                    <a href="contact.html" class="btn btn-primary mt-3">Book Service</a>
+                    <!-- <a href="contact.html" class="btn btn-primary mt-3">Book Service</a> -->
+                    <button id="book-photo-btn" class="btn btn-primary mt-3">Book Now ($15)</button>
                 </div>
             </div>
         </section>
@@ -84,46 +98,85 @@
         <section class="section" id="video-grading">
             <div class="grid-2" style="align-items:center; direction:rtl">
 
-                <div class="card-3d fade-in-up delay-3" style="direction:ltr">
-                    <div
-                        style="width:100%;height:350px;background:#000;display:flex;align-items:center;justify-content:center;border-radius:8px">
-                        <span class="text-gold" style="font-size:3rem" role="img" aria-label="Play video">▶</span>
-                    </div>
+                <div class="card-3d fade-in-up delay-3"
+                    style="direction:ltr; padding:0; overflow:hidden; display:flex; justify-content:center; background:rgba(0,0,0,.4); margin:0 auto; width: 100%; aspect-ratio: 16/9;">
+                    <div id="yt-player"></div>
                 </div>
 
                 <div class="fade-in-up" style="direction:ltr">
-                    <h2>Video <span class="text-gold">Color Grading</span></h2>
-                    <p class="text-muted mb-3">Transform flat Log footage into vibrant, cinematic visuals. We work with
-                        Premiere Pro & DaVinci Resolve to deliver Netflix-ready color.</p>
+                    <h2>video color grading <span class="text-gold">packages</span></h2>
+                    <p class="text-muted mb-3">transform flat log footage into vibrant, cinematic visuals. we work with
+                        premiere pro & davinci resolve to deliver netflix-ready color.</p>
 
                     <ul class="text-muted mb-3" style="line-height:2" role="list">
-                        <li>✓ Shot Matching & Balancing</li>
-                        <li>✓ Film Emulation (Kodak/Fuji)</li>
-                        <li>✓ Skin Tone Protection</li>
+                        <li>✓ shot matching & balancing</li>
+                        <li>✓ film emulation (kodak/fuji)</li>
+                        <li>✓ skin tone protection</li>
                     </ul>
 
                     <div class="flex gap-2">
                         <div class="price-card text-center" style="flex:1">
-                            <h4>Reels</h4>
+                            <h4>reels</h4>
                             <span class="text-gold" style="font-size:1.4rem;font-weight:700">$50</span>
                         </div>
                         <div class="price-card text-center" style="flex:1">
-                            <h4>Wedding</h4>
+                            <h4>wedding</h4>
                             <span class="text-gold" style="font-size:1.4rem;font-weight:700">$200+</span>
                         </div>
                     </div>
 
-                    <a href="contact.html" class="btn btn-primary mt-3">Inquire Now</a>
+                    <!-- <a href="contact.html" class="btn btn-primary mt-3">Inquire Now</a> -->
+                    <button id="book-video-btn" class="btn btn-primary mt-3">Book Now ($50)</button>
                 </div>
 
             </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="section" id="why-choose-us">
+            <div class="section-title">
+                <h2>why choose <span class="text-gold">chinar frames</span></h2>
+                <p class="text-muted">premium cinematic results for every creator.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card-3d fade-in-up">
+                    <h3 class="text-gold">expert colorists</h3>
+                    <p class="text-muted">specializing in davinci resolve color grading and professional photo editing
+                        for a netflix-style look.</p>
+                </div>
+                <div class="card-3d fade-in-up delay-1">
+                    <h3 class="text-gold">fast delivery</h3>
+                    <p class="text-muted">we understand the pace of content creation. get your cinematic edits back with
+                        industry-leading turnaround times.</p>
+                </div>
+                <div class="card-3d fade-in-up delay-2">
+                    <h3 class="text-gold">global scale</h3>
+                    <p class="text-muted">serving creators globally with affordable photo retouching packages and
+                        premium video color grading services.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio & Case Studies CTA -->
+        <section class="section text-center" id="portfolio-cta">
+            <h2 class="mb-2">portfolio & <span class="text-gold">case studies</span></h2>
+            <p class="text-muted mb-3">see how we transform flat log footage and raw shots into visual legacy.</p>
+            <a href="portfolio.html" class="btn btn-primary">explore portfolio</a>
+        </section>
+
+        <!-- Final Contact CTA -->
+        <section class="section text-center" id="contact-us">
+            <h2 class="mb-2">ready to start? <span class="text-gold">contact us</span></h2>
+            <p class="text-muted mb-3">get a custom quote for your wedding photo editing or commercial video project.
+            </p>
+            <a href="contact.html" class="btn btn-primary">get in touch</a>
         </section>
 
     </main>
 
     <footer>
         <div class="container text-center">
-            <p>&copy; 2025 Chinar Frames. The New Cinema.</p>
+            <p>&copy; <span class="copyright-year">2025</span> Chinar Frames. The New Cinema.</p>
         </div>
     </footer>
 
@@ -131,5 +184,3 @@
 </body>
 
 </html>
-
-
