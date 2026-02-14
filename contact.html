@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Contact Chinar Frames for color grading, retouching services, and collaborations. Reach us via email, WhatsApp, or social media." />
+    <meta name="theme-color" content="#D4AF37" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+    <title>Contact | Chinar Frames</title>
+</head>
+
+<body>
+
+    <!-- Pill Nav -->
+    <nav class="pill-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="bundle.html">Bundle</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+
+    <!-- Hero -->
+    <div class="page-hero container">
+        <h1>let's create <span class="text-gold">magic</span></h1>
+        <p class="lead">Have a project? We'd love to hear from you.</p>
+    </div>
+
+    <section class="section container">
+        <div class="grid-2 gap-4" style="align-items:start">
+
+            <!-- Contact Info -->
+            <div class="fade-in-up">
+                <h2 class="mb-2">Get In Touch</h2>
+                <div class="mb-3">
+                    <h3 class="text-gold" style="font-size:1.1rem;margin-bottom:.5rem">Email</h3>
+                    <a href="mailto:crecode1@gmail.com" class="contact-link">crecode1@gmail.com</a>
+                </div>
+                <div class="mb-3">
+                    <h3 class="text-gold" style="font-size:1.1rem;margin-bottom:.5rem">WhatsApp</h3>
+                    <p class="text-muted mb-1">+91 7006604612</p>
+                    <a href="https://wa.me/917006604612?text=Hey%20Chinar%20Frames!%20%F0%9F%91%8B%20I%20came%20across%20your%20work%20and%20I%E2%80%99d%20love%20to%20know%20more%20about%20your%20services."
+                        target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-1"
+                        style="font-size:.7rem;padding:.5rem 1.2rem;display:inline-flex;align-items:center;gap:.4rem">
+                        <span style="font-size:1rem">💬</span> Chat on WhatsApp
+                    </a>
+                </div>
+                <div>
+                    <h3 class="text-gold" style="font-size:1.1rem;margin-bottom:.5rem">Socials</h3>
+                    <div class="social-links" style="justify-content:start">
+                        <a href="https://www.instagram.com/chinar.frames/" target="_blank"
+                            rel="noopener noreferrer">Instagram</a>
+                        <a href="https://www.facebook.com/profile.php?id=61560358823904" target="_blank"
+                            rel="noopener noreferrer">Facebook</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="contact-form fade-in-up delay-2">
+                <form id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="contact-name">Name</label>
+                        <input type="text" id="contact-name" name="name" placeholder="Your Name" required minlength="2"
+                            maxlength="100" autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email</label>
+                        <input type="email" id="contact-email" name="email" placeholder="Your Email" required
+                            autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-service">Service Interested In</label>
+                        <select id="contact-service" name="service" required>
+                            <option value="" disabled selected>Select a service</option>
+                            <option value="wedding">Wedding Editing</option>
+                            <option value="grading">Video Grading</option>
+                            <option value="retouch">Personal Retouch</option>
+                            <option value="brand">Brand Collaboration</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" rows="5"
+                            placeholder="Tell us about your project..." required minlength="10"
+                            maxlength="2000"></textarea>
+                    </div>
+                    <!-- Honeypot for spam bots -->
+                    <div style="position:absolute;left:-9999px" aria-hidden="true">
+                        <input type="text" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%">Send Inquiry</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2025 Chinar Frames. The New Cinema.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Explore the cinematic portfolio of Chinar Frames — portraits, landscapes, street photography, and editorial work." />
+    <meta name="theme-color" content="#D4AF37" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+    <title>Portfolio | Chinar Frames</title>
+</head>
+
+<body>
+
+    <!-- Pill Nav -->
+    <nav class="pill-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <a href="bundle.html">Bundle</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- Hero -->
+    <div class="page-hero container">
+        <h1>Visual <span class="text-gold">Legacy</span></h1>
+        <p class="lead">A curated selection of our finest cinematic work.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="container filter-bar" role="group" aria-label="Portfolio filters">
+        <button class="btn btn-primary">All</button>
+        <button class="btn">Portrait</button>
+        <button class="btn">Landscape</button>
+        <button class="btn">Street</button>
+        <button class="btn">Commercial</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="container gallery-grid mb-4">
+
+        <!-- Item 1 (Portrait) -->
+        <div class="gallery-item" style="grid-row: span 2;">
+            <img src="https://images.unsplash.com/photo-1549488497-6a5676ee5218?q=80&w=2670&auto=format&fit=crop"
+                alt="Golden Hour portrait photography by Chinar Frames" loading="lazy">
+            <div class="gallery-item-overlay">
+                <h3 class="text-gold">Golden Hour</h3>
+                <p>Portrait Retouch</p>
+            </div>
+        </div>
+
+        <!-- Item 2 (Landscape) -->
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&w=2574&auto=format&fit=crop"
+                alt="Moody mountain landscape cinematic edit" loading="lazy">
+            <div class="gallery-item-overlay">
+                <h3 class="text-gold">Moody Peaks</h3>
+                <p>Landscape Edit</p>
+            </div>
+        </div>
+
+        <!-- Item 3 (Street) -->
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1542646675-53c82e6d97a5?q=80&w=2670&auto=format&fit=crop"
+                alt="Neon rain street photography cinematic grade" loading="lazy">
+            <div class="gallery-item-overlay">
+                <h3 class="text-gold">Neon Rain</h3>
+                <p>Street Photography</p>
+            </div>
+        </div>
+
+        <!-- Item 4 (Editorial) -->
+        <div class="gallery-item" style="grid-row: span 2;">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2564&auto=format&fit=crop"
+                alt="Vogue style editorial portrait retouch" loading="lazy">
+            <div class="gallery-item-overlay">
+                <h3 class="text-gold">Vogue Style</h3>
+                <p>Editorial Retouch</p>
+            </div>
+        </div>
+
+        <!-- Item 5 (Wedding) -->
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=2538&auto=format&fit=crop"
+                alt="Eternal vows wedding photography color correction" loading="lazy">
+            <div class="gallery-item-overlay">
+                <h3 class="text-gold">Eternal Vows</h3>
+                <p>Wedding Correction</p>
+            </div>
+        </div>
+
+        <!-- Item 6 (Travel) -->
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?q=80&w=2658&auto=format&fit=crop"
+                alt="Wanderlust travel photography color grading" loading="lazy">
+            <div class="gallery-item-overlay">
+                <h3 class="text-gold">Wanderlust</h3>
+                <p>Travel Grading</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2025 Chinar Frames. The New Cinema.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

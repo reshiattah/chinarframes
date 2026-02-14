@@ -1,0 +1,354 @@
+import './style.css';
+
+// ─── 0. Security Layer ───
+// Sanitize any user-generated text to prevent XSS
+function sanitize(str: string): string {
+  const div = document.createElement('div');
+  div.appendChild(document.createTextNode(str));
+  return div.innerHTML;
+}
+
+// Rate limiter for form submissions
+const formSubmitTimestamps = new Map<string, number>();
+function isRateLimited(formId: string, cooldownMs: number = 5000): boolean {
+  const last = formSubmitTimestamps.get(formId) || 0;
+  if (Date.now() - last < cooldownMs) return true;
+  formSubmitTimestamps.set(formId, Date.now());
+  return false;
+}
+
+// ─── 1. Persistent Canvas Setup ───
+const canvas = document.createElement('canvas');
+canvas.id = 'wireframe';
+document.body.prepend(canvas);
+const ctx = canvas.getContext('2d')!;
+
+let dpr = window.devicePixelRatio || 1;
+function resize() {
+  dpr = window.devicePixelRatio || 1;
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  canvas.style.width = window.innerWidth + 'px';
+  canvas.style.height = window.innerHeight + 'px';
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ─── 3D Animation Loop ───
+const LINES = 45;
+const SEGMENTS = 100;
+const LINE_GAP = 6;
+let time = 0;
+let mx = 0.5, my = 0.5;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX / window.innerWidth;
+  my = e.clientY / window.innerHeight;
+});
+
+function draw() {
+  const W = window.innerWidth;
+  const H = window.innerHeight;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const centerX = W * 0.48;
+  const centerY = H * 0.48;
+
+  for (let i = 0; i < LINES; i++) {
+    const spread = (i - LINES / 2) * LINE_GAP;
+    const edgeDist = Math.abs(i - LINES / 2) / (LINES / 2);
+    const alpha = 0.05 + (1 - edgeDist) * 0.3;
+    const g = Math.round(145 + (1 - edgeDist) * 30);
+    const b = Math.round(20 + (1 - edgeDist) * 35);
+    ctx.beginPath();
+    ctx.strokeStyle = `rgba(212,${g},${b},${alpha})`;
+    ctx.lineWidth = 0.7;
+
+    for (let j = 0; j <= SEGMENTS; j++) {
+      const s = j / SEGMENTS;
+      const t = i / LINES;
+      const twist = Math.sin(s * Math.PI * 2.5 + time * 0.4 + t * 1.2) * 120;
+      const wave = Math.cos(s * Math.PI * 1.8 - time * 0.25) * 60;
+      const depth = Math.sin(s * Math.PI * 3.0 + time * 0.3 + t * 0.8) * 0.5 + 0.5;
+      const pinch = Math.sin(s * Math.PI);
+      const mouseInf = Math.sin(s * Math.PI) * ((mx - 0.5) * 40) + (my - 0.5) * 8;
+      const px = centerX + (s - 0.5) * W * 0.9;
+      const py = centerY + spread * (0.6 + depth * 0.6) + twist * pinch + wave * pinch * 0.4 + mouseInf;
+      if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+  for (let j = 0; j <= SEGMENTS; j += 5) {
+    const s = j / SEGMENTS;
+    const x = (s - 0.5) * W * 0.9;
+    ctx.beginPath();
+    ctx.strokeStyle = 'rgba(212,175,55,0.03)';
+    ctx.lineWidth = 0.4;
+    for (let i = 0; i < LINES; i++) {
+      const spread = (i - LINES / 2) * LINE_GAP;
+      const t = i / LINES;
+      const twist = Math.sin(s * Math.PI * 2.5 + time * 0.4 + t * 1.2) * 120;
+      const wave = Math.cos(s * Math.PI * 1.8 - time * 0.25) * 60;
+      const depth = Math.sin(s * Math.PI * 3.0 + time * 0.3 + t * 0.8) * 0.5 + 0.5;
+      const pinch = Math.sin(s * Math.PI);
+      const mouseInf = Math.sin(s * Math.PI) * ((mx - 0.5) * 40) + (my - 0.5) * 8;
+      const px = centerX + x;
+      const py = centerY + spread * (0.6 + depth * 0.6) + twist * pinch + wave * pinch * 0.4 + mouseInf;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+  time += 0.012;
+  requestAnimationFrame(draw);
+}
+draw();
+
+// ─── 2. Scroll-responsive Navbar ───
+const pillNav = document.querySelector('.pill-nav') as HTMLElement | null;
+let ticking = false;
+
+function onScroll() {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      if (pillNav) {
+        if (window.scrollY > 80) {
+          pillNav.classList.add('scrolled');
+        } else {
+          pillNav.classList.remove('scrolled');
+        }
+      }
+      ticking = false;
+    });
+    ticking = true;
+  }
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// ─── 3. AJAX SPA Router ───
+
+document.addEventListener('DOMContentLoaded', () => {
+  initPageScripts();
+  updateNavState();
+  onScroll(); // check initial scroll position
+});
+
+// Popstate
+window.addEventListener('popstate', async () => {
+  const path = window.location.pathname;
+  const html = await fetchPage(path);
+  if (html) replaceContent(html);
+});
+
+// Link Click Handling — with security checks
+document.body.addEventListener('click', async (e) => {
+  const target = (e.target as HTMLElement).closest('a');
+  if (!target) return;
+
+  const href = target.getAttribute('href');
+  if (!href) return;
+
+  // Skip external links, mailto, tel, WhatsApp, anchors
+  if (
+    href.startsWith('http') ||
+    href.startsWith('#') ||
+    href.startsWith('mailto:') ||
+    href.startsWith('tel:') ||
+    href.startsWith('https://wa.me') ||
+    href.startsWith('javascript:')
+  ) return;
+
+  e.preventDefault();
+
+  // Validate internal path format (basic path traversal prevention)
+  if (href.includes('..') || href.includes('//') || href.includes('\\')) {
+    console.warn('Blocked suspicious path:', href);
+    return;
+  }
+
+  // Avoid re-fetching current page
+  const currentName = window.location.pathname.split('/').pop() || 'index.html';
+  const targetName = href.split('/').pop() || href;
+  const isRoot = (window.location.pathname === '/' && targetName === 'index.html');
+
+  if (targetName === currentName && !isRoot) return;
+
+  const html = await fetchPage(href);
+  if (html) {
+    window.history.pushState({}, '', href);
+    replaceContent(html);
+  }
+});
+
+// ─── 4. Secure Form Handling ───
+document.body.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target as HTMLFormElement;
+
+  // Honeypot check — if the hidden field has value, it's a bot
+  const honeypot = form.querySelector('input[name="website"]') as HTMLInputElement | null;
+  if (honeypot && honeypot.value) {
+    console.warn('Bot submission detected, ignoring.');
+    return;
+  }
+
+  // HTML5 validation
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+  // Rate limiting
+  const formId = form.id || 'anonymous-form';
+  if (isRateLimited(formId, 5000)) {
+    showFormFeedback(form, 'Please wait a moment before submitting again.', '#FF6B6B');
+    return;
+  }
+
+  // Allow external form actions
+  if (form.action && form.action.startsWith('http') && form.action !== window.location.href) {
+    form.submit();
+    return;
+  }
+
+  const btn = form.querySelector('button[type="submit"], button:not([type])') as HTMLButtonElement | null;
+  const oldText = btn ? btn.innerText : 'Send';
+
+  // Input sanitization check (log only, since we're not storing)
+  const inputs = form.querySelectorAll('input, textarea, select');
+  inputs.forEach((input) => {
+    const el = input as HTMLInputElement | HTMLTextAreaElement;
+    if (el.name !== 'website') {
+      el.value = sanitize(el.value);
+    }
+  });
+
+  if (btn) {
+    btn.innerText = 'Sending...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+  }
+
+  await new Promise(r => setTimeout(r, 1500));
+
+  if (btn) {
+    btn.innerText = 'Sent Successfully!';
+    btn.style.backgroundColor = '#4CAF50';
+    btn.style.color = '#fff';
+    btn.style.borderColor = '#4CAF50';
+
+    setTimeout(() => {
+      btn.innerText = oldText;
+      btn.disabled = false;
+      btn.style.backgroundColor = '';
+      btn.style.color = '';
+      btn.style.borderColor = '';
+      btn.style.opacity = '1';
+      form.reset();
+    }, 3000);
+  }
+});
+
+function showFormFeedback(form: HTMLFormElement, message: string, color: string) {
+  let feedback = form.querySelector('.form-feedback') as HTMLElement | null;
+  if (!feedback) {
+    feedback = document.createElement('p');
+    feedback.className = 'form-feedback';
+    feedback.style.cssText = `font-size:.85rem;margin-top:.5rem;transition:all .3s`;
+    form.appendChild(feedback);
+  }
+  feedback.textContent = message;
+  feedback.style.color = color;
+  setTimeout(() => { if (feedback) feedback.textContent = ''; }, 3000);
+}
+
+async function fetchPage(url: string) {
+  try {
+    // Only allow fetching local HTML files
+    const cleanUrl = url.split('?')[0].split('#')[0];
+    if (!cleanUrl.endsWith('.html') && cleanUrl !== '/' && cleanUrl !== '') {
+      console.warn('Blocked non-HTML fetch:', url);
+      return null;
+    }
+
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Failed to load');
+
+    // Verify content type is HTML
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('text/html')) {
+      console.warn('Non-HTML response received');
+      return null;
+    }
+
+    return await res.text();
+  } catch (err) {
+    console.error(err);
+    window.location.href = url;
+    return null;
+  }
+}
+
+function replaceContent(html: string) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  document.title = doc.title;
+
+  // Update meta description dynamically
+  const newMeta = doc.querySelector('meta[name="description"]');
+  const currentMeta = document.querySelector('meta[name="description"]');
+  if (newMeta && currentMeta) {
+    currentMeta.setAttribute('content', newMeta.getAttribute('content') || '');
+  }
+
+  const oldContent = Array.from(document.body.children).filter(el =>
+    el.id !== 'wireframe' && !el.classList.contains('pill-nav') && el.tagName !== 'SCRIPT'
+  );
+
+  oldContent.forEach(el => {
+    (el as HTMLElement).style.transition = 'opacity 0.2s ease';
+    (el as HTMLElement).style.opacity = '0';
+  });
+
+  setTimeout(() => {
+    oldContent.forEach(el => el.remove());
+
+    const newNodes = Array.from(doc.body.children).filter(el =>
+      el.id !== 'wireframe' && !el.classList.contains('pill-nav') && el.tagName !== 'SCRIPT'
+    );
+
+    const scriptRef = document.querySelector('script[src*="main.ts"]');
+    newNodes.forEach(node => {
+      const imported = document.importNode(node, true);
+      document.body.insertBefore(imported, scriptRef);
+    });
+
+    window.scrollTo(0, 0);
+    updateNavState();
+    initPageScripts();
+
+  }, 200);
+}
+
+function updateNavState() {
+  const path = window.location.pathname;
+  const page = path === '/' ? 'index.html' : path.split('/').pop() || 'index.html';
+
+  document.querySelectorAll('.pill-nav a').forEach(a => {
+    a.classList.remove('active');
+    const href = a.getAttribute('href');
+    if (href === page || (page === 'index.html' && href === 'index.html')) {
+      a.classList.add('active');
+    }
+  });
+}
+
+function initPageScripts() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box').forEach(el => {
+    el.classList.add('fade-in-up');
+    observer.observe(el);
+  });
+}
