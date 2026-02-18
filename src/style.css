@@ -998,31 +998,57 @@ footer {
     bottom: 0;
     right: 0;
     left: 0;
+    width: 100%;
     border-radius: 0;
     border: none;
     border-top: 1px solid rgba(255, 255, 255, .15);
-    justify-content: space-around;
-    background: rgba(10, 10, 10, .5);
-    padding: 1rem 0;
-    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    justify-content: flex-start;
+    /* Allow scrolling */
+    background: rgba(10, 10, 10, .85);
+    /* Darker for better contrast */
+    padding: .8rem 1rem;
+    padding-bottom: calc(.8rem + env(safe-area-inset-bottom, 0px));
     transform: none;
     backdrop-filter: blur(45px);
     -webkit-backdrop-filter: blur(45px);
     z-index: 1000;
+    overflow-x: auto;
+    /* Scrollable nav */
+    white-space: nowrap;
+    gap: 0.5rem;
+
+    /* Hide scrollbar */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  .pill-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .pill-nav a,
   .pill-nav.scrolled a {
-    padding: .6rem .8rem;
-    font-size: .75rem;
+    padding: .5rem .9rem;
+    font-size: .7rem;
     text-transform: uppercase;
     font-weight: 600;
+    flex: 0 0 auto;
+    /* Prevent shrinking */
+    background: rgba(255, 255, 255, 0.05);
+    /* Slight bubble bg */
+  }
+
+  .pill-nav a.active {
+    background: var(--gold);
+    color: #000;
   }
 
   /* ── Page hero alignment (Mid-Top) ── */
   .page-hero {
     padding-top: clamp(8rem, 18vh, 18rem);
-    padding-bottom: 4rem;
+    padding-bottom: 3rem;
     text-align: center;
   }
 
@@ -1036,6 +1062,13 @@ footer {
     text-align: center;
     margin: 0 auto;
     font-size: .95rem;
+    padding: 0 1rem;
+  }
+
+  /* ── Gallery Grid Mobile ── */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem !important;
   }
 
   /* ── Unified Mobile Symmetry ── */
@@ -1070,7 +1103,6 @@ footer {
   .service-card,
   .freebie-card,
   .price-card,
-  .contact-form,
   .mission-card,
   .signup-cta,
   .price-box {
@@ -1079,12 +1111,32 @@ footer {
     -webkit-backdrop-filter: blur(45px) !important;
     border: 1px solid rgba(255, 255, 255, .12) !important;
     border-radius: 20px !important;
-    padding: 2.5rem 1.5rem !important;
+    padding: 2rem 1.5rem !important;
     width: 100% !important;
     max-width: 480px !important;
     margin-left: auto !important;
     margin-right: auto !important;
     text-align: center;
+  }
+
+  /* Form specific - Left Align for usage */
+  .contact-form {
+    background: rgba(255, 255, 255, .03) !important;
+    backdrop-filter: blur(45px) !important;
+    -webkit-backdrop-filter: blur(45px) !important;
+    border: 1px solid rgba(255, 255, 255, .12) !important;
+    border-radius: 20px !important;
+    padding: 2rem 1.5rem !important;
+    width: 100% !important;
+    max-width: 480px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: left !important;
+    /* Left alight form inputs */
+  }
+
+  .contact-form .btn {
+    width: 100%;
   }
 
   .contact-link,
