@@ -1058,12 +1058,16 @@ footer {
   }
 
   .page-hero h1 {
-    font-size: clamp(2.2rem, 10vw, 3.5rem);
-    text-align: center;
+    font-size: clamp(2rem, 9vw, 3.2rem);
+    text-align: center !important;
     letter-spacing: -.05em;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
     line-height: 1.1;
     margin-bottom: 1rem;
+    display: block;
   }
 
   .page-hero .lead {
