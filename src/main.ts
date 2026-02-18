@@ -207,7 +207,7 @@ function draw() {
       const depth = Math.sin(s * Math.PI * 3.0 + time * 0.3 + t * 0.8) * 0.5 + 0.5;
       const pinch = Math.sin(s * Math.PI);
       const mouseInf = Math.sin(s * Math.PI) * ((mx - 0.5) * 40) + (my - 0.5) * 8;
-      const px = centerX + (s - 0.5) * W * 0.9;
+      const px = centerX + (s - 0.5) * W;
       const py = centerY + spread * (0.6 + depth * 0.6) + twist * pinch + wave * pinch * 0.4 + mouseInf;
       if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
@@ -215,7 +215,7 @@ function draw() {
   }
   for (let j = 0; j <= SEGMENTS; j += 5) {
     const s = j / SEGMENTS;
-    const x = (s - 0.5) * W * 0.9;
+    const x = (s - 0.5) * W;
     ctx.beginPath();
     ctx.strokeStyle = 'rgba(212,175,55,0.03)';
     ctx.lineWidth = 0.4;
