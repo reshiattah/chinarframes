@@ -462,9 +462,11 @@ function replaceContent(html: string) {
     if (newOG && currOG) currOG.setAttribute('content', newOG.getAttribute('content') || '');
   });
 
-  const oldContent = Array.from(document.body.children).filter(el =>
-    el.id !== 'wireframe' && !el.classList.contains('pill-nav') && el.tagName !== 'SCRIPT'
-  );
+  const oldContent = Array.from(document.body.children).filter(el => {
+    const id = el.id;
+    const cls = el.classList;
+    return id !== 'wireframe' && id !== 'page-shutter' && !cls.contains('pill-nav') && !cls.contains('cursor-dot') && !cls.contains('cursor-ring') && el.tagName !== 'SCRIPT';
+  });
 
   oldContent.forEach(el => {
     (el as HTMLElement).style.transition = 'opacity 0.2s ease';
@@ -474,9 +476,11 @@ function replaceContent(html: string) {
   setTimeout(() => {
     oldContent.forEach(el => el.remove());
 
-    const newNodes = Array.from(doc.body.children).filter(el =>
-      el.id !== 'wireframe' && !el.classList.contains('pill-nav') && el.tagName !== 'SCRIPT'
-    );
+    const newNodes = Array.from(doc.body.children).filter(el => {
+      const id = el.id;
+      const cls = el.classList;
+      return id !== 'wireframe' && id !== 'page-shutter' && !cls.contains('pill-nav') && !cls.contains('cursor-dot') && !cls.contains('cursor-ring') && el.tagName !== 'SCRIPT';
+    });
 
     const scriptRef = document.querySelector('script[src*="main.ts"]');
     newNodes.forEach(node => {
@@ -533,15 +537,13 @@ function initMasterclassUI() {
 
     document.addEventListener('mousemove', e => {
       tx = e.clientX; ty = e.clientY;
-      dot.style.left = tx + 'px'; 
-      dot.style.top = ty + 'px';
+      dot.style.transform = "translate3d(" + tx + "px, " + ty + "px, 0) translate(-50%, -50%)";
     });
 
     const animRing = () => {
       cx += (tx - cx) * 0.15;
       cy += (ty - cy) * 0.15;
-      ring.style.left = cx + 'px'; 
-      ring.style.top = cy + 'px';
+      ring.style.transform = "translate3d(" + cx + "px, " + cy + "px, 0) translate(-50%, -50%)";
       requestAnimationFrame(animRing);
     };
     requestAnimationFrame(animRing);
@@ -618,8 +620,11 @@ function initPageScripts() {
       const rect = el.getBoundingClientRect();
       const posX = e.clientX - rect.left;
       const posY = e.clientY - rect.top;
-      (el as HTMLElement).style.setProperty('--mouse-x', posX + 'px');
-      (el as HTMLElement).style.setProperty('--mouse-y', posY + 'px');
+      // Using requestAnimationFrame to debounce CSS variable updates and prevent layout thrashing
+      requestAnimationFrame(() => {
+        (el as HTMLElement).style.setProperty('--mouse-x', posX + 'px');
+        (el as HTMLElement).style.setProperty('--mouse-y', posY + 'px');
+      });
     });
   });
 
