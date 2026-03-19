@@ -174,73 +174,32 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-// ─── 3D Animation Loop ───
-const LINES = 60;
-const SEGMENTS = 100;
-const LINE_GAP = 8;
-let time = 0;
+// ─── 1. Background Animation (Web Worker Support) ───
 let mx = 0.5, my = 0.5;
 document.addEventListener('mousemove', e => {
   mx = e.clientX / window.innerWidth;
   my = e.clientY / window.innerHeight;
+  if(bgWorker) bgWorker.postMessage({ type: 'mouse', mx, my });
 });
 
-function draw() {
-  const W = window.innerWidth;
-  const H = window.innerHeight;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, W, H);
-  const centerX = W * 0.48;
-  const centerY = H * 0.48;
-
-  for (let i = 0; i < LINES; i++) {
-    const spread = (i - LINES / 2) * LINE_GAP;
-    const edgeDist = Math.abs(i - LINES / 2) / (LINES / 2);
-    const alpha = 0.05 + (1 - edgeDist) * 0.3; 
-    const g = Math.round(145 + (1 - edgeDist) * 30);
-    const b = Math.round(20 + (1 - edgeDist) * 35);
-    ctx.beginPath();
-    ctx.strokeStyle = `rgba(212,${g},${b},${alpha})`;
-    ctx.lineWidth = 0.7;
-
-    for (let j = 0; j <= SEGMENTS; j++) {
-      const s = j / SEGMENTS;
-      const t = i / LINES;
-      const twist = Math.sin(s * Math.PI * 2.5 + time * 0.4 + t * 1.2) * 120;
-      const wave = Math.cos(s * Math.PI * 1.8 - time * 0.25) * 60;
-      const depth = Math.sin(s * Math.PI * 3.0 + time * 0.3 + t * 0.8) * 0.5 + 0.5;
-      const pinch = Math.sin(s * Math.PI);
-      const mouseInf = Math.sin(s * Math.PI) * ((mx - 0.5) * 40) + (my - 0.5) * 8;
-      const px = centerX + (s - 0.5) * W;
-      const py = centerY + spread * (0.6 + depth * 0.6) + twist * pinch + wave * pinch * 0.4 + mouseInf;
-      if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-  }
-  for (let j = 0; j <= SEGMENTS; j += 5) {
-    const s = j / SEGMENTS;
-    const x = (s - 0.5) * W;
-    ctx.beginPath();
-    ctx.strokeStyle = 'rgba(212,175,55,0.03)';
-    ctx.lineWidth = 0.4;
-    for (let i = 0; i < LINES; i++) {
-      const spread = (i - LINES / 2) * LINE_GAP;
-      const t = i / LINES;
-      const twist = Math.sin(s * Math.PI * 2.5 + time * 0.4 + t * 1.2) * 120;
-      const wave = Math.cos(s * Math.PI * 1.8 - time * 0.25) * 60;
-      const depth = Math.sin(s * Math.PI * 3.0 + time * 0.3 + t * 0.8) * 0.5 + 0.5;
-      const pinch = Math.sin(s * Math.PI);
-      const mouseInf = Math.sin(s * Math.PI) * ((mx - 0.5) * 40) + (my - 0.5) * 8;
-      const px = centerX + x;
-      const py = centerY + spread * (0.6 + depth * 0.6) + twist * pinch + wave * pinch * 0.4 + mouseInf;
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-  }
-  time += 0.012;
-  requestAnimationFrame(draw);
+let bgWorker: Worker | null = null;
+if ('transferControlToOffscreen' in canvas) {
+  const offscreen = canvas.transferControlToOffscreen();
+  bgWorker = new Worker(new URL('./bg-worker.ts', import.meta.url), { type: 'module' });
+  bgWorker.postMessage({ 
+    type: 'init', 
+    canvas: offscreen, 
+    dpr: window.devicePixelRatio || 1,
+    W: window.innerWidth,
+    H: window.innerHeight
+  }, [offscreen]);
 }
-draw();
+
+window.addEventListener('resize', () => {
+  if (bgWorker) {
+    bgWorker.postMessage({ type: 'resize', dpr: window.devicePixelRatio || 1, W: window.innerWidth, H: window.innerHeight });
+  }
+});
 
 // ─── 2. Scroll-responsive Navbar ───
 const pillNav = document.querySelector('.pill-nav') as HTMLElement | null;
@@ -318,6 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPageScripts(); // Initialize scroll reveals and other client-side effects
   updateNavState();  // Highlight the correct menu item based on current path
   onScroll();        // Initial check for navbar transparency
+  initMasterclassUI(); // Custom Cursor & DOM Elements
 });
 
 // Handle browser 'Back/Forward' buttons
@@ -364,7 +324,15 @@ document.body.addEventListener('click', async (e) => {
   const html = await fetchPage(href);
   if (html) {
     window.history.pushState({}, '', href); // Update URL bar
-    replaceContent(html);                  // Swap DOM elements
+    
+    // Apply Cinematic Shutter Transition
+    const shutter = document.getElementById('page-shutter');
+    if (shutter) shutter.classList.add('active');
+    
+    setTimeout(() => {
+      replaceContent(html);
+      if (shutter) shutter.classList.remove('active');
+    }, 300); // Wait for shutter to fade to black
   }
 });
 
@@ -488,6 +456,13 @@ function replaceContent(html: string) {
     currentMeta.setAttribute('content', newMeta.getAttribute('content') || '');
   }
 
+  // Update Open Graph Tags dynamically
+  ['og:title', 'og:description', 'og:image'].forEach(prop => {
+    const newOG = doc.querySelector('meta[property="' + prop + '"]');
+    const currOG = document.querySelector('meta[property="' + prop + '"]');
+    if (newOG && currOG) currOG.setAttribute('content', newOG.getAttribute('content') || '');
+  });
+
   const oldContent = Array.from(document.body.children).filter(el =>
     el.id !== 'wireframe' && !el.classList.contains('pill-nav') && el.tagName !== 'SCRIPT'
   );
@@ -537,6 +512,66 @@ function updateNavState() {
 /**
  * Global Category Filtering Logic.
  */
+function initMasterclassUI() {
+  // Inject Cinematic Shutter
+  if (!document.getElementById('page-shutter')) {
+    const shutter = document.createElement('div');
+    shutter.id = 'page-shutter';
+    document.body.appendChild(shutter);
+  }
+
+  // Inject Custom Cursor
+  if (window.matchMedia("(pointer: fine)").matches && !document.querySelector('.cursor-dot')) {
+    const dot = document.createElement('div');
+    dot.className = 'cursor-dot';
+    const ring = document.createElement('div');
+    ring.className = 'cursor-ring';
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+
+    let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    let tx = cx, ty = cy;
+
+    document.addEventListener('mousemove', e => {
+      tx = e.clientX; ty = e.clientY;
+      dot.style.left = tx + 'px'; 
+      dot.style.top = ty + 'px';
+    });
+
+    const animRing = () => {
+      cx += (tx - cx) * 0.15;
+      cy += (ty - cy) * 0.15;
+      ring.style.left = cx + 'px'; 
+      ring.style.top = cy + 'px';
+      requestAnimationFrame(animRing);
+    };
+    requestAnimationFrame(animRing);
+
+    document.body.addEventListener('mouseover', (e: MouseEvent) => {
+      const tgt = e.target as HTMLElement;
+      if (tgt.closest('a') || tgt.closest('button')) {
+        document.body.classList.add('cursor-hover');
+      } else {
+        document.body.classList.remove('cursor-hover');
+      }
+    });
+  }
+
+  // Inject Shopping Cart Badge
+  const nav = document.querySelector('.pill-nav');
+  if (nav && !document.getElementById('cart-link')) {
+    const cartA = document.createElement('a');
+    cartA.id = 'cart-link';
+    cartA.href = '#';
+    cartA.innerHTML = 'Cart <span class="cart-counter">0</span>';
+    cartA.addEventListener('click', e => {
+      e.preventDefault();
+      alert('Cart integration active! Future release will support bulk UPI processing via multi-asset WhatsApp flow.');
+    });
+    nav.appendChild(cartA);
+  }
+}
+
 function initPageFilters() {
   const filterButtons = document.querySelectorAll('.filter-bar .btn');
   const items = document.querySelectorAll('.gallery-item, .product-card') as NodeListOf<HTMLElement>;
@@ -575,6 +610,18 @@ function initPageScripts() {
   // Update copyright year dynamically
   document.querySelectorAll('.copyright-year').forEach(el => {
     el.textContent = new Date().getFullYear().toString();
+  });
+
+  // Setup Flashlight Cards
+  document.querySelectorAll('.product-card, .gallery-item, .service-card, .card-3d').forEach(el => {
+    el.classList.add('flashlight');
+    (el as HTMLElement).addEventListener('mousemove', e => {
+      const rect = el.getBoundingClientRect();
+      const posX = e.clientX - rect.left;
+      const posY = e.clientY - rect.top;
+      (el as HTMLElement).style.setProperty('--mouse-x', posX + 'px');
+      (el as HTMLElement).style.setProperty('--mouse-y', posY + 'px');
+    });
   });
 
   const observer = new IntersectionObserver((entries) => {
@@ -625,15 +672,18 @@ function initPageScripts() {
     });
   }
 
-  // Attach Product Grid Listeners
+  // Attach Product Grid Listeners & Mock Cart
+  let localCartCount = 0;
   document.querySelectorAll('.buy-product-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
+      localCartCount++;
+      const badge = document.querySelector('.cart-counter');
+      if (badge) badge.textContent = localCartCount.toString();
+      
       const price = parseFloat(btn.getAttribute('data-price') || '0');
       const name = btn.getAttribute('data-name') || 'Product';
-      if (price > 0) {
-        openUPIModal(price, name);
-      }
+      if (price > 0) openUPIModal(price, name);
     });
   });
 }

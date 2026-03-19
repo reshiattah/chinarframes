@@ -1210,3 +1210,98 @@ footer .container {
   position: relative;
   z-index: 10;
 }
+
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.5); /* Dim gold */
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* ─── Custom Cursor ─── */
+@media (pointer: fine) {
+  body, a, button {
+    cursor: none !important;
+  }
+}
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.cursor-dot {
+  width: 6px; height: 6px;
+  background-color: var(--gold);
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+.cursor-ring {
+  width: 34px; height: 34px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  transition: width 0.3s ease-out, height 0.3s ease-out, border-color 0.3s;
+}
+.cursor-hover .cursor-dot {
+  background-color: var(--white);
+}
+.cursor-hover .cursor-ring {
+  width: 65px; height: 65px;
+  border-color: rgba(255,255,255,0.2);
+  background-color: rgba(212, 175, 55, 0.05);
+}
+
+/* ─── Page Transition Shutter ─── */
+#page-shutter {
+  position: fixed; inset: 0;
+  background: #030303;
+  z-index: 8000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#page-shutter.active {
+  opacity: 1;
+}
+
+/* ─── Flashlight Effect ─── */
+.flashlight {
+  position: relative;
+  overflow: hidden;
+}
+.flashlight::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+    rgba(212, 175, 55, 0.08), 
+    transparent 40%
+  );
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.flashlight:hover::before { opacity: 1; }
+
+/* ─── Cart Counter ─── */
+.cart-counter {
+  background: var(--gold);
+  color: #000;
+  border-radius: 20px;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  margin-left: 0.3rem;
+  display: inline-block;
+  transform: translateY(-1px);
+}
