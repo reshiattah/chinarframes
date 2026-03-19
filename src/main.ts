@@ -171,9 +171,9 @@ window.addEventListener('resize', resize);
 resize();
 
 // ─── 3D Animation Loop ───
-const LINES = 85;
-const SEGMENTS = 100;
-const LINE_GAP = 12;
+const LINES = 75;
+const SEGMENTS = 60;
+const LINE_GAP = 14;
 let time = 0;
 let mx = 0.5, my = 0.5;
 document.addEventListener('mousemove', e => {
@@ -192,12 +192,12 @@ function draw() {
   for (let i = 0; i < LINES; i++) {
     const spread = (i - LINES / 2) * LINE_GAP;
     const edgeDist = Math.abs(i - LINES / 2) / (LINES / 2);
-    const alpha = 0.1 + (1 - edgeDist) * 0.45;
-    const g = Math.round(145 + (1 - edgeDist) * 30);
-    const b = Math.round(20 + (1 - edgeDist) * 35);
+    const alpha = 0.3 + (1 - edgeDist) * 0.7; // Brighter min and max alpha
+    const g = Math.round(175 + (1 - edgeDist) * 40);
+    const b = Math.round(40 + (1 - edgeDist) * 40);
     ctx.beginPath();
-    ctx.strokeStyle = `rgba(212,${g},${b},${alpha})`;
-    ctx.lineWidth = 0.9;
+    ctx.strokeStyle = `rgba(255,${g},${b},${alpha})`;
+    ctx.lineWidth = 2.0;
 
     for (let j = 0; j <= SEGMENTS; j++) {
       const s = j / SEGMENTS;
@@ -213,12 +213,12 @@ function draw() {
     }
     ctx.stroke();
   }
-  for (let j = 0; j <= SEGMENTS; j += 5) {
+  for (let j = 0; j <= SEGMENTS; j += 3) {
     const s = j / SEGMENTS;
     const x = (s - 0.5) * W;
     ctx.beginPath();
-    ctx.strokeStyle = 'rgba(212,175,55,0.06)';
-    ctx.lineWidth = 0.6;
+    ctx.strokeStyle = 'rgba(255,190,50,0.15)';
+    ctx.lineWidth = 1.0;
     for (let i = 0; i < LINES; i++) {
       const spread = (i - LINES / 2) * LINE_GAP;
       const t = i / LINES;
