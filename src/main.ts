@@ -1,5 +1,9 @@
 import './style.css';
 import './modal.css'; // Payment Modal Styles
+import { inject } from '@vercel/analytics';
+
+// Initialize Vercel Analytics
+inject();
 
 // ─── 2. Global Type Definitions ───
 declare global {
