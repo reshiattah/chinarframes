@@ -171,9 +171,9 @@ window.addEventListener('resize', resize);
 resize();
 
 // ─── 3D Animation Loop ───
-const LINES = 45;
+const LINES = 85;
 const SEGMENTS = 100;
-const LINE_GAP = 6;
+const LINE_GAP = 12;
 let time = 0;
 let mx = 0.5, my = 0.5;
 document.addEventListener('mousemove', e => {
@@ -192,12 +192,12 @@ function draw() {
   for (let i = 0; i < LINES; i++) {
     const spread = (i - LINES / 2) * LINE_GAP;
     const edgeDist = Math.abs(i - LINES / 2) / (LINES / 2);
-    const alpha = 0.05 + (1 - edgeDist) * 0.3;
+    const alpha = 0.1 + (1 - edgeDist) * 0.45;
     const g = Math.round(145 + (1 - edgeDist) * 30);
     const b = Math.round(20 + (1 - edgeDist) * 35);
     ctx.beginPath();
     ctx.strokeStyle = `rgba(212,${g},${b},${alpha})`;
-    ctx.lineWidth = 0.7;
+    ctx.lineWidth = 0.9;
 
     for (let j = 0; j <= SEGMENTS; j++) {
       const s = j / SEGMENTS;
@@ -217,8 +217,8 @@ function draw() {
     const s = j / SEGMENTS;
     const x = (s - 0.5) * W;
     ctx.beginPath();
-    ctx.strokeStyle = 'rgba(212,175,55,0.03)';
-    ctx.lineWidth = 0.4;
+    ctx.strokeStyle = 'rgba(212,175,55,0.06)';
+    ctx.lineWidth = 0.6;
     for (let i = 0; i < LINES; i++) {
       const spread = (i - LINES / 2) * LINE_GAP;
       const t = i / LINES;

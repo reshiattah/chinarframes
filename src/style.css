@@ -1199,7 +1199,7 @@ footer {
 /* ─── Footer Background Fix ─── */
 footer {
   width: 100%;
-  background: linear-gradient(180deg, transparent 0%, rgba(3, 3, 3, 0.95) 40%, #000 100%);
+  background: transparent;
   position: relative;
   z-index: 10;
   padding: 6rem 0 3rem 0; /* extra top padding for the fade */
