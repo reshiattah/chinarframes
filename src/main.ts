@@ -161,7 +161,6 @@ function isRateLimited(formId: string, cooldownMs: number = 5000): boolean {
 const canvas = document.createElement('canvas');
 canvas.id = 'wireframe';
 document.body.prepend(canvas);
-const ctx = canvas.getContext('2d')!;
 
 let dpr = window.devicePixelRatio || 1;
 function resize() {
