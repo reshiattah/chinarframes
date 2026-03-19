@@ -5,11 +5,11 @@ import { inject } from '@vercel/analytics';
 // Initialize Vercel Analytics
 inject();
 
-// ─── 2. Global Type Definitions ───
 declare global {
   interface Window {
     onYouTubeIframeAPIReady: () => void;
     YT: any;
+    gtag?: (...args: any[]) => void;
   }
 }
 
@@ -461,6 +461,14 @@ function replaceContent(html: string) {
     const currOG = document.querySelector('meta[property="' + prop + '"]');
     if (newOG && currOG) currOG.setAttribute('content', newOG.getAttribute('content') || '');
   });
+
+  // Push SPA Pageview to Google Analytics GA4
+  if (typeof window.gtag === 'function') {
+    window.gtag('config', 'G-B5EM6TB37V', {
+      'page_path': window.location.pathname,
+      'page_title': doc.title
+    });
+  }
 
   const oldContent = Array.from(document.body.children).filter(el => {
     const id = el.id;
