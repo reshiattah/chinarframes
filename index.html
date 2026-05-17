@@ -1,29 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-    content="Chinar Frames — The New Cinema. Premium cinematic presets, LUTs, overlays, and professional color grading services." />
+  <!-- Primary Meta -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Chinar Frames — Cinematic Agency, Kashmir</title>
+  <meta name="description" content="Cinematic creative digital agency and production house based in Srinagar, Kashmir. We make content that converts: video production, websites, and social strategy.">
+  <meta name="keywords" content="cinematic video production Kashmir, Srinagar videographer, reels editing India, LUT presets Kashmir, social media agency Kashmir, website development Srinagar">
+  <meta name="author" content="Chinar Frames">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#D4AF37" />
-  <meta name="robots" content="index, follow" />
-  
-  <meta property="og:description"
-    content="Premium cinematic presets, LUTs, and professional color grading by Chinar Frames." />
-  
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta name="google-site-verification" content="22Y3hJ4zXxeXsLS7YQn7EQip32iAdUXoUv_LHZwEw-g" />
+  <link rel="canonical" href="https://chinarframes.vercel.app/index.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+  <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chinarframes.vercel.app/index.html">
+  <meta property="og:title" content="Home | Chinar Frames — Cinematic Agency, Kashmir">
+  <meta property="og:description" content="Cinematic creative digital agency and production house based in Srinagar, Kashmir. We make content that converts: video production, websites, and social strategy.">
+  <meta property="og:image" content="https://chinarframes.vercel.app/og-image.jpg">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="Chinar Frames">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@chinarframes">
+  <meta name="twitter:title" content="Home | Chinar Frames — Cinematic Agency, Kashmir">
+  <meta name="twitter:description" content="Cinematic creative digital agency and production house based in Srinagar, Kashmir. We make content that converts.">
+  <meta name="twitter:image" content="https://chinarframes.vercel.app/og-image.jpg">
+
+  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "CreativeAgency",
     "name": "Chinar Frames",
+    "description": "Cinematic creative digital agency and production house based in Srinagar, Kashmir. Offering video production, website development, social media management, and cinematic LUT presets.",
     "url": "https://chinarframes.vercel.app",
-    "logo": "https://chinarframes.vercel.app/favicon.svg",
-    "description": "Chinar Frames — The New Cinema. Premium cinematic presets, LUTs, and professional color grading services.",
+    "foundingDate": "2020",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Srinagar",
+      "addressRegion": "Jammu & Kashmir",
+      "addressCountry": "IN"
+    },
+    "areaServed": ["India", "Worldwide"],
+    "serviceType": ["Video Production", "Website Development", "Social Media Management", "Color Grading", "LUT Presets"],
+    "priceRange": "₹4,999 – ₹19,999 / $99 – $399",
     "sameAs": [
       "https://instagram.com/chinarframes",
       "https://youtube.com/@chinarframes"
@@ -31,73 +54,227 @@
   }
   </script>
 
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css">
-  <title>Chinar Frames | The New Cinema</title>
-  <meta property="og:title" content="Chinar Frames | The New Cinema" />
-  <meta property="og:description" content="Premium cinematic presets, LUTs, overlays, and professional color grading services by Chinar Frames." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&fit=crop" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://chinarframes.vercel.app/" />
-  <meta name="twitter:card" content="summary_large_image" />
+  
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B5EM6TB37V"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-B5EM6TB37V');
   </script>
 </head>
-
 <body>
 
   <!-- Floating Pill Nav -->
   <nav class="pill-nav" role="navigation" aria-label="Main navigation">
     <a href="index.html" class="active">Home</a>
-    <a href="shop.html">Shop</a>
     <a href="services.html">Services</a>
+    <a href="pricing.html">Pricing</a>
     <a href="portfolio.html">Portfolio</a>
+    <a href="shop.html">Shop</a>
     <a href="bundle.html">Bundle</a>
     <a href="contact.html">Contact</a>
   </nav>
 
   <!-- Full-Screen Hero -->
   <section class="hero-fullscreen" id="hero">
-
-    <!-- The Brand Logo Block -->
-    <div class="logo-block">
+    <div class="logo-block fade-in-up">
       <h1 class="logo-main">chinar frames</h1>
       <div class="logo-sub">
-        <span class="tagline">the new cinema</span>
+        <span class="tagline">Cinematic Content from the Most Beautiful Place on Earth.</span>
         <span class="estd">ESTD<br>2020</span>
       </div>
+      <a href="contact.html" class="btn-gold" style="margin-top: 2rem; display: inline-block;">Start Your Project</a>
     </div>
-
   </section>
 
-    <footer>
-    <div class="container text-center">
+  <!-- Intro Section -->
+  <section class="container" style="padding: 6rem 1rem; text-align: center;">
+    <div class="section-header fade-in-up">
+      <span class="section-tag" style="color: var(--gold); letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">Creative Digital Agency</span>
+      <h2 style="font-size: 3rem; margin: 1rem 0;">We Make Content<br>That Converts</h2>
+      <p class="section-sub" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; line-height: 1.6; font-size: 1.1rem;">
+        From cinematic production shoots in Kashmir to social strategy for brands across the globe — we build the content that makes people stop scrolling and start buying.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3 Service Pillars -->
+  <section class="container" style="padding: 2rem 1rem 6rem;">
+    <div class="grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+      
+      <!-- PILLAR 1 -->
+      <div class="glass-card product-card fade-in-up">
+        <span style="color: var(--gold); font-size: 2rem; font-weight: 800; opacity: 0.5;">01</span>
+        <h3 style="margin: 1rem 0; font-size: 1.5rem;">Cinematic Content<br>Shoot</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+          For brands that want a premium online presence. Shot in Kashmir or at your location with Hollywood-grade color science.
+        </p>
+        <ul style="color: var(--text-muted); list-style: none; padding: 0; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.5rem; text-align: left;">
+          <li>✓ Cinematic Brand Coverage</li>
+          <li>✓ Creative Direction</li>
+          <li>✓ High-Quality Reel Footage</li>
+        </ul>
+        <a href="pricing.html" style="color: var(--gold); text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 0.9rem;">View Pricing &rarr;</a>
+      </div>
+
+      <!-- PILLAR 2 -->
+      <div class="glass-card product-card fade-in-up" style="transition-delay: 0.1s;">
+        <span style="color: var(--gold); font-size: 2rem; font-weight: 800; opacity: 0.5;">02</span>
+        <h3 style="margin: 1rem 0; font-size: 1.5rem;">High-End Reel<br>Editing</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+          Scroll-stopping edits designed for reach & engagement with cinematic transitions and sound design.
+        </p>
+        <ul style="color: var(--text-muted); list-style: none; padding: 0; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.5rem; text-align: left;">
+          <li>✓ Cinematic Transitions</li>
+          <li>✓ Professional Color Grading</li>
+          <li>✓ Sound Design & Sync</li>
+        </ul>
+        <a href="pricing.html" style="color: var(--gold); text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 0.9rem;">View Pricing &rarr;</a>
+      </div>
+
+      <!-- PILLAR 3 -->
+      <div class="glass-card product-card fade-in-up" style="transition-delay: 0.2s;">
+        <span style="color: var(--gold); font-size: 2rem; font-weight: 800; opacity: 0.5;">03</span>
+        <h3 style="margin: 1rem 0; font-size: 1.5rem;">Premium Brand<br>Photography</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+          Make your products & business look premium. We specialize in product, cafe, and lifestyle content.
+        </p>
+        <ul style="color: var(--text-muted); list-style: none; padding: 0; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.5rem; text-align: left;">
+          <li>✓ Product Photography</li>
+          <li>✓ Lifestyle Content</li>
+          <li>✓ Cafe & Brand Shoots</li>
+        </ul>
+        <a href="pricing.html" style="color: var(--gold); text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 0.9rem;">View Pricing &rarr;</a>
+      </div>
+
+      <!-- PILLAR 4 -->
+      <div class="glass-card product-card fade-in-up" style="transition-delay: 0.3s;">
+        <span style="color: var(--gold); font-size: 2rem; font-weight: 800; opacity: 0.5;">04</span>
+        <h3 style="margin: 1rem 0; font-size: 1.5rem;">Advanced Photo<br>Editing</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+          Clean, aesthetic & professional finishing. Enhance your images with expert skin retouching and detailing.
+        </p>
+        <ul style="color: var(--text-muted); list-style: none; padding: 0; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.5rem; text-align: left;">
+          <li>✓ Skin Retouching</li>
+          <li>✓ Color Enhancement</li>
+          <li>✓ Premium Detailing</li>
+        </ul>
+        <a href="pricing.html" style="color: var(--gold); text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 0.9rem;">View Pricing &rarr;</a>
+      </div>
+
+      <!-- PILLAR 5 -->
+      <div class="glass-card product-card fade-in-up" style="transition-delay: 0.4s;">
+        <span style="color: var(--gold); font-size: 2rem; font-weight: 800; opacity: 0.5;">05</span>
+        <h3 style="margin: 1rem 0; font-size: 1.5rem;">Logo Design &<br>Brand Identity</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+          Build a brand people remember. Modern, luxury, and minimal concepts for your professional brand identity.
+        </p>
+        <ul style="color: var(--text-muted); list-style: none; padding: 0; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.5rem; text-align: left;">
+          <li>✓ Modern Logo Design</li>
+          <li>✓ Luxury & Minimal Concepts</li>
+          <li>✓ Brand Color Palette</li>
+        </ul>
+        <a href="pricing.html" style="color: var(--gold); text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 0.9rem;">View Pricing &rarr;</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Advantage Section -->
+  <section style="background: var(--dark-mid); padding: 6rem 1rem;">
+    <div class="container fade-in-up">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+        <div>
+          <span style="color: var(--gold); letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">Our Advantage</span>
+          <h2 style="font-size: 3rem; margin: 1rem 0; line-height: 1.1;">Kashmir Is Not<br>Our Location.<br><span style="color: var(--gold);">It's Our Product.</span></h2>
+          <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 2rem;">
+            Every other agency in India is shooting the same cafes, the same streets, the same aesthetic. We shoot where the light is extraordinary — against Dal Lake, the Himalayas, chinars and shikharas. That visual identity is something no agency in Mumbai or Bangalore can replicate. We bring it to your brand.
+          </p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div>
+              <div style="color: var(--gold); font-size: 2.5rem; font-weight: 800;">6+</div>
+              <div style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Years of production</div>
+            </div>
+            <div>
+              <div style="color: var(--gold); font-size: 2.5rem; font-weight: 800;">50+</div>
+              <div style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Brands served</div>
+            </div>
+            <div>
+              <div style="color: var(--gold); font-size: 2.5rem; font-weight: 800;">12</div>
+              <div style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Countries reached</div>
+            </div>
+            <div>
+              <div style="color: var(--gold); font-size: 2.5rem; font-weight: 800;">3×</div>
+              <div style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Avg. engagement lift</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?q=80&w=1200&auto=format&fit=crop" style="width: 100%; border-radius: 12px; border: 1px solid var(--border);" alt="Kashmir Cinematic View">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Work -->
+  <section class="container" style="padding: 6rem 1rem;">
+    <div class="section-header fade-in-up" style="text-align: center; margin-bottom: 4rem;">
+      <h2 style="font-size: 3rem;">How We Work</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;" class="fade-in-up">
+      <div style="text-align: center;">
+        <div style="color: var(--gold); font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: 2px;">STEP 01</div>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Strategy Call</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">Free 20-minute call to understand your brand, audience, and goals. No obligation.</p>
+      </div>
+      <div style="text-align: center;">
+        <div style="color: var(--gold); font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: 2px;">STEP 02</div>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Content Plan</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">We build a content calendar tailored to your business objectives and platform.</p>
+      </div>
+      <div style="text-align: center;">
+        <div style="color: var(--gold); font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: 2px;">STEP 03</div>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Production</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">We shoot or collect footage, then edit with full cinematic post-production.</p>
+      </div>
+      <div style="text-align: center;">
+        <div style="color: var(--gold); font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: 2px;">STEP 04</div>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Deliver & Grow</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">Content delivered on time. We track results and optimise every month.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background: var(--dark-surface); padding: 8rem 1rem; text-align: center; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container fade-in-up">
+      <span style="color: var(--gold); letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">Ready to Start?</span>
+      <h2 style="font-size: 4rem; margin: 1rem 0; line-height: 1;">Let's Build Something<br>Worth Watching</h2>
+      <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 3rem;">First strategy call is free. No pitch decks. No commitment.</p>
+      <a href="contact.html" class="btn-gold" style="font-size: 1.1rem; padding: 1.2rem 3rem;">Book a Free Call</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container text-center" style="padding: 4rem 1rem;">
       <div class="social-links" style="margin-bottom: 2rem; display: flex; justify-content: center; gap: 1.5rem;">
-        <a href="https://instagram.com/chinarframes" target="_blank" style="color: var(--white); font-size: 1.5rem; transition: color 0.3s ease;">
-          <!-- Instagram Icon SVG -->
+        <a href="https://instagram.com/chinarframes" target="_blank" style="color: var(--text-primary); font-size: 1.5rem; transition: color 0.3s ease;">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
         </a>
-        <a href="https://youtube.com/c/chinarframes" target="_blank" style="color: var(--white); font-size: 1.5rem; transition: color 0.3s ease;">
-          <!-- YouTube Icon SVG -->
+        <a href="https://youtube.com/c/chinarframes" target="_blank" style="color: var(--text-primary); font-size: 1.5rem; transition: color 0.3s ease;">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
         </a>
       </div>
-      <p>&copy; <span class="copyright-year">2026</span> Chinar Frames. The New Cinema.</p>
+      <p style="color: var(--text-muted);">&copy; <span class="copyright-year">2026</span> Chinar Frames. The New Cinema.</p>
     </div>
   </footer>
 
   <script type="module" src="/src/main.ts"></script>
 </body>
-
 </html>

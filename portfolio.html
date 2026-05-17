@@ -1,168 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="Explore the cinematic portfolio of Chinar Frames — portraits, landscapes, street photography, and editorial work." />
-    <meta name="theme-color" content="#D4AF37" />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <!-- Primary Meta -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Chinar Frames — Cinematic Agency, Kashmir</title>
+  <meta name="description" content="Explore our cinematic portfolio featuring luxury hotels, global brands, and premium creators. Shot in Kashmir and around the world.">
+  <meta name="keywords" content="cinematic video portfolio, Kashmir video agency, brand commercial videography, travel filmmaking, Instagram reels editor">
+  <meta name="author" content="Chinar Frames">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#D4AF37" />
+  <link rel="canonical" href="https://chinarframes.vercel.app/portfolio.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="/src/style.css">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>professional cinematic portfolio | chinar frames</title>
-  <meta property="og:title" content="professional cinematic portfolio | chinar frames" />
-  <meta property="og:description" content="Premium cinematic presets, LUTs, overlays, and professional color grading services by Chinar Frames." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&fit=crop" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://chinarframes.vercel.app/" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B5EM6TB37V"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chinarframes.vercel.app/portfolio.html">
+  <meta property="og:title" content="Portfolio | Chinar Frames">
+  <meta property="og:description" content="Explore our cinematic portfolio featuring luxury hotels, global brands, and premium creators.">
+  <meta property="og:image" content="https://chinarframes.vercel.app/og-image.jpg">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="Chinar Frames">
 
-    gtag('config', 'G-B5EM6TB37V');
-  </script>
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@chinarframes">
+  <meta name="twitter:title" content="Portfolio | Chinar Frames">
+  <meta name="twitter:description" content="Explore our cinematic portfolio.">
+  <meta name="twitter:image" content="https://chinarframes.vercel.app/og-image.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
 </head>
-
 <body>
 
-    <!-- Pill Nav -->
-    <nav class="pill-nav" role="navigation" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="shop.html">Shop</a>
-        <a href="services.html">Services</a>
-        <a href="portfolio.html" class="active">Portfolio</a>
-        <a href="bundle.html">Bundle</a>
-        <a href="contact.html">Contact</a>
-    </nav>
+  <!-- Floating Pill Nav -->
+  <nav class="pill-nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="portfolio.html" class="active">Portfolio</a>
+    <a href="shop.html">Shop</a>
+    <a href="bundle.html">Bundle</a>
+    <a href="contact.html">Contact</a>
+  </nav>
 
-    <!-- Hero -->
-    <div class="page-hero container">
-        <h1>visual <span class="text-gold">legacy</span></h1>
-        <p class="lead">our finest cinematic work.</p>
+  <section class="page-hero container" style="padding-top: 10rem; text-align: center;">
+    <div class="section-header fade-in-up">
+      <span class="section-tag" style="color: var(--gold); letter-spacing: 2px; text-transform: uppercase;">Our Work</span>
+      <h1 style="font-size: 3.5rem; margin: 1rem 0;">Cinematic Case Studies</h1>
+      <p class="section-sub" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+        We don't just shoot pretty videos. We build content that generates ROI. Explore our work below.
+      </p>
     </div>
 
-    <!-- Filters -->
-    <div class="container filter-bar" role="group" aria-label="Portfolio filters">
-        <button class="btn btn-primary" data-filter="all">all</button>
-        <button class="btn" data-filter="portrait">portrait</button>
-        <button class="btn" data-filter="landscape">landscape</button>
-        <button class="btn" data-filter="street">street</button>
-        <button class="btn" data-filter="commercial">commercial</button>
+    <!-- Category Filter Bar -->
+    <div class="filter-bar fade-in-up" style="margin-top: 3rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+      <button class="btn btn-primary" data-filter="all" style="border-radius: 30px; font-weight: 600;">All Work</button>
+      <button class="btn" data-filter="hotels" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border); border-radius: 30px; font-weight: 600;">Hotels & Hospitality</button>
+      <button class="btn" data-filter="brands" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border); border-radius: 30px; font-weight: 600;">Brands</button>
+      <button class="btn" data-filter="creators" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border); border-radius: 30px; font-weight: 600;">Creators</button>
     </div>
+  </section>
 
-    <!-- Gallery Grid -->
-    <div class="container gallery-grid mb-4">
-
-        <!-- Item 1 (Portrait) -->
-        <div class="gallery-item" data-category="portrait">
-            <img src="https://images.unsplash.com/photo-1549032305-e816fabf3dd3?q=80&w=2670&auto=format&fit=crop"
-                alt="Golden Hour portrait photography by Chinar Frames" loading="lazy">
-            <div class="gallery-item-overlay">
-                <h3 class="text-gold">golden hour</h3>
-                <p>portrait retouch</p>
-            </div>
+  <!-- Portfolio Grid -->
+  <section class="container" style="padding: 4rem 1rem;">
+    <div id="portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem;">
+      
+      <!-- ITEM: Hotels -->
+      <div class="glass-card gallery-item filter-hotels fade-in-up" data-category="hotels" style="padding: 1rem;">
+        <div style="position: relative; overflow: hidden; border-radius: 8px;">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" alt="Luxury Resort Promo">
         </div>
-
-        <!-- Item 2 (Landscape) -->
-        <div class="gallery-item" data-category="landscape">
-            <img src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&w=2574&auto=format&fit=crop"
-                alt="Moody mountain landscape cinematic edit" loading="lazy">
-            <div class="gallery-item-overlay">
-                <h3 class="text-gold">moody peaks</h3>
-                <p>landscape edit</p>
-            </div>
+        <div style="padding: 1.5rem 1rem 0.5rem;">
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Luxury Resort Promo</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Kashmir</p>
+          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px;">
+            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">+45%</div>
+            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Direct Bookings via IG</div>
+          </div>
         </div>
-
-        <!-- Item 3 (Street) -->
-        <div class="gallery-item" data-category="street">
-            <img src="https://images.unsplash.com/photo-1542646675-53c82e6d97a5?q=80&w=2670&auto=format&fit=crop"
-                alt="Neon rain street photography cinematic grade" loading="lazy">
-            <div class="gallery-item-overlay">
-                <h3 class="text-gold">neon rain</h3>
-                <p>street photography</p>
-            </div>
-        </div>
-
-        <!-- Item 4 (Portrait) -->
-        <div class="gallery-item" data-category="portrait">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2564&auto=format&fit=crop"
-                alt="Vogue style editorial portrait retouch" loading="lazy">
-            <div class="gallery-item-overlay">
-                <h3 class="text-gold">vogue style</h3>
-                <p>editorial retouch</p>
-            </div>
-        </div>
-
-        <!-- Item 5 (Commercial) -->
-        <div class="gallery-item" data-category="commercial">
-            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=2538&auto=format&fit=crop"
-                alt="Eternal vows wedding photography color correction" loading="lazy">
-            <div class="gallery-item-overlay">
-                <h3 class="text-gold">eternal vows</h3>
-                <p>wedding correction</p>
-            </div>
-        </div>
-
-        <!-- Item 6 (Landscape) -->
-        <div class="gallery-item" data-category="landscape">
-            <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?q=80&w=2658&auto=format&fit=crop"
-                alt="Wanderlust travel photography color grading" loading="lazy">
-            <div class="gallery-item-overlay">
-                <h3 class="text-gold">wanderlust</h3>
-                <p>travel grading</p>
-            </div>
-        </div>
-
-        <!-- Item 7 (Street) -->
-        <div class="gallery-item" data-category="street">
-            <img src="https://images.unsplash.com/photo-1496450681664-3df85efbd29f?q=80&w=2670&auto=format&fit=crop"
-                alt="Neon night street cinematic view" loading="lazy">
-            <div class="gallery-item-overlay">
-                <h3 class="text-gold">neon night</h3>
-                <p>street view</p>
-            </div>
-        </div>
-
-        <!-- Item 8 (Commercial) -->
-        <div class="gallery-item" data-category="commercial">
-            <img src="https://images.unsplash.com/photo-1509233725247-49e657c54213?q=80&w=2549&auto=format&fit=crop"
-                alt="Desert gold landscape commercial edit" loading="lazy">
-            <div class="gallery-item-overlay">
-                <h3 class="text-gold">desert gold</h3>
-                <p>commercial edit</p>
-            </div>
-        </div>
-
-    </div>
-
-      <footer>
-    <div class="container text-center">
-      <div class="social-links" style="margin-bottom: 2rem; display: flex; justify-content: center; gap: 1.5rem;">
-        <a href="https://instagram.com/chinarframes" target="_blank" style="color: var(--white); font-size: 1.5rem; transition: color 0.3s ease;">
-          <!-- Instagram Icon SVG -->
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-        </a>
-        <a href="https://youtube.com/c/chinarframes" target="_blank" style="color: var(--white); font-size: 1.5rem; transition: color 0.3s ease;">
-          <!-- YouTube Icon SVG -->
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
-        </a>
       </div>
-      <p>&copy; <span class="copyright-year">2026</span> Chinar Frames. The New Cinema.</p>
+
+      <!-- ITEM: Brands -->
+      <div class="glass-card gallery-item filter-brands fade-in-up" data-category="brands" style="padding: 1rem;">
+        <div style="position: relative; overflow: hidden; border-radius: 8px;">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=600&auto=format&fit=crop" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" alt="Apparel Campaign">
+        </div>
+        <div style="padding: 1.5rem 1rem 0.5rem;">
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Streetwear Ad Campaign</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Mumbai</p>
+          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px;">
+            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">1.2M+</div>
+            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Views across Meta Network</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM: Creators -->
+      <div class="glass-card gallery-item filter-creators fade-in-up" data-category="creators" style="padding: 1rem;">
+        <div style="position: relative; overflow: hidden; border-radius: 8px;">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=600&auto=format&fit=crop" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" alt="Travel Creator Cinematic Reel">
+        </div>
+        <div style="padding: 1.5rem 1rem 0.5rem;">
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Travel Reel Post-Production</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Global Creator</p>
+          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px;">
+            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">50k+</div>
+            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">New followers in 30 days</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="background: var(--dark-surface); padding: 6rem 1rem; text-align: center; border-top: 1px solid var(--border);">
+    <div class="container fade-in-up">
+      <h2 style="font-size: 3rem; margin: 1rem 0;">Want similar results?</h2>
+      <a href="pricing.html" class="btn-gold" style="font-size: 1.1rem; padding: 1.2rem 3rem; display: inline-block; text-decoration: none; margin-top: 1rem;">View Pricing Options</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container text-center" style="padding: 4rem 1rem;">
+      <p style="color: var(--text-muted);">&copy; <span class="copyright-year">2026</span> Chinar Frames. The New Cinema.</p>
     </div>
   </footer>
 
-    <script type="module" src="/src/main.ts"></script>
+  <script>
+    // Inline script logic to hook filtering inside SPA initPageScripts
+    // handled universally in main.ts
+  </script>
+  <script type="module" src="/src/main.ts"></script>
 </body>
-
 </html>

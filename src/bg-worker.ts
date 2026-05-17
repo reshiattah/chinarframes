@@ -6,9 +6,9 @@ let H = 0;
 let time = 0;
 let mx = 0.5, my = 0.5;
 
-const LINES = 60;
-const SEGMENTS = 100;
-const LINE_GAP = 8;
+const LINES = 30;
+const SEGMENTS = 40;
+const LINE_GAP = 12;
 
 self.onmessage = (e) => {
   if (e.data.type === 'init') {

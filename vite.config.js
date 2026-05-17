@@ -22,6 +22,7 @@ export default defineConfig({
                 shop: resolve(__dirname, 'shop.html'),
                 bundle: resolve(__dirname, 'bundle.html'),
                 services: resolve(__dirname, 'services.html'),
+                pricing: resolve(__dirname, 'pricing.html'),
                 portfolio: resolve(__dirname, 'portfolio.html'),
                 about: resolve(__dirname, 'about.html'),
                 contact: resolve(__dirname, 'contact.html'),

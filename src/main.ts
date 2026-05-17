@@ -162,9 +162,9 @@ const canvas = document.createElement('canvas');
 canvas.id = 'wireframe';
 document.body.prepend(canvas);
 
-let dpr = window.devicePixelRatio || 1;
+let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 function resize() {
-  dpr = window.devicePixelRatio || 1;
+  dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   canvas.width = window.innerWidth * dpr;
   canvas.height = window.innerHeight * dpr;
   canvas.style.width = window.innerWidth + 'px';
@@ -188,7 +188,7 @@ if ('transferControlToOffscreen' in canvas) {
   bgWorker.postMessage({ 
     type: 'init', 
     canvas: offscreen, 
-    dpr: window.devicePixelRatio || 1,
+    dpr: Math.min(window.devicePixelRatio || 1, 1.5),
     W: window.innerWidth,
     H: window.innerHeight
   }, [offscreen]);
@@ -196,7 +196,7 @@ if ('transferControlToOffscreen' in canvas) {
 
 window.addEventListener('resize', () => {
   if (bgWorker) {
-    bgWorker.postMessage({ type: 'resize', dpr: window.devicePixelRatio || 1, W: window.innerWidth, H: window.innerHeight });
+    bgWorker.postMessage({ type: 'resize', dpr: Math.min(window.devicePixelRatio || 1, 1.5), W: window.innerWidth, H: window.innerHeight });
   }
 });
 
@@ -615,6 +615,33 @@ function initPageFilters() {
   });
 }
 
+function initPricingToggle() {
+  const toggleIndia = document.getElementById('toggle-india');
+  const toggleIntl = document.getElementById('toggle-intl');
+  const pricingIndia = document.getElementById('pricing-india');
+  const pricingIntl = document.getElementById('pricing-intl');
+
+  if (!toggleIndia || !toggleIntl || !pricingIndia || !pricingIntl) return;
+
+  toggleIndia.addEventListener('click', () => {
+    toggleIndia.style.background = 'var(--gold)';
+    toggleIndia.style.color = '#000';
+    toggleIntl.style.background = 'transparent';
+    toggleIntl.style.color = 'var(--text-primary)';
+    pricingIndia.style.display = 'grid';
+    pricingIntl.style.display = 'none';
+  });
+
+  toggleIntl.addEventListener('click', () => {
+    toggleIntl.style.background = 'var(--gold)';
+    toggleIntl.style.color = '#000';
+    toggleIndia.style.background = 'transparent';
+    toggleIndia.style.color = 'var(--text-primary)';
+    pricingIntl.style.display = 'grid';
+    pricingIndia.style.display = 'none';
+  });
+}
+
 function initPageScripts() {
   // Update copyright year dynamically
   document.querySelectorAll('.copyright-year').forEach(el => {
@@ -698,4 +725,7 @@ function initPageScripts() {
       if (price > 0) openUPIModal(price, name);
     });
   });
+  
+  // Initialize Pricing Toggle
+  initPricingToggle();
 }
