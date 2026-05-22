@@ -28,6 +28,7 @@ export default defineConfig({
                 contact: resolve(__dirname, 'contact.html'),
                 freebies: resolve(__dirname, 'freebies.html'),
                 admin: resolve(__dirname, 'admin.html'),
+                workflow: resolve(__dirname, 'workflow.html'),
             },
         },
     },
