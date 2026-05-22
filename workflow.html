@@ -129,13 +129,23 @@
 
   .doc-page.active {
     display: block;
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   /* ===== SHARED DOC COMPONENTS ===== */
   .doc-container {
     max-width: 800px;
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 40px 60px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.02);
+    border: 1px solid var(--mist);
   }
 
   .doc-header {
@@ -693,13 +703,18 @@
     font-weight: 500;
     cursor: pointer;
     letter-spacing: 0.3px;
-    transition: background 0.2s;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   }
 
-  .print-btn:hover { background: var(--charcoal); }
+  .print-btn:hover { 
+    background: var(--charcoal); 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  }
 
   .doc-footer {
     margin-top: 60px;
