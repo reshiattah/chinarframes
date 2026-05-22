@@ -1,9 +1,11 @@
 import './style.css';
 import './modal.css'; // Payment Modal Styles
 import { inject } from '@vercel/analytics';
+import { injectSpeedInsights } from '@vercel/speed-insights';
 
-// Initialize Vercel Analytics
+// Initialize Vercel Analytics & Speed Insights
 inject();
+injectSpeedInsights();
 
 // Inject GA4 Tracking Script Globally
 if (!document.querySelector('script[src*="G-B5EM6TB37V"]')) {
@@ -612,7 +614,7 @@ function initMasterclassUI() {
 }
 
 function initPageFilters() {
-  const filterButtons = document.querySelectorAll('.filter-bar .btn');
+  const filterButtons = document.querySelectorAll('.filter-bar .btn') as NodeListOf<HTMLElement>;
   const items = document.querySelectorAll('.gallery-item, .product-card') as NodeListOf<HTMLElement>;
 
   if (!filterButtons.length || !items.length) return;
@@ -622,24 +624,35 @@ function initPageFilters() {
       const filter = btn.getAttribute('data-filter');
       if (!filter) return;
 
-      filterButtons.forEach(b => b.classList.remove('btn-primary'));
+      filterButtons.forEach(b => {
+        b.classList.remove('btn-primary');
+        b.style.background = 'rgba(255,255,255,0.05)';
+        b.style.color = '#fff';
+      });
       btn.classList.add('btn-primary');
+      btn.style.background = '';
+      btn.style.color = '';
 
-      items.forEach(item => {
-        const category = item.getAttribute('data-category');
-        if (filter === 'all' || category === filter) {
-          item.style.display = 'block';
-          setTimeout(() => {
-            item.style.opacity = '1';
-            item.style.transform = 'scale(1)';
-          }, 10);
-        } else {
-          item.style.opacity = '0';
-          item.style.transform = 'scale(0.95)';
-          setTimeout(() => {
-            item.style.display = 'none';
-          }, 300);
-        }
+      // Defer DOM updates to next frame for better INP
+      requestAnimationFrame(() => {
+        items.forEach(item => {
+          const category = item.getAttribute('data-category');
+          const isMatch = filter === 'all' || (category && category.split(' ').includes(filter));
+          
+          if (isMatch) {
+            item.style.display = 'block';
+            requestAnimationFrame(() => {
+              item.style.opacity = '1';
+              item.style.transform = 'scale(1)';
+            });
+          } else {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+              item.style.display = 'none';
+            }, 300);
+          }
+        });
       });
     });
   });
