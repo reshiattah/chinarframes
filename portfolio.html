@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://chinarframes.vercel.app/portfolio.html">
   <meta property="og:title" content="Portfolio | Chinar Frames">
   <meta property="og:description" content="Explore our cinematic portfolio featuring luxury hotels, global brands, and premium creators.">
-  <meta property="og:image" content="https://chinarframes.vercel.app/og-image.jpg">
+  <meta property="og:image" content="https://chinarframes.vercel.app/og-image.png">
   <meta property="og:locale" content="en_IN">
   <meta property="og:site_name" content="Chinar Frames">
 
@@ -27,7 +27,7 @@
   <meta name="twitter:site" content="@chinarframes">
   <meta name="twitter:title" content="Portfolio | Chinar Frames">
   <meta name="twitter:description" content="Explore our cinematic portfolio.">
-  <meta name="twitter:image" content="https://chinarframes.vercel.app/og-image.jpg">
+  <meta name="twitter:image" content="https://chinarframes.vercel.app/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +62,8 @@
       <button class="btn" data-filter="hotels" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border); border-radius: 30px; font-weight: 600;">Hotels & Hospitality</button>
       <button class="btn" data-filter="brands" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border); border-radius: 30px; font-weight: 600;">Brands</button>
       <button class="btn" data-filter="creators" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border); border-radius: 30px; font-weight: 600;">Creators</button>
+      <button class="btn" data-filter="reels" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border); border-radius: 30px; font-weight: 600;">Reels</button>
+      <button class="btn" data-filter="social" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border); border-radius: 30px; font-weight: 600;">Social Media</button>
     </div>
   </section>
 
@@ -69,47 +71,62 @@
   <section class="container" style="padding: 4rem 1rem;">
     <div id="portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem;">
       
-      <!-- ITEM: Hotels -->
+      <!-- ITEM: Hotels (Before/After Slider) -->
       <div class="glass-card gallery-item filter-hotels fade-in-up" data-category="hotels" style="padding: 1rem;">
-        <div style="position: relative; overflow: hidden; border-radius: 8px;">
-          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" alt="Luxury Resort Promo">
+        <div style="position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 16/9;" class="ba-slider">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1549488497-6a5676ee5218?q=80&w=600&auto=format&fit=crop" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="After Grading">
+          <div class="ba-before" style="position: absolute; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; border-right: 2px solid var(--gold);">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1549488497-6a5676ee5218?q=80&w=600&auto=format&fit=crop&sat=-100" style="width: 200%; height: 100%; object-fit: cover; max-width: none;" alt="Before Grading (Log)">
+          </div>
+          <input type="range" min="0" max="100" value="50" class="ba-slider-input" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize;" oninput="this.previousElementSibling.style.width = this.value + '%'">
+          <div style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); padding: 4px 8px; font-size: 0.7rem; border-radius: 4px;">RAW LOG</div>
+          <div style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); padding: 4px 8px; font-size: 0.7rem; border-radius: 4px;">GRADED</div>
         </div>
         <div style="padding: 1.5rem 1rem 0.5rem;">
-          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Luxury Resort Promo</h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Kashmir</p>
-          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px;">
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Taj Vivanta Resort Promo</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Kashmir (Color Grading Showcase)</p>
+          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
             <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">+45%</div>
             <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Direct Bookings via IG</div>
           </div>
-        </div>
-      </div>
-
-      <!-- ITEM: Brands -->
-      <div class="glass-card gallery-item filter-brands fade-in-up" data-category="brands" style="padding: 1rem;">
-        <div style="position: relative; overflow: hidden; border-radius: 8px;">
-          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=600&auto=format&fit=crop" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" alt="Apparel Campaign">
-        </div>
-        <div style="padding: 1.5rem 1rem 0.5rem;">
-          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Streetwear Ad Campaign</h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Mumbai</p>
-          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px;">
-            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">1.2M+</div>
-            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Views across Meta Network</div>
+          <div style="font-style: italic; color: var(--text-secondary); font-size: 0.9rem; border-left: 2px solid var(--gold); padding-left: 10px;">
+            "Chinar Frames transformed our digital presence. The cinematic quality is unmatched." — Hotel Manager
           </div>
         </div>
       </div>
 
-      <!-- ITEM: Creators -->
-      <div class="glass-card gallery-item filter-creators fade-in-up" data-category="creators" style="padding: 1rem;">
-        <div style="position: relative; overflow: hidden; border-radius: 8px;">
-          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=600&auto=format&fit=crop" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" alt="Travel Creator Cinematic Reel">
+      <!-- ITEM: Brands (Video Embed) -->
+      <div class="glass-card gallery-item filter-brands filter-reels fade-in-up" data-category="brands reels" style="padding: 1rem;">
+        <div style="position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 9/16; background: #000;">
+          <iframe width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&controls=0&modestbranding=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
         </div>
         <div style="padding: 1.5rem 1rem 0.5rem;">
-          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Travel Reel Post-Production</h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Global Creator</p>
-          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px;">
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Nike Streetwear Reel</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Mumbai (Cinematic Edit)</p>
+          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">1.2M+</div>
+            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Views across Meta Network</div>
+          </div>
+          <div style="font-style: italic; color: var(--text-secondary); font-size: 0.9rem; border-left: 2px solid var(--gold); padding-left: 10px;">
+            "The engagement on this reel blew our past campaigns out of the water." — Marketing Lead
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM: Social Media -->
+      <div class="glass-card gallery-item filter-social fade-in-up" data-category="social" style="padding: 1rem;">
+        <div style="position: relative; overflow: hidden; border-radius: 8px;">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?q=80&w=600&auto=format&fit=crop" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" alt="Social Media Growth">
+        </div>
+        <div style="padding: 1.5rem 1rem 0.5rem;">
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Pahalgam Cafe Social Strategy</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Monthly Management Retainer</p>
+          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
             <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">50k+</div>
             <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">New followers in 30 days</div>
+          </div>
+          <div style="font-style: italic; color: var(--text-secondary); font-size: 0.9rem; border-left: 2px solid var(--gold); padding-left: 10px;">
+            "We handed them our Instagram, and our foot traffic tripled within a month." — Cafe Owner
           </div>
         </div>
       </div>

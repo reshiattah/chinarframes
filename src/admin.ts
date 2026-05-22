@@ -11,6 +11,7 @@ interface Product {
     name: string;
     description: string;
     price: number;
+    priceInr: number;
     category: string;
     image: string;
     badge: string;
@@ -23,6 +24,7 @@ interface Service {
     description: string;
     icon: string;
     pricing: string;
+    pricingInr: string;
     features: string;
     image: string;
     visible: boolean;
@@ -65,27 +67,27 @@ interface SiteSettings {
 const DEFAULT_PRODUCTS: Product[] = [
     {
         id: 'p1', name: 'Cinematic Master LUTs', description: 'Complete pack for Log & Rec.709 footage.',
-        price: 39.99, category: 'luts', badge: 'BEST SELLER', visible: true,
+        price: 39.99, priceInr: 3299, category: 'luts', badge: 'BEST SELLER', visible: true,
         image: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=2670&auto=format&fit=crop'
     },
     {
         id: 'p2', name: 'Moody Travel Presets', description: '10 Mobile + Desktop Presets for travel.',
-        price: 24.99, category: 'presets', badge: '', visible: true,
+        price: 24.99, priceInr: 2099, category: 'presets', badge: '', visible: true,
         image: 'https://images.unsplash.com/photo-1575936123452-b67c3203c357?q=80&w=2670&auto=format&fit=crop'
     },
     {
         id: 'p3', name: '35mm Film Grain 4K', description: 'Real scanned film grain overlays.',
-        price: 19.99, category: 'overlays', badge: '', visible: true,
+        price: 19.99, priceInr: 1699, category: 'overlays', badge: '', visible: true,
         image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2670&auto=format&fit=crop'
     },
     {
         id: 'p4', name: 'Portrait Retouch Toolkit', description: 'Brushes and presets for skin.',
-        price: 29.99, category: 'presets', badge: '', visible: true,
+        price: 29.99, priceInr: 2499, category: 'presets', badge: '', visible: true,
         image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2564&auto=format&fit=crop'
     },
     {
         id: 'p5', name: 'Street Vibes Pack', description: 'Urban moody presets for city shots.',
-        price: 24.99, category: 'presets', badge: '', visible: true,
+        price: 24.99, priceInr: 2099, category: 'presets', badge: '', visible: true,
         image: 'https://images.unsplash.com/photo-1542646675-53c82e6d97a5?q=80&w=2670&auto=format&fit=crop'
     },
 ];
@@ -94,7 +96,7 @@ const DEFAULT_SERVICES: Service[] = [
     {
         id: 's1', name: 'Photo Retouching',
         description: "Whether it's wedding photos, portraits, or commercial shots, we bring out the best in every frame. Fast turnaround, professional results.",
-        icon: '📷', pricing: 'Standard — $5/photo\nPremium — $15/photo',
+        icon: '📷', pricing: 'Standard — $5/photo\nPremium — $15/photo', pricingInr: 'Standard — ₹420/photo\nPremium — ₹1,250/photo',
         features: 'Color Correction & Lighting\nSkin Retouching\nCinematic Grade',
         image: 'https://images.unsplash.com/photo-1549488497-6a5676ee5218?q=80&w=2670&auto=format&fit=crop',
         visible: true
@@ -102,7 +104,7 @@ const DEFAULT_SERVICES: Service[] = [
     {
         id: 's2', name: 'Video Color Grading',
         description: 'Transform flat Log footage into vibrant, cinematic visuals. We work with Premiere Pro & DaVinci Resolve to deliver Netflix-ready color.',
-        icon: '🎬', pricing: 'Reels — $50\nWedding — $200+',
+        icon: '🎬', pricing: 'Reels — $50\nWedding — $200+', pricingInr: 'Reels — ₹4,200\nWedding — ₹16,500+',
         features: 'Shot Matching & Balancing\nFilm Emulation (Kodak/Fuji)\nSkin Tone Protection',
         image: '', visible: true
     },
@@ -129,7 +131,7 @@ const DEFAULT_PAGES: PageConfig[] = [
 ];
 
 const DEFAULT_CONTACT: ContactInfo = {
-    email: 'crecode1@gmail.com',
+    email: 'hello@chinarframes.com',
     whatsapp: '+91 7006604612',
     instagram: 'https://www.instagram.com/chinar.frames/',
     youtube: '',
