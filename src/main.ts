@@ -549,40 +549,7 @@ function initMasterclassUI() {
     document.body.appendChild(shutter);
   }
 
-  // Inject Custom Cursor
-  if (window.matchMedia("(pointer: fine)").matches && !document.querySelector('.cursor-dot')) {
-    const dot = document.createElement('div');
-    dot.className = 'cursor-dot';
-    const ring = document.createElement('div');
-    ring.className = 'cursor-ring';
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
 
-    let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-    let tx = cx, ty = cy;
-
-    document.addEventListener('mousemove', e => {
-      tx = e.clientX; ty = e.clientY;
-      dot.style.transform = "translate3d(" + tx + "px, " + ty + "px, 0) translate(-50%, -50%)";
-    });
-
-    const animRing = () => {
-      cx += (tx - cx) * 0.15;
-      cy += (ty - cy) * 0.15;
-      ring.style.transform = "translate3d(" + cx + "px, " + cy + "px, 0) translate(-50%, -50%)";
-      requestAnimationFrame(animRing);
-    };
-    requestAnimationFrame(animRing);
-
-    document.body.addEventListener('mouseover', (e: MouseEvent) => {
-      const tgt = e.target as HTMLElement;
-      if (tgt.closest('a') || tgt.closest('button')) {
-        document.body.classList.add('cursor-hover');
-      } else {
-        document.body.classList.remove('cursor-hover');
-      }
-    });
-  }
 
   // Inject Shopping Cart Badge
   const nav = document.querySelector('.pill-nav');

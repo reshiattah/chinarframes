@@ -1226,39 +1226,6 @@ footer .container {
   background: var(--gold);
 }
 
-/* ─── Custom Cursor ─── */
-@media (pointer: fine) {
-  body, a, button {
-    cursor: none !important;
-  }
-}
-.cursor-dot, .cursor-ring {
-  position: fixed;
-  top: 0; left: 0;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-}
-.cursor-dot {
-  width: 6px; height: 6px;
-  background-color: var(--gold);
-  transition: width 0.2s, height 0.2s, background-color 0.2s;
-}
-.cursor-ring {
-  width: 34px; height: 34px;
-  border: 1px solid rgba(212, 175, 55, 0.5);
-  transition: width 0.3s ease-out, height 0.3s ease-out, border-color 0.3s;
-}
-.cursor-hover .cursor-dot {
-  background-color: var(--white);
-}
-.cursor-hover .cursor-ring {
-  width: 65px; height: 65px;
-  border-color: rgba(255,255,255,0.2);
-  background-color: rgba(212, 175, 55, 0.05);
-}
-
 /* ─── Page Transition Shutter ─── */
 #page-shutter {
   position: fixed; inset: 0;
