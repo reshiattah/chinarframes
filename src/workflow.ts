@@ -1,5 +1,5 @@
 import { db } from "./firebase";
-import { collection, addDoc, getDoc, doc, updateDoc } from "firebase/firestore";
+import { collection, addDoc, getDoc, doc } from "firebase/firestore";
 
 export function showPage(id: string) {
   document.querySelectorAll('.doc-page').forEach(p => p.classList.remove('active'));
