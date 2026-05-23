@@ -97,7 +97,7 @@
 
       <!-- ITEM: Brands (Video Embed) -->
       <div class="glass-card gallery-item filter-brands filter-reels fade-in-up" data-category="brands reels" style="padding: 1rem;">
-        <div style="position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 9/16; background: #000;">
+        <div style="position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 16/9; background: #000;">
           <iframe width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&controls=0&modestbranding=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
         </div>
         <div style="padding: 1.5rem 1rem 0.5rem;">
@@ -148,8 +148,51 @@
   </footer>
 
   <script>
-    // Inline script logic to hook filtering inside SPA initPageScripts
-    // handled universally in main.ts
+    document.addEventListener("DOMContentLoaded", () => {
+      const filterButtons = document.querySelectorAll(".filter-bar button");
+      const galleryItems = document.querySelectorAll(".gallery-item");
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          // Reset active state for all buttons
+          filterButtons.forEach(b => {
+            b.className = "btn";
+            b.style.background = "rgba(255,255,255,0.05)";
+            b.style.borderColor = "var(--border)";
+            b.style.color = "#fff";
+          });
+          
+          // Mark clicked as active
+          btn.className = "btn btn-primary";
+          btn.style.background = "var(--gold)";
+          btn.style.borderColor = "var(--gold)";
+          btn.style.color = "#000";
+
+          const filterValue = btn.getAttribute("data-filter");
+
+          galleryItems.forEach(item => {
+            const categories = item.getAttribute("data-category") || "";
+            const isMatch = filterValue === "all" || categories.split(" ").includes(filterValue);
+            
+            if (isMatch) {
+              item.style.display = "block";
+              setTimeout(() => {
+                item.style.opacity = "1";
+                item.style.transform = "scale(1)";
+                item.style.transition = "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)";
+              }, 10);
+            } else {
+              item.style.opacity = "0";
+              item.style.transform = "scale(0.95)";
+              item.style.transition = "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)";
+              setTimeout(() => {
+                item.style.display = "none";
+              }, 400);
+            }
+          });
+        });
+      });
+    });
   </script>
   <script type="module" src="/src/main.ts"></script>
 </body>

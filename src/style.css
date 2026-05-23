@@ -15,6 +15,14 @@
   --muted: rgba(255, 255, 255, .7);
   --font: 'Outfit', sans-serif;
 
+  /* ── Card System ── */
+  --card-bg: rgba(18, 18, 18, 0.88);
+  --card-border: rgba(255, 255, 255, 0.09);
+  --card-border-hover: rgba(255, 200, 0, 0.38);
+  --card-shadow: 0 4px 32px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.05) inset;
+  --card-shadow-hover: 0 20px 60px rgba(0,0,0,0.7), 0 0 30px rgba(255,200,0,0.06);
+  --card-radius: 16px;
+
   /* Aliases for old pages that use --color-primary */
   --color-primary: #FFC800;
   --color-primary-dim: #A68300;
@@ -399,36 +407,59 @@ section {
 
 /* ─── Cards (3D Hover) ─── */
 .card-3d {
-  background: rgba(255, 255, 255, .05);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 12px;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
   padding: 2rem;
   transition: all .4s cubic-bezier(.25, .8, .25, 1);
   position: relative;
   overflow: hidden;
+  box-shadow: var(--card-shadow);
   transform: perspective(800px) rotateX(0) rotateY(0);
 }
 
 .card-3d::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(212, 175, 55, .05) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity .4s;
-  border-radius: 12px;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  border-radius: var(--card-radius);
 }
 
 .card-3d:hover {
-  border-color: var(--gold);
+  border-color: var(--card-border-hover);
   transform: perspective(800px) rotateX(2deg) rotateY(-2deg) translateY(-8px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, .5), 0 0 30px rgba(212, 175, 55, .08);
+  box-shadow: var(--card-shadow-hover);
 }
 
-.card-3d:hover::before {
-  opacity: 1
+/* ── Glass Card (used on index.html & other pages) ── */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  padding: 2rem;
+  box-shadow: var(--card-shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s, border-color .4s;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent);
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
 }
 
 /* Product & Price Cards (Deep Glass) */
@@ -437,16 +468,30 @@ section {
 .price-card,
 .card-3d,
 .service-card {
-  background: rgba(255, 255, 255, .03);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 12px;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
   overflow: hidden;
   transition: all .6s cubic-bezier(.16, 1, .3, 1);
   will-change: transform, box-shadow, border-color;
   display: flex;
   flex-direction: column;
+  box-shadow: var(--card-shadow);
+  position: relative;
+}
+
+.product-card::before,
+.price-box::before,
+.price-card::before,
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.09), transparent);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .product-card:hover,
@@ -454,10 +499,10 @@ section {
 .price-card:hover,
 .card-3d:hover,
 .service-card:hover {
-  background: rgba(255, 255, 255, .04);
-  border-color: rgba(212, 175, 55, .4);
+  background: rgba(24, 24, 24, 0.92);
+  border-color: var(--card-border-hover);
   transform: translateY(-10px) perspective(1000px) rotateX(2deg);
-  box-shadow: 0 40px 80px rgba(0, 0, 0, .7);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .product-card {
@@ -510,21 +555,21 @@ section {
 
 /* Service Cards */
 .service-card {
-  background: rgba(255, 255, 255, .04);
-  /* Match products */
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 12px;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
   padding: 2.5rem;
+  box-shadow: var(--card-shadow);
   transition: all .4s cubic-bezier(.25, .8, .25, 1);
   transform: perspective(800px) rotateX(0) rotateY(0);
 }
 
 .service-card:hover {
-  border-color: var(--gold);
+  border-color: var(--card-border-hover);
   transform: perspective(800px) rotateX(2deg) rotateY(-2deg) translateY(-8px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, .5), 0 0 30px rgba(212, 175, 55, .08);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .service-icon {
@@ -556,6 +601,52 @@ section {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2rem
+}
+
+/* Premium Responsive Grid Utilities */
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .split-layout {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    text-align: center !important;
+  }
+  .split-layout img {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+.responsive-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .responsive-grid-2 {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+}
+
+.package-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 500px) {
+  .package-features {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 /* ─── Utility ─── */
@@ -648,6 +739,18 @@ section {
 }
 
 /* ─── Gallery (Portfolio) ─── */
+.grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .grid-2x2 {
+    grid-template-columns: 1fr;
+  }
+}
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -721,18 +824,20 @@ section {
 
 /* ─── Price Cards ─── */
 .price-card {
-  border: 1px solid rgba(255, 255, 255, .1);
+  border: 1px solid var(--card-border);
   padding: 2rem;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .05);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--card-shadow);
   transition: all .35s;
 }
 
 .price-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-4px)
+  border-color: var(--card-border-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
 }
 
 /* ─── Contact Form ─── */

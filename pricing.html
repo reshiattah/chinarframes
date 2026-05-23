@@ -87,14 +87,15 @@
           </div>
           <div style="font-size: 1.8rem; font-weight: 700; color: var(--gold);">₹12,000<span style="font-size: 1rem; color: var(--text-muted); font-weight: 400;"> / month</span></div>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1.5rem;">
+        <div class="package-features">
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; 6 Cinematic Reels</div>
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Content Planning Management</div>
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; 1 Round of Revisions</div>
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Monthly Performance Summary</div>
         </div>
+        <button class="btn-gold book-service-btn" data-package="Starter Management Plan" data-price="12000" style="margin-top: 1.5rem; width: 100%; border: none;">Book Starter Plan</button>
       </div>
-
+ 
       <!-- Growth Package -->
       <div class="glass-card" style="padding: 2.5rem; border: 1px solid var(--gold); background: linear-gradient(135deg, rgba(212,175,55,0.05), rgba(0,0,0,0.6)); display: flex; flex-direction: column; position: relative;">
         <div style="position: absolute; top: 0; right: 0; background: var(--gold); color: var(--black); font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 14px; border-radius: 0 16px 0 10px;">Most Popular</div>
@@ -105,15 +106,16 @@
           </div>
           <div style="font-size: 1.8rem; font-weight: 700; color: var(--gold);">₹24,000<span style="font-size: 1rem; color: var(--text-muted); font-weight: 400;"> / month</span></div>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1.5rem;">
+        <div class="package-features">
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; 12 Cinematic Reels</div>
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Full Social Media Management</div>
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Content Strategy Planning</div>
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; 2 Rounds of Revisions</div>
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Monthly Analytics Report</div>
         </div>
+        <button class="btn-gold book-service-btn" data-package="Growth Management Plan" data-price="24000" style="margin-top: 1.5rem; width: 100%; border: none;">Book Growth Plan</button>
       </div>
-
+ 
       <!-- Premium Package -->
       <div class="glass-card" style="padding: 2.5rem; border: 1px solid rgba(212,175,55,0.1); background: rgba(0,0,0,0.4); display: flex; flex-direction: column; position: relative;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
@@ -123,7 +125,7 @@
           </div>
           <div style="font-size: 1.8rem; font-weight: 700; color: var(--gold);">₹40,000+<span style="font-size: 1rem; color: var(--text-muted); font-weight: 400;"> / month</span></div>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1.5rem;">
+        <div class="package-features">
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; 20 Cinematic Advanced Reels</div>
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Full Brand Identity Integration</div>
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Custom Content Strategy</div>
@@ -131,8 +133,58 @@
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Priority Production & Delivery</div>
           <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Monthly Strategy Call</div>
         </div>
+        <button class="btn-gold book-service-btn" data-package="Premium Management Plan" data-price="40000" style="margin-top: 1.5rem; width: 100%; border: none;">Book Premium Plan</button>
       </div>
 
+    </div>
+
+    <!-- Premium FAQ Section -->
+    <div class="glass-card fade-in-up" style="max-width: 800px; margin: 6rem auto 2rem; padding: 3rem; border-color: rgba(255, 255, 255, 0.08); background: rgba(10, 10, 10, 0.65); backdrop-filter: blur(12px); border-radius: 16px;">
+      <h3 style="font-size: 2rem; margin-bottom: 2rem; font-family: var(--font); color: #fff; text-align: center; letter-spacing: -0.5px;">Frequently Asked Questions</h3>
+      
+      <div style="display: flex; flex-direction: column; gap: 1.2rem; text-align: left;">
+        
+        <details style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 1.2rem; cursor: pointer; transition: all 0.3s;" ontoggle="this.style.borderColor = this.open ? 'var(--gold-muted)' : 'rgba(255,255,255,0.06)'">
+          <summary style="font-weight: 700; color: #fff; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; outline: none;">
+            <span>Are travel and logistics costs included in the packages?</span>
+            <span style="color: var(--gold); font-size: 1.2rem;">+</span>
+          </summary>
+          <p style="color: var(--text-secondary); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.6;">
+            Logistics, permits, and travel within Srinagar and main Kashmir destinations (Gulmarg, Pahalgam, Sonamarg) are fully covered within our production retainers. Shoot locations outside of Kashmir or requiring complex logistical overlays will be scoped and billed transparently upfront.
+          </p>
+        </details>
+
+        <details style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 1.2rem; cursor: pointer; transition: all 0.3s;" ontoggle="this.style.borderColor = this.open ? 'var(--gold-muted)' : 'rgba(255,255,255,0.06)'">
+          <summary style="font-weight: 700; color: #fff; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; outline: none;">
+            <span>What is your client revision and review process?</span>
+            <span style="color: var(--gold); font-size: 1.2rem;">+</span>
+          </summary>
+          <p style="color: var(--text-secondary); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.6;">
+            We operate through a unified **Client Workspace Portal**. We share all content strategy roadmaps and raw cuts directly in your portal. Standard retainers include 2 complete rounds of visual revisions (Starter: 1, Premium: 5) submitted directly via the portal feedback checklists within 3 business days of cut delivery.
+          </p>
+        </details>
+
+        <details style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 1.2rem; cursor: pointer; transition: all 0.3s;" ontoggle="this.style.borderColor = this.open ? 'var(--gold-muted)' : 'rgba(255,255,255,0.06)'">
+          <summary style="font-weight: 700; color: #fff; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; outline: none;">
+            <span>Do we need to pay anything immediately upon booking a plan?</span>
+            <span style="color: var(--gold); font-size: 1.2rem;">+</span>
+          </summary>
+          <p style="color: var(--text-secondary); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.6;">
+            No. The "Book Plan" CTA is a non-binding reservation inquiry. We'll set up a 20-minute strategy discovery call to align on script grids, dates, and lookbooks. A 50% production advance is due once a tailored proposal/contract is locked and signed by both parties, with the remaining balance due upon delivery of final graded files.
+          </p>
+        </details>
+
+        <details style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 1.2rem; cursor: pointer; transition: all 0.3s;" ontoggle="this.style.borderColor = this.open ? 'var(--gold-muted)' : 'rgba(255,255,255,0.06)'">
+          <summary style="font-weight: 700; color: #fff; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; outline: none;">
+            <span>What is the standard production turnaround time?</span>
+            <span style="color: var(--gold); font-size: 1.2rem;">+</span>
+          </summary>
+          <p style="color: var(--text-secondary); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.6;">
+            Standard digital assets and reel post-production cuts are delivered within 3–5 business days. Advanced commercial shoots and custom hospitality campaigns are delivered within 10–14 days. Priority 24-hour rush delivery is available on request for high-pace social retainers.
+          </p>
+        </details>
+
+      </div>
     </div>
 
     <div style="text-align: center; margin-top: 5rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 3rem;">

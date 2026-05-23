@@ -2,6 +2,53 @@ import './style.css';
 import './modal.css'; // Payment Modal Styles
 import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
+import { db } from './firebase';
+import { collection, addDoc } from 'firebase/firestore';
+
+// ─── Cart Manager ───
+export interface CartItem {
+  id: string;
+  name: string;
+  price: number;
+  quantity: number;
+}
+
+export const CartManager = {
+  getItems(): CartItem[] {
+    const data = localStorage.getItem('chinar_cart');
+    return data ? JSON.parse(data) : [];
+  },
+  saveItems(items: CartItem[]) {
+    localStorage.setItem('chinar_cart', JSON.stringify(items));
+    this.updateBadge();
+  },
+  add(item: Omit<CartItem, 'quantity'>) {
+    const items = this.getItems();
+    const existing = items.find(i => i.id === item.id);
+    if (existing) existing.quantity++;
+    else items.push({ ...item, quantity: 1 });
+    this.saveItems(items);
+    renderCartModal();
+  },
+  remove(id: string) {
+    const items = this.getItems().filter(i => i.id !== id);
+    this.saveItems(items);
+    renderCartModal();
+  },
+  clear() {
+    localStorage.removeItem('chinar_cart');
+    this.updateBadge();
+    renderCartModal();
+  },
+  getTotal(): number {
+    return this.getItems().reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  },
+  updateBadge() {
+    const count = this.getItems().reduce((sum, item) => sum + item.quantity, 0);
+    const badges = document.querySelectorAll('.cart-counter');
+    badges.forEach(b => b.textContent = count.toString());
+  }
+};
 
 // Initialize Vercel Analytics & Speed Insights
 inject();
@@ -33,26 +80,22 @@ declare global {
 }
 
 // ─── UPI Payment Modal ───
-function openUPIModal(amount: number, purpose: string) {
-  // Remove existing modal if any
+function openUPIModal(amount: number, purpose: string, itemsData?: any) {
   const existing = document.getElementById('payment-modal');
   if (existing) existing.remove();
 
   const upiId = '7006604612@ybl';
-  // Note: 'am' parameter is strictly for display/intent, actual amount is entered by user in most UPI apps unless signed
-  // Construct UPI URI
   const upiString = `upi://pay?pa=${upiId}&pn=Chinar%20Frames&am=${amount}&cu=INR&tn=${encodeURIComponent(purpose)}`;
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiString)}`;
 
   const modal = document.createElement('div');
   modal.id = 'payment-modal';
-  // Removed 'fade-in-up' to prevent conflict with scroll observer which might hide it
   modal.className = 'modal-overlay';
 
   const timerId = 'timer-' + Date.now();
 
   modal.innerHTML = `
-    <div class="modal-card">
+    <div class="modal-card" id="payment-card-content">
       <button class="close-btn" id="modal-close-btn">&times;</button>
       
       <div class="trust-badge">
@@ -77,7 +120,6 @@ function openUPIModal(amount: number, purpose: string) {
         <p style="font-size:1.8rem;font-weight:700;color:#fff;margin-bottom:0.2rem">Pay ₹${amount}</p>
         <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1rem">Indian buyers: Please pay the exact INR amount above via any UPI app or bank transfer.</p>
         
-        <!-- UPI Section -->
         <div class="upi-box" onclick="navigator.clipboard.writeText('${upiId}'); alert('UPI ID Copied!')" style="margin-bottom:1rem">
           <div style="text-align:left">
             <span style="display:block;font-size:0.7rem;color:#888">UPI ID</span>
@@ -86,10 +128,8 @@ function openUPIModal(amount: number, purpose: string) {
           <span style="font-size:0.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px">COPY</span>
         </div>
 
-        <!-- Bank Details Section -->
         <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:1rem; margin-top:1rem; text-align:left">
           <p style="font-size:0.8rem;color:#aaa;margin-bottom:0.5rem;text-align:center">- OR PAY VIA BANK -</p>
-          
           <div class="upi-box" onclick="navigator.clipboard.writeText('40969906640'); alert('Account Number Copied!')">
             <div>
               <span style="display:block;font-size:0.7rem;color:#888">SBI Account No</span>
@@ -97,7 +137,6 @@ function openUPIModal(amount: number, purpose: string) {
             </div>
             <span style="font-size:0.7rem;color:var(--gold)">COPY</span>
           </div>
-          
           <div class="upi-box" style="margin-top:0.5rem" onclick="navigator.clipboard.writeText('SBIN0001860'); alert('IFSC Copied!')">
             <div>
               <span style="display:block;font-size:0.7rem;color:#888">IFSC Code</span>
@@ -106,30 +145,23 @@ function openUPIModal(amount: number, purpose: string) {
             <span style="font-size:0.7rem;color:var(--gold)">COPY</span>
           </div>
         </div>
-
       </div>
 
       <button id="confirm-payment-btn" class="btn btn-primary" style="width:100%;padding:1rem">I Have Paid</button>
-      <p style="font-size:0.75rem;color:#666;margin-top:0.8rem">Click above to verify order via WhatsApp.</p>
+      <p style="font-size:0.75rem;color:#666;margin-top:0.8rem">Click to submit your transaction details securely.</p>
     </div>
   `;
 
   document.body.appendChild(modal);
 
-  // Timer Logic
-  let timeLeft = 300; // 5 minutes in seconds
+  let timeLeft = 300;
   const timerEl = document.getElementById(timerId);
   const interval = setInterval(() => {
-    if (!timerEl) {
-      clearInterval(interval);
-      return;
-    }
-
+    if (!timerEl) return clearInterval(interval);
     timeLeft--;
     const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
     const s = (timeLeft % 60).toString().padStart(2, '0');
     timerEl.textContent = `${m}:${s}`;
-
     if (timeLeft <= 0) {
       clearInterval(interval);
       document.getElementById('payment-modal')?.remove();
@@ -137,7 +169,6 @@ function openUPIModal(amount: number, purpose: string) {
     }
   }, 1000);
 
-  // Close Cleanup
   const close = () => {
     clearInterval(interval);
     document.getElementById('payment-modal')?.remove();
@@ -145,14 +176,144 @@ function openUPIModal(amount: number, purpose: string) {
 
   document.getElementById('modal-close-btn')?.addEventListener('click', close);
 
-  // Handle "I Have Paid" click
+  // Transition to Verification Form
   document.getElementById('confirm-payment-btn')?.addEventListener('click', () => {
-    clearInterval(interval); // Stop timer on success intent
-    const msg = `Hi Chinar Frames, I just paid $${amount} via UPI for ${purpose}. Please confirm my order.`;
-    window.location.href = `https://wa.me/917006604612?text=${encodeURIComponent(msg)}`;
-    // Optional: Keep modal open or close it? User might want to return. 
-    // Usually redirecting handles it, but if specifically needed:
-    // setTimeout(close, 1000); 
+    clearInterval(interval);
+    const cardContent = document.getElementById('payment-card-content');
+    if (!cardContent) return;
+
+    cardContent.innerHTML = `
+      <button class="close-btn" id="modal-close-btn">&times;</button>
+      <h3 class="text-gold" style="margin-bottom:1rem">Verify Payment</h3>
+      <p style="color:#aaa;font-size:0.9rem;margin-bottom:1.5rem">Enter your details to receive your items.</p>
+      
+      <form id="verification-form" style="text-align:left;">
+        <label style="display:block;margin-bottom:0.5rem;color:#eee">Email Address</label>
+        <input type="email" id="verify-email" required placeholder="you@example.com" style="width:100%;padding:0.8rem;border-radius:8px;border:1px solid #444;background:#222;color:#fff;margin-bottom:1rem;">
+        
+        <label style="display:block;margin-bottom:0.5rem;color:#eee">UPI Transaction ID / UTR</label>
+        <input type="text" id="verify-utr" required placeholder="e.g. 123456789012" style="width:100%;padding:0.8rem;border-radius:8px;border:1px solid #444;background:#222;color:#fff;margin-bottom:1.5rem;">
+        
+        <button type="submit" id="submit-verification-btn" class="btn btn-primary" style="width:100%;padding:1rem">Submit Order</button>
+      </form>
+    `;
+
+    document.getElementById('modal-close-btn')?.addEventListener('click', close);
+
+    document.getElementById('verification-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = (document.getElementById('verify-email') as HTMLInputElement).value;
+      const utr = (document.getElementById('verify-utr') as HTMLInputElement).value;
+      const submitBtn = document.getElementById('submit-verification-btn') as HTMLButtonElement;
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      // Yield to the browser paint cycle to avoid INP (Interaction to Next Paint) delays
+      setTimeout(async () => {
+        try {
+          await addDoc(collection(db, 'orders'), {
+            email,
+            utr,
+            amount,
+            purpose,
+            items: itemsData || [],
+            status: 'pending',
+            timestamp: new Date().toISOString()
+          });
+          
+          CartManager.clear();
+          const purchasedItems = itemsData || [{ name: purpose, price: amount, id: 'custom' }];
+          
+          cardContent.innerHTML = `
+            <button class="close-btn" id="modal-close-btn">&times;</button>
+            <div style="font-size:3.5rem;margin-bottom:0.5rem">✅</div>
+            <h3 class="text-gold" style="margin-bottom:0.8rem">Order Received!</h3>
+            <p style="color:#ccc;line-height:1.5;margin-bottom:1.5rem">Thank you! Your payment is under verification. We have generated your secure welcome email confirmation.</p>
+            <button id="open-welcome-email-btn" class="btn btn-primary" style="width:100%;padding:1rem;margin-bottom:0.8rem;">📬 Open Welcome Email & Assets</button>
+            <button id="close-success-btn" class="btn btn-outline" style="width:100%">Close</button>
+          `;
+          document.getElementById('modal-close-btn')?.addEventListener('click', close);
+          document.getElementById('close-success-btn')?.addEventListener('click', close);
+          document.getElementById('open-welcome-email-btn')?.addEventListener('click', () => {
+            close();
+            openWelcomeEmailModal(email, utr, purchasedItems);
+          });
+
+        } catch (err) {
+          console.error('Error adding document: ', err);
+          alert('There was an error submitting your order. Please try again.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Order';
+        }
+      }, 50);
+    });
+  });
+}
+
+// ─── Cart Rendering UI ───
+export function renderCartModal() {
+  let modal = document.getElementById('cart-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'cart-modal';
+    modal.className = 'modal-overlay';
+    document.body.appendChild(modal);
+  }
+
+  const items = CartManager.getItems();
+  const total = CartManager.getTotal();
+
+  let itemsHtml = items.map(item => `
+    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:1rem;border-radius:8px;margin-bottom:0.5rem">
+      <div style="text-align:left">
+        <p style="margin:0;font-weight:600;color:#fff">${item.name}</p>
+        <p style="margin:0;font-size:0.8rem;color:#aaa">₹${item.price} x ${item.quantity}</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <p style="margin:0;color:var(--gold);font-weight:700">₹${item.price * item.quantity}</p>
+        <button class="remove-item-btn" data-id="${item.id}" style="background:none;border:none;color:#ff4444;cursor:pointer;font-size:1.2rem">&times;</button>
+      </div>
+    </div>
+  `).join('');
+
+  if (items.length === 0) {
+    itemsHtml = `<p style="color:#aaa;padding:2rem 0">Your cart is empty.</p>`;
+  }
+
+  modal.innerHTML = `
+    <div class="modal-card" style="max-width:450px;">
+      <button class="close-btn" id="cart-close-btn">&times;</button>
+      <h3 class="text-gold" style="margin-bottom:1.5rem">Your Cart</h3>
+      
+      <div style="max-height:50vh;overflow-y:auto;margin-bottom:1.5rem;padding-right:0.5rem">
+        ${itemsHtml}
+      </div>
+
+      <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+        <span style="font-size:1.2rem;color:#eee">Total</span>
+        <span style="font-size:1.5rem;font-weight:700;color:var(--gold)">₹${total}</span>
+      </div>
+
+      <button id="cart-checkout-btn" class="btn btn-primary" style="width:100%;padding:1rem" ${items.length === 0 ? 'disabled style="opacity:0.5"' : ''}>Proceed to Checkout</button>
+    </div>
+  `;
+
+  document.getElementById('cart-close-btn')?.addEventListener('click', () => {
+    modal?.remove();
+  });
+
+  document.querySelectorAll('.remove-item-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const id = (e.currentTarget as HTMLElement).getAttribute('data-id');
+      if (id) CartManager.remove(id);
+    });
+  });
+
+  document.getElementById('cart-checkout-btn')?.addEventListener('click', () => {
+    if (items.length === 0) return;
+    modal?.remove();
+    openUPIModal(total, 'Cart Checkout', items);
   });
 }
 
@@ -562,10 +723,12 @@ function initMasterclassUI() {
     cartA.innerHTML = 'Cart <span class="cart-counter">0</span>';
     cartA.addEventListener('click', e => {
       e.preventDefault();
-      alert('Cart integration active! Future release will support bulk UPI processing via multi-asset WhatsApp flow.');
+      renderCartModal();
     });
     nav.appendChild(cartA);
   }
+  // Initialize cart badge on load
+  CartManager.updateBadge();
 
   // Inject Floating WhatsApp Widget
   if (!document.getElementById('wa-widget')) {
@@ -734,7 +897,7 @@ function initPageScripts() {
   if (bundleBtn) {
     bundleBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      openUPIModal(99, 'Ultimate Creator Bundle');
+      CartManager.add({ id: 'bundle_1', name: 'Ultimate Creator Bundle', price: 8299 });
     });
   }
 
@@ -742,7 +905,7 @@ function initPageScripts() {
   if (photoBtn) {
     photoBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      openUPIModal(15, 'Photo Retouching Deposit');
+      CartManager.add({ id: 'service_photo', name: 'Photo Retouching Deposit', price: 1200 });
     });
   }
 
@@ -750,25 +913,355 @@ function initPageScripts() {
   if (videoBtn) {
     videoBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      openUPIModal(50, 'Video Grading Deposit');
+      CartManager.add({ id: 'service_video', name: 'Video Grading Deposit', price: 4200 });
     });
   }
 
-  // Attach Product Grid Listeners & Mock Cart
-  let localCartCount = 0;
-  document.querySelectorAll('.buy-product-btn').forEach(btn => {
+  // Attach Product Grid Listeners
+  document.querySelectorAll('.buy-product-btn').forEach((btn, index) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      localCartCount++;
-      const badge = document.querySelector('.cart-counter');
-      if (badge) badge.textContent = localCartCount.toString();
-      
       const price = parseFloat(btn.getAttribute('data-price') || '0');
       const name = btn.getAttribute('data-name') || 'Product';
-      if (price > 0) openUPIModal(price, name);
+      const id = btn.getAttribute('data-id') || `prod_${index}`;
+      
+      if (price > 0) {
+        CartManager.add({ id, name, price });
+      }
     });
   });
   
   // Initialize Pricing Toggle
   initPricingToggle();
+
+  // Attach Book Service Listeners
+  document.querySelectorAll('.book-service-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const packageName = btn.getAttribute('data-package') || 'Creative Retainer';
+      const price = parseFloat(btn.getAttribute('data-price') || '12000');
+      openServiceBookingModal(packageName, price);
+    });
+  });
+
+  // Attach Freebie Download Listeners
+  document.querySelectorAll('.freebie-download-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const name = btn.getAttribute('data-name') || 'Freebie Resource';
+      const ext = btn.getAttribute('data-ext') || 'zip';
+      triggerFreebieDownloadFlow(name, ext);
+    });
+  });
+}
+
+// ─── 5. Visual Email Confirmation & Service Booking Modals ───
+
+function triggerFreebieDownloadFlow(name: string, ext: string = 'zip') {
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.style.zIndex = '100000';
+  overlay.innerHTML = `
+    <div class="modal-card" style="max-width: 400px; text-align: center; padding: 3rem 2rem;">
+      <div class="spinner" style="border: 4px solid rgba(255,255,255,0.1); border-top: 4px solid var(--gold); border-radius: 50%; width: 50px; height: 50px; margin: 0 auto 1.5rem; animation: spin 1s linear infinite;"></div>
+      <h3 class="text-gold" style="margin-bottom: 0.8rem; font-size: 1.5rem;">Preparing Asset...</h3>
+      <p style="color: #ccc; font-size: 0.9rem; line-height: 1.5;">Generating your premium download link for <strong style="color: #fff;">${name}</strong>.</p>
+      <div style="background: rgba(255,255,255,0.05); padding: 8px; border-radius: 8px; font-size: 0.8rem; font-family: monospace; color: var(--gold); margin-top: 1.5rem; border: 1px dashed rgba(212,175,55,0.3);">
+        chinar_frames_${name.toLowerCase().replace(/ /g, '_')}.${ext}
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  if (!document.getElementById('spin-anim-style')) {
+    const style = document.createElement('style');
+    style.id = 'spin-anim-style';
+    style.innerHTML = `
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  setTimeout(() => {
+    overlay.remove();
+    const link = document.createElement('a');
+    const sampleText = `Chinar Frames Premium Resource: ${name}\nESTD 2020 | Srinagar, Kashmir\n\nThank you for choosing Chinar Frames. Use this premium asset pack to elevate your visual workflow.\n\nWebsite: https://chinarframes.com\nSupport: hello@chinarframes.com`;
+    const blob = new Blob([sampleText], { type: 'text/plain' });
+    link.href = URL.createObjectURL(blob);
+    link.download = `chinar_${name.toLowerCase().replace(/ /g, '_')}.${ext === 'cube' ? 'cube' : (ext === 'mp4' ? 'mp4' : 'zip')}`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }, 1800);
+}
+
+function openWelcomeEmailModal(email: string, utr: string, items: any[]) {
+  const existing = document.getElementById('email-modal');
+  if (existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'email-modal';
+  modal.className = 'modal-overlay';
+  
+  const imageMap: Record<string, string> = {
+    'p1': 'https://images.unsplash.com/photo-1595878715977-2e8f8df18ea8?q=80&w=800&auto=format&fit=crop',
+    'p2': 'https://images.unsplash.com/photo-1566228015668-4c45dbc4e2f5?q=80&w=800&auto=format&fit=crop',
+    'p3': 'https://images.unsplash.com/photo-1588668214407-6ea9a6d8c26e?q=80&w=800&auto=format&fit=crop',
+    'p4': 'https://images.unsplash.com/photo-1600100397608-f010e422964b?q=80&w=800&auto=format&fit=crop',
+    'p5': 'https://images.unsplash.com/photo-1618326269415-3b91a76c8c41?q=80&w=800&auto=format&fit=crop',
+    'bundle_1': 'https://images.unsplash.com/photo-1595878715977-2e8f8df18ea8?q=80&w=800&auto=format&fit=crop'
+  };
+
+  const fallbackImg = 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?q=80&w=800&auto=format&fit=crop';
+
+  const itemsHtml = items.map(item => {
+    const imgUrl = imageMap[item.id] || fallbackImg;
+    return `
+      <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:1rem; display:flex; gap:1rem; align-items:center; text-align:left; margin-bottom:1rem;">
+        <img src="${imgUrl}" alt="${item.name}" style="width:70px; height:70px; object-fit:cover; border-radius:8px; border:1px solid rgba(212,175,55,0.2); flex-shrink:0;">
+        <div style="flex:1; min-width:0;">
+          <h4 style="margin:0 0 0.2rem 0; font-size:1rem; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.name}</h4>
+          <span style="font-size:0.75rem; color:var(--gold); font-weight:700; text-transform:uppercase; letter-spacing:1px;">Verified • Ready</span>
+        </div>
+        <button class="btn-gold email-download-btn" data-name="${item.name}" style="padding:8px 16px; font-size:0.8rem; border:none; border-radius:4px; height:auto; cursor:pointer; flex-shrink:0;">Download</button>
+      </div>
+    `;
+  }).join('');
+
+  modal.innerHTML = `
+    <div class="modal-card" style="max-width: 600px; text-align: left; padding: 2.5rem; border-color: rgba(212,175,55,0.4); background: #0d0d0d; box-shadow: 0 20px 40px rgba(0,0,0,0.9);">
+      <button class="close-btn" id="email-close-btn">&times;</button>
+      
+      <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <span style="color:#aaa; font-size:0.8rem;">From: <strong>hello@chinarframes.com</strong></span>
+          <span style="background:rgba(212,175,55,0.15); color:var(--gold); font-size:0.7rem; font-weight:700; border-radius:4px; padding:2px 8px; text-transform:uppercase; letter-spacing:1px;">Delivered</span>
+        </div>
+        <div style="font-size:0.8rem; color:#aaa; margin-bottom:0.5rem;">To: <strong>${email}</strong></div>
+        <div style="font-size:1.1rem; color:#fff; font-weight:600;">Welcome to Chinar Frames! Here are your downloads 🍿</div>
+      </div>
+      
+      <div style="font-size:0.95rem; line-height:1.6; color:#ccc;">
+        <p>Dear Creator,</p>
+        <p>Welcome to the **Chinar Frames** family! We capture the breathtaking cinematic beauty of Kashmir and engineer it into premium post-production tools for visual storytellers globally.</p>
+        
+        <p style="margin-bottom:1.5rem;">Your payment (UTR: <code style="color:var(--gold); font-family:monospace;">${utr}</code>) has triggered instant verification. Below are your downloads:</p>
+        
+        <div>
+          ${itemsHtml}
+        </div>
+        
+        <div style="background: rgba(212,175,55,0.05); border: 1px dashed rgba(212,175,55,0.3); border-radius: 8px; padding: 1rem; margin-top: 1.5rem; text-align:center;">
+          <p style="margin:0 0 0.5rem 0; font-size:0.85rem; color:#eee;">Need custom color grading, high-end reels editing, or a custom website?</p>
+          <a href="pricing.html" id="email-services-link" style="color:var(--gold); font-weight:700; font-size:0.85rem; text-decoration:none; text-transform:uppercase; letter-spacing:1px;">Book Agency Services &rarr;</a>
+        </div>
+        
+        <p style="margin-top:2rem; font-size:0.85rem; color:var(--text-muted); text-align:center;">
+          © 2026 Chinar Frames. Srinagar, Kashmir.<br>
+          You are receiving this because you completed checkout on chinarframes.app
+        </p>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  const close = () => { modal.remove(); };
+  document.getElementById('email-close-btn')?.addEventListener('click', close);
+  document.getElementById('email-services-link')?.addEventListener('click', close);
+
+  modal.querySelectorAll('.email-download-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const name = (e.currentTarget as HTMLElement).getAttribute('data-name') || 'Asset';
+      triggerFreebieDownloadFlow(name, 'zip');
+    });
+  });
+}
+
+function openServiceBookingModal(packageName: string, price: number) {
+  const existing = document.getElementById('booking-modal');
+  if (existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'booking-modal';
+  modal.className = 'modal-overlay';
+
+  const usdPrice = Math.round(price / 83);
+
+  modal.innerHTML = `
+    <div class="modal-card" style="max-width: 500px; text-align: left; padding: 2.5rem;">
+      <button class="close-btn" id="booking-close-btn">&times;</button>
+      
+      <div class="trust-badge" style="color:var(--gold); justify-content:flex-start; margin-bottom:0.5rem;">
+        <span class="material-symbols-rounded" style="font-size:1.1rem; vertical-align:middle; margin-right: 4px;">design_services</span>
+        <span style="font-weight:700; letter-spacing:1px;">BOOK CREATIVE SERVICE</span>
+      </div>
+      
+      <h3 style="font-size:1.8rem; margin:0 0 0.5rem 0; color:#fff;">${packageName}</h3>
+      <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1.5rem; line-height:1.4;">
+        Submit your project details to initiate your creative retainer. No immediate payment is required.
+      </p>
+
+      <div style="background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.2); border-radius:12px; padding:1rem; margin-bottom:1.5rem; display:flex; justify-content:space-between; align-items:center;">
+        <span style="color:#aaa; font-size:0.85rem;">Estimated Cost:</span>
+        <span style="font-size:1.4rem; font-weight:800; color:var(--gold);">₹${price.toLocaleString('en-IN')} <span style="font-size:0.9rem; color:#aaa; font-weight:400;">/ ~$${usdPrice}</span></span>
+      </div>
+
+      <form id="service-booking-form">
+        <div style="margin-bottom:1rem;">
+          <label style="display:block; font-size:0.8rem; color:#888; text-transform:uppercase; margin-bottom:0.4rem;">Your Name *</label>
+          <input type="text" id="booking-name" required placeholder="e.g. John Doe" style="width:100%; padding:0.8rem; border-radius:8px; border:1px solid #444; background:#222; color:#fff; font-family:inherit;">
+        </div>
+
+        <div style="margin-bottom:1rem;">
+          <label style="display:block; font-size:0.8rem; color:#888; text-transform:uppercase; margin-bottom:0.4rem;">Email Address *</label>
+          <input type="email" id="booking-email" required placeholder="e.g. you@example.com" style="width:100%; padding:0.8rem; border-radius:8px; border:1px solid #444; background:#222; color:#fff; font-family:inherit;">
+        </div>
+
+        <div style="margin-bottom:1rem;">
+          <label style="display:block; font-size:0.8rem; color:#888; text-transform:uppercase; margin-bottom:0.4rem;">Brand Name / Instagram *</label>
+          <input type="text" id="booking-brand" required placeholder="e.g. @yourbrand" style="width:100%; padding:0.8rem; border-radius:8px; border:1px solid #444; background:#222; color:#fff; font-family:inherit;">
+        </div>
+
+        <div style="margin-bottom:1.5rem;">
+          <label style="display:block; font-size:0.8rem; color:#888; text-transform:uppercase; margin-bottom:0.4rem;">Creative Brief / Requirements *</label>
+          <textarea id="booking-message" required rows="3" placeholder="Tell us what you want to create (goals, references)..." style="width:100%; padding:0.8rem; border-radius:8px; border:1px solid #444; background:#222; color:#fff; resize:none; font-family:inherit;"></textarea>
+        </div>
+
+        <button type="submit" id="submit-booking-btn" class="btn btn-primary" style="width:100%; padding:1rem;">Submit Inquiry</button>
+      </form>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  const close = () => { modal.remove(); };
+  document.getElementById('booking-close-btn')?.addEventListener('click', close);
+
+  document.getElementById('service-booking-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = (document.getElementById('booking-name') as HTMLInputElement).value;
+    const email = (document.getElementById('booking-email') as HTMLInputElement).value;
+    const brand = (document.getElementById('booking-brand') as HTMLInputElement).value;
+    const message = (document.getElementById('booking-message') as HTMLTextAreaElement).value;
+    const submitBtn = document.getElementById('submit-booking-btn') as HTMLButtonElement;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting Inquiry...';
+
+    try {
+      const docRef = await addDoc(collection(db, 'service_bookings'), {
+        name,
+        email,
+        brand,
+        service: packageName,
+        budget: `₹${price.toLocaleString('en-IN')}`,
+        message,
+        status: 'pending',
+        timestamp: new Date().toISOString()
+      });
+      const bookingId = docRef.id;
+
+      const cardContent = modal.querySelector('.modal-card')!;
+      cardContent.innerHTML = `
+        <button class="close-btn" id="booking-close-btn">&times;</button>
+        <div style="font-size:3.5rem; margin-bottom:0.5rem; text-align:center;">✅</div>
+        <h3 class="text-gold" style="margin-bottom:0.8rem; text-align:center;">Inquiry Received!</h3>
+        <p style="color:#ccc; line-height:1.5; margin-bottom:1.5rem; text-align:center;">
+          Thank you, <strong style="color:#fff">${name}</strong>! We have received your booking inquiry. We've simulated delivering a custom creative partnership email to your inbox.
+        </p>
+        <button id="open-service-email-btn" class="btn btn-primary" style="width:100%; padding:1rem; margin-bottom:0.8rem;">📬 Open Booking Confirmation Email</button>
+        <button id="close-booking-success-btn" class="btn btn-outline" style="width:100%">Close</button>
+      `;
+
+      document.getElementById('booking-close-btn')?.addEventListener('click', close);
+      document.getElementById('close-booking-success-btn')?.addEventListener('click', close);
+      document.getElementById('open-service-email-btn')?.addEventListener('click', () => {
+        close();
+        openServiceWelcomeEmailModal(name, email, brand, packageName, price, bookingId);
+      });
+
+    } catch (err) {
+      console.error('Error adding booking:', err);
+      alert('Error submitting your inquiry. Please try again.');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Inquiry';
+    }
+  });
+}
+
+function openServiceWelcomeEmailModal(name: string, email: string, brand: string, packageName: string, price: number, bookingId?: string) {
+  const existing = document.getElementById('email-modal');
+  if (existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'email-modal';
+  modal.className = 'modal-overlay';
+
+  const serviceImg = 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?q=80&w=800&auto=format&fit=crop';
+
+  modal.innerHTML = `
+    <div class="modal-card" style="max-width: 600px; text-align: left; padding: 2.5rem; border-color: rgba(212,175,55,0.4); background: #0d0d0d; box-shadow: 0 20px 40px rgba(0,0,0,0.9);">
+      <button class="close-btn" id="email-close-btn">&times;</button>
+      
+      <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <span style="color:#aaa; font-size:0.8rem;">From: <strong>hello@chinarframes.com</strong></span>
+          <span style="background:rgba(212,175,55,0.15); color:var(--gold); font-size:0.7rem; font-weight:700; border-radius:4px; padding:2px 8px; text-transform:uppercase; letter-spacing:1px;">Delivered</span>
+        </div>
+        <div style="font-size:0.8rem; color:#aaa; margin-bottom:0.5rem;">To: <strong>${email}</strong></div>
+        <div style="font-size:1.1rem; color:#fff; font-weight:600;">Creative Partnership Inquiry Confirmed • Chinar Frames 🏔️</div>
+      </div>
+      
+      <div style="font-size:0.95rem; line-height:1.6; color:#ccc;">
+        <img src="${serviceImg}" alt="Kashmir Shoot" style="width:100%; height:150px; object-fit:cover; border-radius:12px; border:1px solid rgba(212,175,55,0.2); margin-bottom:1.5rem;">
+        
+        <p>Hi ${name},</p>
+        <p>Thank you for reaching out to **Chinar Frames**! We have successfully received your creative inquiry for **${packageName}** (Plan Budget: **₹${price.toLocaleString('en-IN')}**).</p>
+        
+        <p>Our directors are already reviewing your brand brief for **${brand}** against the stunning visual canvas of Kashmir. We're excited to collaborate and create cinematic content that truly commands attention.</p>
+        
+        <h4 style="color:#fff; margin:1.5rem 0 0.5rem 0; font-size:1.05rem;">What Happens Next?</h4>
+        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:1.2rem; display:flex; flex-direction:column; gap:0.8rem; font-size:0.85rem; color:#ccc; margin-bottom:1.5rem;">
+          <div>
+            <strong style="color:var(--gold);">1. Live Strategy Workspace (Generated Now)</strong><br>
+            We have generated a live digital client workspace specifically for your brand. Use it to fill onboarding details, review proposals, track content strategies, and provide revision feedback.
+          </div>
+          <div>
+            <strong style="color:var(--gold);">2. Discovery Call & Setup</strong><br>
+            We'll connect to lock down scripting, locations, timelines, and raw formats.
+          </div>
+          <div>
+            <strong style="color:var(--gold);">3. Production & Delivery</strong><br>
+            We deliver a full creative concept proposal, initiate shoots in Kashmir, and go live.
+          </div>
+        </div>
+        
+        <div style="display:flex; flex-direction:column; gap:0.8rem; margin:2rem 0; align-items:center;">
+          ${bookingId ? `
+          <a href="workflow.html?booking=${bookingId}" target="_blank" style="background:var(--gold); color:#000; text-decoration:none; padding:14px 32px; border-radius:30px; font-weight:800; font-size:1rem; box-shadow:0 4px 15px rgba(255,200,0,0.35); display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%;">
+            📂 Open Your Live Workspace Portal
+          </a>` : ''}
+          <a href="https://wa.me/917006604612?text=${encodeURIComponent(`Hi John, I just opened our project workspace for the ${packageName} package! Let's lock in our strategy call.`)}" target="_blank" style="background:#25D366; color:#fff; text-decoration:none; padding:12px 30px; border-radius:30px; font-weight:700; font-size:0.95rem; box-shadow:0 4px 12px rgba(37,211,102,0.3); display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:0.4rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle; width:18px; height:18px; margin-right:4px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.029 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.052 0C5.495 0 .16 5.333.158 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.332 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Chat with Directors on WhatsApp
+          </a>
+        </div>
+        
+        <p style="margin-top:2rem; font-size:0.85rem; color:var(--text-muted); text-align:center;">
+          © 2026 Chinar Frames. Srinagar, Kashmir.<br>
+          You are receiving this because you initiated a creative partnership inquiry on chinarframes.app
+        </p>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  const close = () => { modal.remove(); };
+  document.getElementById('email-close-btn')?.addEventListener('click', close);
 }

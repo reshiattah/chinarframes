@@ -1,4 +1,6 @@
 import './admin.css';
+import { db } from './firebase';
+import { collection, getDocs, doc, updateDoc, deleteDoc, query, orderBy } from 'firebase/firestore';
 
 // ════════════════════════════════════════════
 //  Chinar Frames — Admin Panel Logic
@@ -6,6 +8,29 @@ import './admin.css';
 // ════════════════════════════════════════════
 
 // ─── Types ───
+interface Order {
+    id: string;
+    email: string;
+    utr: string;
+    amount: number;
+    purpose: string;
+    items: any[];
+    status: 'pending' | 'completed' | 'rejected';
+    timestamp: string;
+}
+
+interface Booking {
+    id: string;
+    name: string;
+    email: string;
+    brand: string;
+    service: string;
+    budget: string;
+    message: string;
+    status: 'pending' | 'accepted' | 'rejected';
+    timestamp: string;
+}
+
 interface Product {
     id: string;
     name: string;
@@ -227,6 +252,8 @@ let pages: PageConfig[] = loadData('pages', DEFAULT_PAGES);
 let contact: ContactInfo = loadData('contact', DEFAULT_CONTACT);
 let settings: SiteSettings = loadData('settings', DEFAULT_SETTINGS);
 let password: string = loadData('password', DEFAULT_PASSWORD);
+let orders: Order[] = [];
+let bookings: Booking[] = [];
 
 // ─── DOM Helpers ───
 const $ = (s: string) => document.querySelector(s) as HTMLElement;
@@ -371,10 +398,16 @@ function switchSection(name: string) {
     $$(`.nav-item[data-section="${name}"]`).forEach(n => n.classList.add('active'));
 
     const titles: Record<string, string> = {
-        dashboard: 'Dashboard', products: 'Products', services: 'Services',
+        dashboard: 'Dashboard', orders: 'Orders', bookings: 'Service Bookings', products: 'Products', services: 'Services',
         portfolio: 'Portfolio', pages: 'Pages', contact: 'Contact Info', settings: 'Site Settings'
     };
     $('#page-title').textContent = titles[name] || name;
+
+    if (name === 'orders') {
+        fetchOrders();
+    } else if (name === 'bookings') {
+        fetchBookings();
+    }
 }
 
 // ═══════════════════════════════════════
@@ -729,6 +762,359 @@ function renderPages() {
 };
 
 // ═══════════════════════════════════════
+//  Orders Management (Firestore)
+// ═══════════════════════════════════════
+
+async function fetchOrders() {
+    const list = $('#orders-list');
+    if (list) {
+        list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:3rem">Loading orders from Firestore...</p>';
+    }
+    
+    try {
+        const q = query(collection(db, 'orders'), orderBy('timestamp', 'desc'));
+        const querySnapshot = await getDocs(q);
+        orders = [];
+        querySnapshot.forEach((docSnap) => {
+            orders.push({
+                id: docSnap.id,
+                ...docSnap.data()
+            } as Order);
+        });
+        renderOrders();
+        updateStats();
+    } catch (err) {
+        console.error("Error fetching orders: ", err);
+        if (list) {
+            list.innerHTML = '<p style="color:var(--red);text-align:center;padding:3rem">Failed to load orders. Check console for error details.</p>';
+        }
+        toast("Failed to load orders from Firestore", true);
+    }
+}
+
+async function fetchOrdersSilent() {
+    try {
+        const q = query(collection(db, 'orders'), orderBy('timestamp', 'desc'));
+        const querySnapshot = await getDocs(q);
+        orders = [];
+        querySnapshot.forEach((docSnap) => {
+            orders.push({
+                id: docSnap.id,
+                ...docSnap.data()
+            } as Order);
+        });
+        updateStats();
+        const ordersSec = document.getElementById('sec-orders');
+        if (ordersSec && ordersSec.classList.contains('active')) {
+            renderOrders();
+        }
+    } catch (err) {
+        console.error("Silent orders fetch failed:", err);
+    }
+}
+
+function renderOrders() {
+    const list = $('#orders-list');
+    if (!list) return;
+    
+    const filter = ($('#order-status-filter') as HTMLSelectElement)?.value || 'all';
+    const filteredOrders = orders.filter(o => filter === 'all' || o.status === filter);
+
+    if (!filteredOrders.length) {
+        list.innerHTML = `<p style="color:var(--muted);text-align:center;padding:3rem">No orders found with status "${filter}".</p>`;
+        return;
+    }
+
+    list.innerHTML = filteredOrders.map(o => {
+        let dateStr = 'Unknown Date';
+        if (o.timestamp) {
+            try {
+                dateStr = new Date(o.timestamp).toLocaleString('en-IN', {
+                    day: '2-digit', month: 'short', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit', hour12: true
+                });
+            } catch (e) { dateStr = o.timestamp; }
+        }
+
+        let statusClass = 'badge-hidden';
+        if (o.status === 'completed') statusClass = 'badge-active';
+        else if (o.status === 'pending') statusClass = 'badge-category';
+
+        let itemsHtml = '';
+        if (Array.isArray(o.items) && o.items.length > 0) {
+            itemsHtml = `
+                <div class="order-items-box">
+                    ${o.items.map(item => `
+                        <div class="order-item-row">
+                            <span>${item.name || 'Digital Product'} <strong>x ${item.quantity || 1}</strong></span>
+                            <span>₹${(item.price || 0) * (item.quantity || 1)}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        } else {
+            itemsHtml = `
+                <div class="order-items-box">
+                    <div class="order-item-row">
+                        <span>${o.purpose || 'Digital Asset'} <strong>x 1</strong></span>
+                        <span>₹${o.amount || 0}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        const showApprove = o.status !== 'completed';
+        const showReject = o.status !== 'rejected';
+
+        return `
+            <div class="order-card ${o.status === 'rejected' ? 'disabled' : ''}">
+                <div class="order-card-header">
+                    <div class="order-date-id">
+                        <span class="order-date">${dateStr}</span>
+                        <span class="order-id-label">ID: ${o.id}</span>
+                    </div>
+                    <span class="item-badge ${statusClass}">${o.status}</span>
+                </div>
+                <div class="order-card-body">
+                    <div class="order-details-col">
+                        <div class="order-info-row">
+                            <span class="order-info-label">Customer</span>
+                            <span class="order-info-value">${o.email || 'N/A'}</span>
+                            ${o.email ? `<button class="copy-inline-btn" onclick="navigator.clipboard.writeText('${o.email}'); alert('Email Copied!')"><span class="material-symbols-rounded" style="font-size:0.9rem">content_copy</span> copy</button>` : ''}
+                        </div>
+                        <div class="order-info-row">
+                            <span class="order-info-label">UPI UTR / URN</span>
+                            <span class="order-info-value" style="font-family:monospace; font-weight:700;">${o.utr || 'N/A'}</span>
+                            ${o.utr ? `<button class="copy-inline-btn" onclick="navigator.clipboard.writeText('${o.utr}'); alert('UTR Copied!')"><span class="material-symbols-rounded" style="font-size:0.9rem">content_copy</span> copy</button>` : ''}
+                        </div>
+                        <div style="margin-top:0.4rem">
+                            <span class="order-info-label" style="display:block; margin-bottom:0.2rem">Purchased Items</span>
+                            ${itemsHtml}
+                        </div>
+                    </div>
+                    <div class="order-actions-col">
+                        <div class="order-amount-display">₹${o.amount || 0}</div>
+                        <div class="order-card-buttons">
+                            ${showApprove ? `<button class="btn-admin-primary" onclick="window._adminUpdateOrderStatus('${o.id}', 'completed')" style="background:var(--green); color:#000;">Approve</button>` : ''}
+                            ${showReject ? `<button class="btn-admin-secondary" onclick="window._adminUpdateOrderStatus('${o.id}', 'rejected')" style="color:var(--red); border-color:rgba(231,76,60,0.3); background:var(--red-dim);">Reject</button>` : ''}
+                            <button class="btn-admin-secondary btn-delete" onclick="window._adminDeleteOrder('${o.id}')" style="min-width:34px; padding:0; display:flex; align-items:center; justify-content:center;">
+                                <span class="material-symbols-rounded" style="font-size:1.1rem; color:var(--red)">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+(window as any)._adminUpdateOrderStatus = async (id: string, newStatus: 'completed' | 'rejected') => {
+    try {
+        const docRef = doc(db, 'orders', id);
+        await updateDoc(docRef, { status: newStatus });
+        toast(`Order status updated to "${newStatus}"`);
+        await fetchOrders();
+    } catch (err) {
+        console.error("Error updating order status: ", err);
+        toast("Failed to update status in Firestore", true);
+    }
+};
+
+(window as any)._adminDeleteOrder = async (id: string) => {
+    if (!confirm("⚠️ Are you sure you want to permanently delete this order from Firestore?")) return;
+    try {
+        const docRef = doc(db, 'orders', id);
+        await deleteDoc(docRef);
+        toast("Order deleted successfully");
+        await fetchOrders();
+    } catch (err) {
+        console.error("Error deleting order: ", err);
+        toast("Failed to delete order from Firestore", true);
+    }
+};
+
+function initOrders() {
+    $('#order-status-filter')?.addEventListener('change', () => {
+        renderOrders();
+    });
+
+    $('#refresh-orders-btn')?.addEventListener('click', () => {
+        fetchOrders();
+    });
+}
+
+// ═══════════════════════════════════════
+//  Service Bookings Management (Firestore)
+// ═══════════════════════════════════════
+
+async function fetchBookings() {
+    const list = $('#bookings-list');
+    if (list) {
+        list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:3rem">Loading bookings from Firestore...</p>';
+    }
+    
+    try {
+        const q = query(collection(db, 'service_bookings'), orderBy('timestamp', 'desc'));
+        const querySnapshot = await getDocs(q);
+        bookings = [];
+        querySnapshot.forEach((docSnap) => {
+            bookings.push({
+                id: docSnap.id,
+                ...docSnap.data()
+            } as Booking);
+        });
+        renderBookings();
+        updateStats();
+    } catch (err) {
+        console.error("Error fetching bookings: ", err);
+        if (list) {
+            list.innerHTML = '<p style="color:var(--red);text-align:center;padding:3rem">Failed to load bookings.</p>';
+        }
+        toast("Failed to load bookings from Firestore", true);
+    }
+}
+
+async function fetchBookingsSilent() {
+    try {
+        const q = query(collection(db, 'service_bookings'), orderBy('timestamp', 'desc'));
+        const querySnapshot = await getDocs(q);
+        bookings = [];
+        querySnapshot.forEach((docSnap) => {
+            bookings.push({
+                id: docSnap.id,
+                ...docSnap.data()
+            } as Booking);
+        });
+        updateStats();
+        const bookingsSec = document.getElementById('sec-bookings');
+        if (bookingsSec && bookingsSec.classList.contains('active')) {
+            renderBookings();
+        }
+    } catch (err) {
+        console.error("Silent bookings fetch failed:", err);
+    }
+}
+
+function renderBookings() {
+    const list = $('#bookings-list');
+    if (!list) return;
+    
+    const filter = ($('#booking-status-filter') as HTMLSelectElement)?.value || 'all';
+    const filteredBookings = bookings.filter(b => filter === 'all' || b.status === filter);
+
+    if (!filteredBookings.length) {
+        list.innerHTML = `<p style="color:var(--muted);text-align:center;padding:3rem">No service bookings found with status "${filter}".</p>`;
+        return;
+    }
+
+    list.innerHTML = filteredBookings.map(b => {
+        let dateStr = 'Unknown Date';
+        if (b.timestamp) {
+            try {
+                dateStr = new Date(b.timestamp).toLocaleString('en-IN', {
+                    day: '2-digit', month: 'short', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit', hour12: true
+                });
+            } catch (e) { dateStr = b.timestamp; }
+        }
+
+        let statusClass = 'badge-hidden';
+        if (b.status === 'accepted') statusClass = 'badge-active';
+        else if (b.status === 'pending') statusClass = 'badge-category';
+
+        const customBrief = encodeURIComponent(`Hi ${b.name}, John here from Chinar Frames. We received your strategy inquiry for the ${b.service} package. We reviewed your creative brief and brand ${b.brand} and love the direction! Let's lock in our 20-min strategy call.`);
+        const waLink = `https://wa.me/917006604612?text=${customBrief}`;
+
+        const showAccept = b.status !== 'accepted';
+        const showReject = b.status !== 'rejected';
+
+        return `
+            <div class="order-card ${b.status === 'rejected' ? 'disabled' : ''}">
+                <div class="order-card-header">
+                    <div class="order-date-id">
+                        <span class="order-date">${dateStr}</span>
+                        <span class="order-id-label" style="color: #3498db;">BOOKING ID: ${b.id}</span>
+                    </div>
+                    <span class="item-badge ${statusClass}">${b.status}</span>
+                </div>
+                <div class="order-card-body">
+                    <div class="order-details-col">
+                        <div class="order-info-row">
+                            <span class="order-info-label">Client Name</span>
+                            <span class="order-info-value">${b.name || 'N/A'}</span>
+                        </div>
+                        <div class="order-info-row">
+                            <span class="order-info-label">Email Address</span>
+                            <span class="order-info-value">${b.email || 'N/A'}</span>
+                            ${b.email ? `<button class="copy-inline-btn" onclick="navigator.clipboard.writeText('${b.email}'); alert('Email Copied!')"><span class="material-symbols-rounded" style="font-size:0.9rem">content_copy</span> copy</button>` : ''}
+                        </div>
+                        <div class="order-info-row">
+                            <span class="order-info-label">Brand / IG</span>
+                            <span class="order-info-value" style="font-weight:700; color:var(--gold);">${b.brand || 'N/A'}</span>
+                            ${b.brand ? `<button class="copy-inline-btn" onclick="navigator.clipboard.writeText('${b.brand}'); alert('Brand Handle Copied!')"><span class="material-symbols-rounded" style="font-size:0.9rem">content_copy</span> copy</button>` : ''}
+                        </div>
+                        <div style="margin-top:0.4rem">
+                            <span class="order-info-label" style="display:block; margin-bottom:0.2rem">Creative Brief</span>
+                            <div class="order-items-box" style="color:#ccc; font-size:0.85rem; line-height:1.4;">
+                                ${b.message || 'No requirements provided.'}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-actions-col">
+                        <div class="order-amount-display" style="color: #3498db;">${b.budget || 'Custom'}</div>
+                        <span style="font-size:0.75rem; color:var(--muted); margin-bottom:0.5rem; display:block;">Selected Service: <strong>${b.service}</strong></span>
+                        <div class="order-card-buttons">
+                            ${showAccept ? `<button class="btn-admin-primary" onclick="window._adminUpdateBookingStatus('${b.id}', 'accepted')" style="background:var(--green); color:#000;">Accept</button>` : ''}
+                            ${showReject ? `<button class="btn-admin-secondary" onclick="window._adminUpdateBookingStatus('${b.id}', 'rejected')" style="color:var(--red); border-color:rgba(231,76,60,0.3); background:var(--red-dim);">Reject</button>` : ''}
+                            <a href="workflow.html?booking=${b.id}" target="_blank" class="btn-admin-secondary" style="display:inline-flex; align-items:center; justify-content:center; background:var(--gold); color:#000; border:none; padding: 0 0.8rem; height:34px; border-radius:4px; text-decoration:none; font-size:0.78rem; font-weight:700;">Workspace</a>
+                            <a href="${waLink}" target="_blank" class="btn-admin-secondary" style="display:inline-flex; align-items:center; justify-content:center; background:#25D366; color:#fff; border:none; padding: 0 0.8rem; height:34px; border-radius:4px; text-decoration:none; font-size:0.78rem; font-weight:700;">WhatsApp</a>
+                            <button class="btn-admin-secondary btn-delete" onclick="window._adminDeleteBooking('${b.id}')" style="min-width:34px; padding:0; display:flex; align-items:center; justify-content:center;">
+                                <span class="material-symbols-rounded" style="font-size:1.1rem; color:var(--red)">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+(window as any)._adminUpdateBookingStatus = async (id: string, newStatus: 'accepted' | 'rejected') => {
+    try {
+        const docRef = doc(db, 'service_bookings', id);
+        await updateDoc(docRef, { status: newStatus });
+        toast(`Booking status updated to "${newStatus}"`);
+        await fetchBookings();
+    } catch (err) {
+        console.error("Error updating booking status: ", err);
+        toast("Failed to update booking status", true);
+    }
+};
+
+(window as any)._adminDeleteBooking = async (id: string) => {
+    if (!confirm("⚠️ Are you sure you want to permanently delete this booking inquiry?")) return;
+    try {
+        const docRef = doc(db, 'service_bookings', id);
+        await deleteDoc(docRef);
+        toast("Booking deleted successfully");
+        await fetchBookings();
+    } catch (err) {
+        console.error("Error deleting booking: ", err);
+        toast("Failed to delete booking", true);
+    }
+};
+
+function initBookings() {
+    $('#booking-status-filter')?.addEventListener('change', () => {
+        renderBookings();
+    });
+
+    $('#refresh-bookings-btn')?.addEventListener('click', () => {
+        fetchBookings();
+    });
+}
+
+// ═══════════════════════════════════════
 //  Contact Info
 // ═══════════════════════════════════════
 
@@ -826,10 +1212,25 @@ function initSettings() {
 // ═══════════════════════════════════════
 
 function updateStats() {
-    $('#stat-products').textContent = products.filter(p => p.visible).length.toString();
-    $('#stat-services').textContent = services.filter(s => s.visible).length.toString();
-    $('#stat-portfolio').textContent = portfolio.filter(g => g.visible).length.toString();
-    $('#stat-pages').textContent = pages.filter(p => p.visible).length.toString();
+    const prodEl = $('#stat-products');
+    if (prodEl) prodEl.textContent = products.filter(p => p.visible).length.toString();
+
+    const servEl = $('#stat-services');
+    if (servEl) servEl.textContent = services.filter(s => s.visible).length.toString();
+
+    const bookingsCount = bookings.filter(b => b.status === 'pending').length;
+    const statBookingsEl = document.getElementById('stat-bookings');
+    if (statBookingsEl) statBookingsEl.textContent = bookingsCount.toString();
+    
+    // Live Firestore-linked Stats
+    const pendingOrdersCount = orders.filter(o => o.status === 'pending').length;
+    const totalRev = orders.filter(o => o.status === 'completed').reduce((sum, o) => sum + (o.amount || 0), 0);
+
+    const pendingEl = document.getElementById('stat-pending-orders');
+    if (pendingEl) pendingEl.textContent = pendingOrdersCount.toString();
+
+    const revenueEl = document.getElementById('stat-revenue');
+    if (revenueEl) revenueEl.textContent = `₹${totalRev.toLocaleString('en-IN')}`;
 }
 
 // ═══════════════════════════════════════
@@ -843,7 +1244,10 @@ function refreshAll() {
     renderPages();
     renderContact();
     renderSettings();
-    updateStats();
+    
+    // Fetch orders and bookings silently to update stats on dashboard
+    fetchOrdersSilent();
+    fetchBookingsSilent();
 }
 
 // ═══════════════════════════════════════
@@ -859,4 +1263,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initPortfolio();
     initContact();
     initSettings();
+    initOrders();
+    initBookings();
 });

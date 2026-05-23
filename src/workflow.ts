@@ -1,5 +1,9 @@
 import { db } from "./firebase";
-import { collection, addDoc, getDoc, doc } from "firebase/firestore";
+import { collection, addDoc, getDoc, doc, query, where, getDocs, updateDoc } from "firebase/firestore";
+
+// Track loaded shared documents state
+export let savedDocIds: Record<string, string> = {};
+export let currentBookingId: string | null = null;
 
 export function showPage(id: string) {
   document.querySelectorAll('.doc-page').forEach(p => p.classList.remove('active'));
@@ -23,15 +27,17 @@ export function toggleCheck(el: HTMLElement) {
 export function setApproval(el: HTMLElement, type: 'approve' | 'revise' | 'reshoot') {
   document.querySelectorAll('[id^="appr-"]').forEach(e => {
     (e as HTMLElement).style.borderColor = 'var(--mist)';
-    (e as HTMLElement).style.background = 'white';
+    (e as HTMLElement).style.background = 'rgba(255,255,255,0.02)';
+    (e as HTMLElement).style.color = 'var(--white)';
   });
   const colors: Record<string, string[]> = { 
-    approve: ['#E6F4EA','#2D8A3E'], 
-    revise: ['#FDF6E7','#8B6310'], 
-    reshoot: ['#FEF0F0','#C0392B'] 
+    approve: ['rgba(45,138,62,0.15)','#2D8A3E','#ffffff'], 
+    revise: ['rgba(255,200,0,0.15)','#FFC800','#ffffff'], 
+    reshoot: ['rgba(192,57,43,0.15)','#C0392B','#ffffff'] 
   };
   el.style.background = colors[type][0];
   el.style.borderColor = colors[type][1];
+  el.style.color = colors[type][2];
 }
 
 export function setDates() {
@@ -55,16 +61,159 @@ export function setDates() {
   }
 }
 
-// Assign globally so inline onClick works in the HTML
+// Custom Premium Toast Alert Injector
+export function showToast(msg: string) {
+  const existing = document.querySelector('.custom-toast');
+  if (existing) existing.remove();
+  
+  const t = document.createElement('div');
+  t.className = 'custom-toast';
+  t.innerHTML = `<span>✨</span><span>${msg}</span>`;
+  document.body.appendChild(t);
+  setTimeout(() => {
+    t.style.opacity = '0';
+    t.style.transform = 'translateY(15px)';
+    t.style.transition = 'all 0.35s ease';
+    setTimeout(() => t.remove(), 400);
+  }, 3500);
+}
+
+// Live Dynamic Invoice Math Calculator
+export function calculateInvoice() {
+  const table = document.querySelector('#page-invoice table') as HTMLTableElement;
+  if (!table) return;
+  
+  let subtotal = 0;
+  const rows = table.querySelectorAll('tbody tr');
+  rows.forEach((row) => {
+    const tableRow = row as HTMLTableRowElement;
+    const qtyInput = tableRow.cells[1]?.querySelector('input') as HTMLInputElement;
+    const priceInput = tableRow.cells[2]?.querySelector('input') as HTMLInputElement;
+    const amountCell = tableRow.cells[3] as HTMLTableCellElement;
+    
+    if (qtyInput && priceInput && amountCell) {
+      const qty = parseFloat(qtyInput.value) || 0;
+      const price = parseFloat(priceInput.value) || parseFloat(priceInput.placeholder) || 0;
+      const amount = qty * price;
+      
+      amountCell.textContent = amount > 0 ? `₹${amount.toLocaleString('en-IN')}` : '—';
+      subtotal += amount;
+    }
+  });
+
+  const gst = Math.round(subtotal * 0.18);
+  const total = subtotal + gst;
+
+  // Update displays in real-time
+  document.querySelectorAll('#page-invoice span').forEach((el) => {
+    if (el.textContent === 'Subtotal') {
+      el.nextElementSibling!.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+    } else if (el.textContent === 'GST (18%)') {
+      el.nextElementSibling!.textContent = `₹${gst.toLocaleString('en-IN')}`;
+    }
+  });
+
+  const totalEl = document.querySelector('#page-invoice .invoice-total-amount');
+  if (totalEl) {
+    totalEl.textContent = `₹${total.toLocaleString('en-IN')}`;
+  }
+}
+
+// Baseline prefill helper
+export function prefillDefaultFields(booking: any) {
+  document.querySelectorAll('input, select, textarea').forEach((el: any) => {
+    const label = el.previousElementSibling?.textContent?.toLowerCase() || '';
+    const placeholder = el.placeholder?.toLowerCase() || '';
+    
+    if (placeholder.includes('business name') || placeholder.includes('client / business name') || label.includes('client name') || label.includes('business name')) {
+      el.value = booking.brand || booking.name || '';
+    } else if (label.includes('contact person') || label.includes('full name') || placeholder.includes('full name')) {
+      el.value = booking.name || '';
+    } else if (label.includes('email address') || placeholder.includes('hello@business.com') || placeholder.includes('email')) {
+      el.value = booking.email || '';
+    } else if (label.includes('instagram') || placeholder.includes('@yourbrand') || placeholder.includes('instagram handle')) {
+      el.value = booking.brand || '';
+    } else if (placeholder.includes('tell us what you sell') || label.includes('creative brief') || placeholder.includes('goals, references') || placeholder.includes('narrative arc') || label.includes('proposal note')) {
+      el.value = booking.message || '';
+    } else if (label.includes('billed to')) {
+      el.value = booking.name || '';
+    }
+  });
+
+  // Prefill invoice details
+  const serviceInput = document.querySelector('#page-invoice table input[placeholder*="Cinematic Reels"]') as HTMLInputElement;
+  if (serviceInput) {
+    serviceInput.value = `Cinematic Content (${booking.service} Package)`;
+  }
+  
+  const priceInput = document.querySelector('#page-invoice table input[placeholder="2000"]') as HTMLInputElement;
+  if (priceInput) {
+    let basePrice = 2000;
+    if (booking.service === 'Starter') basePrice = 2000; // 6 reels * 2000 = 12000
+    else if (booking.service === 'Growth') basePrice = 2000; // 12 reels * 2000 = 24000
+    else if (booking.service === 'Premium') basePrice = 2000; // 20 reels * 2000 = 40000
+    priceInput.value = String(basePrice);
+  }
+
+  // Set Recommended Package Select
+  document.querySelectorAll('select').forEach((sel: any) => {
+    for (let option of sel.options) {
+      if (option.text.includes(booking.service)) {
+        sel.value = option.value;
+        break;
+      }
+    }
+  });
+
+  calculateInvoice();
+}
+
+// Map saved Firestore records to workspace page elements
+export function populatePageFields(pageType: string, data: any) {
+  const page = document.getElementById('page-' + pageType);
+  if (!page) return;
+
+  page.querySelectorAll('input, select, textarea').forEach((el: any) => {
+    const key = el.name || el.placeholder || el.previousElementSibling?.textContent || 'field';
+    if (data[key] !== undefined) {
+      el.value = data[key];
+    }
+  });
+
+  // Checkboxes
+  if (data._checkboxes) {
+    page.querySelectorAll('.check-item').forEach((item: any, idx) => {
+      const box = item.querySelector('.check-box');
+      const label = item.querySelector('.check-label')?.textContent || `item_${idx}`;
+      if (data._checkboxes[label] !== undefined) {
+        if (data._checkboxes[label]) box.classList.add('checked');
+        else box.classList.remove('checked');
+      }
+    });
+  }
+
+  // Approval status for feedback page
+  if (pageType === 'feedback' && data.approvalStatus) {
+    const apprBtn = document.getElementById('appr-' + data.approvalStatus);
+    if (apprBtn) {
+      setApproval(apprBtn, data.approvalStatus);
+    }
+  }
+
+  if (pageType === 'invoice') {
+    calculateInvoice();
+  }
+}
+
+// Assign globally so inline HTML onclicks work
 (window as any).showPage = showPage;
 (window as any).toggleCheck = toggleCheck;
 (window as any).setApproval = setApproval;
+(window as any).calculateInvoice = calculateInvoice;
 
-// Firebase integration examples
 export async function saveDocument(collectionName: string, data: any) {
   try {
     const docRef = await addDoc(collection(db, collectionName), data);
-    console.log("Document written with ID: ", docRef.id);
     return docRef.id;
   } catch (e) {
     console.error("Error adding document: ", e);
@@ -86,52 +235,126 @@ export async function loadDocument(collectionName: string, docId: string) {
   }
 }
 
-// Parse URL params for viewer mode
+// Main Workspace initialization
 document.addEventListener("DOMContentLoaded", async () => {
   setDates();
   
-  const params = new URLSearchParams(window.location.search);
-  const docId = params.get("doc");
-  const type = params.get("type"); // e.g., 'invoice', 'proposal'
+  // Attach invoice calculate listeners to quantity and price inputs
+  const invoiceTable = document.querySelector('#page-invoice table');
+  if (invoiceTable) {
+    invoiceTable.addEventListener('input', calculateInvoice);
+  }
 
-  if (docId && type) {
-    // Viewer mode - Load document from Firebase and populate
+  const params = new URLSearchParams(window.location.search);
+  const bookingId = params.get("booking");
+  const docId = params.get("doc");
+  const type = params.get("type"); 
+
+  if (bookingId) {
+    currentBookingId = bookingId;
+    console.log("Workspace running in Booking mode:", bookingId);
+    
+    // 1. Fetch booking info to prefill baseline fields
+    try {
+      const bSnap = await getDoc(doc(db, 'service_bookings', bookingId));
+      if (bSnap.exists()) {
+        const bookingData = bSnap.data();
+        console.log("Prefilling workspace with booking data:", bookingData);
+        prefillDefaultFields(bookingData);
+      }
+    } catch (err) {
+      console.error("Failed to fetch booking metadata:", err);
+    }
+
+    // 2. Fetch all shared workflow documents under this booking in parallel
+    const collectionsList = ['proposal', 'contract', 'invoice', 'onboarding', 'strategy', 'feedback', 'analytics'];
+    for (const col of collectionsList) {
+      try {
+        const q = query(collection(db, col), where("bookingId", "==", bookingId));
+        const snap = await getDocs(q);
+        if (!snap.empty) {
+          const docData = snap.docs[0].data();
+          const savedId = snap.docs[0].id;
+          savedDocIds[col] = savedId;
+          console.log(`Loaded saved shared document for ${col}:`, savedId);
+          populatePageFields(col, docData);
+        }
+      } catch (err) {
+        console.error(`Error querying saved doc for ${col}:`, err);
+      }
+    }
+  } else if (docId && type) {
+    // Legacy viewer mode fallback
     const data = await loadDocument(type, docId);
     if (data) {
-      console.log("Loaded document data:", data);
-      // Here you would bind data to HTML fields based on document type
-      // And perhaps set form fields to disabled/readonly for the client
+      populatePageFields(type, data);
     }
   }
 });
 
+// Collaborative Save/Update Hook
 export async function saveToDatabase(btn: HTMLElement) {
-  // Find which page is active to know what collection we're saving to
   const activePage = document.querySelector('.doc-page.active');
   if (!activePage) return;
   
   const type = activePage.id.replace('page-', '');
+  if (type === 'overview') return;
+
+  const data: any = { 
+    updatedAt: new Date().toISOString(),
+    bookingId: currentBookingId || "" 
+  };
   
-  // Basic serialization of form fields for demo purposes
-  const data: any = { createdAt: new Date() };
+  // Serialize fields
   activePage.querySelectorAll('input, select, textarea').forEach((el: any) => {
-    if (el.placeholder || el.name || el.previousElementSibling?.textContent) {
-      const key = el.name || el.placeholder || el.previousElementSibling?.textContent || 'field';
-      data[key] = el.value || el.innerText;
-    }
+    const key = el.name || el.placeholder || el.previousElementSibling?.textContent || 'field';
+    data[key] = el.value || el.innerText;
   });
 
-  const originalText = btn.innerText;
-  btn.innerText = "Saving...";
+  // Checkboxes
+  const checkboxes: Record<string, boolean> = {};
+  activePage.querySelectorAll('.check-item').forEach((item: any, idx) => {
+    const box = item.querySelector('.check-box');
+    const label = item.querySelector('.check-label')?.textContent || `item_${idx}`;
+    checkboxes[label] = box.classList.contains('checked');
+  });
+  if (Object.keys(checkboxes).length > 0) {
+    data._checkboxes = checkboxes;
+  }
+
+  // Approval status (feedback page)
+  if (type === 'feedback') {
+    const activeAppr = activePage.querySelector('[id^="appr-"][style*="background"]');
+    if (activeAppr) {
+      data.approvalStatus = activeAppr.id.replace('appr-', '');
+    }
+  }
+
+  const button = btn as HTMLButtonElement;
+  const originalText = button.innerText;
+  button.innerText = "Syncing Document...";
+  button.disabled = true;
+
   try {
-    const id = await saveDocument(type, data);
-    if (id) {
-      alert(`Saved ${type} to database! Share link: \n${window.location.origin}/workflow.html?type=${type}&doc=${id}`);
+    let docId = savedDocIds[type];
+    if (docId) {
+      // Update existing document
+      await updateDoc(doc(db, type, docId), data);
+      showToast(`Document [${type.toUpperCase()}] updated in real-time!`);
+    } else {
+      // Create new document
+      const newId = await saveDocument(type, data);
+      if (newId) {
+        savedDocIds[type] = newId;
+        showToast(`Document [${type.toUpperCase()}] saved and linked to cloud!`);
+      }
     }
   } catch (err) {
-    alert("Failed to save. Check console for details.");
+    console.error("Error saving document to cloud:", err);
+    alert("Failed to sync document. Check console.");
   } finally {
-    btn.innerText = originalText;
+    button.innerText = originalText;
+    button.disabled = false;
   }
 }
 
