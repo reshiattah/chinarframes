@@ -777,7 +777,7 @@ function initMasterclassUI() {
 }
 
 function initPageFilters() {
-  const filterButtons = document.querySelectorAll('.filter-bar .btn') as NodeListOf<HTMLElement>;
+  const filterButtons = document.querySelectorAll('.segmented-control button, .filter-bar .btn') as NodeListOf<HTMLElement>;
   const items = document.querySelectorAll('.gallery-item, .product-card') as NodeListOf<HTMLElement>;
 
   if (!filterButtons.length || !items.length) return;
@@ -789,12 +789,11 @@ function initPageFilters() {
 
       filterButtons.forEach(b => {
         b.classList.remove('btn-primary');
-        b.style.background = 'rgba(255,255,255,0.05)';
-        b.style.color = '#fff';
+        b.style.background = '';
+        b.style.color = '';
+        b.style.boxShadow = '';
       });
       btn.classList.add('btn-primary');
-      btn.style.background = '';
-      btn.style.color = '';
 
       // Defer DOM updates to next frame for better INP
       requestAnimationFrame(() => {
@@ -881,7 +880,7 @@ function initPageScripts() {
   });
 
   // Re-initialize page filters if bar exists
-  if (document.querySelector('.filter-bar')) {
+  if (document.querySelector('.segmented-control') || document.querySelector('.filter-bar')) {
     initPageFilters();
   }
 

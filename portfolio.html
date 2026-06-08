@@ -56,23 +56,20 @@
       </p>
     </div>
 
-    <!-- Category Filter Bar -->
-    <div class="filter-bar fade-in-up" style="margin-top: 3rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-      <button class="btn btn-primary" data-filter="all" style="border-radius: 30px; font-weight: 600;">All Work</button>
-      <button class="btn" data-filter="hotels" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border); border-radius: 30px; font-weight: 600;">Hotels & Hospitality</button>
-      <button class="btn" data-filter="brands" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border); border-radius: 30px; font-weight: 600;">Brands</button>
-      <button class="btn" data-filter="creators" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border); border-radius: 30px; font-weight: 600;">Creators</button>
-      <button class="btn" data-filter="reels" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border); border-radius: 30px; font-weight: 600;">Reels</button>
-      <button class="btn" data-filter="social" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border); border-radius: 30px; font-weight: 600;">Social Media</button>
+    <!-- Category Filter Bar (Segmented Control Layout) -->
+    <div class="segmented-control fade-in-up">
+      <button class="btn btn-primary" data-filter="all">All Work</button>
+      <button class="btn" data-filter="cinematic">🎥 Cinematic Work</button>
+      <button class="btn" data-filter="digital">💻 Web &amp; Digital</button>
     </div>
   </section>
 
   <!-- Portfolio Grid -->
   <section class="container" style="padding: 4rem 1rem;">
-    <div id="portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem;">
+    <div id="portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 2rem;">
       
       <!-- ITEM: Hotels (Before/After Slider) -->
-      <div class="glass-card gallery-item filter-hotels fade-in-up" data-category="hotels" style="padding: 1rem;">
+      <div class="glass-card gallery-item filter-cinematic fade-in-up" data-category="cinematic" style="padding: 1rem;">
         <div style="position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 16/9;" class="ba-slider">
           <img loading="lazy" src="https://images.unsplash.com/photo-1542051812-ba6190db013e?q=80&w=600&auto=format&fit=crop" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="After Grading">
           <div class="ba-before" style="position: absolute; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; border-right: 2px solid var(--gold);">
@@ -95,14 +92,17 @@
         </div>
       </div>
 
-      <!-- ITEM: Brands (Video Embed) -->
-      <div class="glass-card gallery-item filter-brands filter-reels fade-in-up" data-category="brands reels" style="padding: 1rem;">
+      <!-- ITEM: Brands (Video Embed) - Optimized HTML5 loop video with GPU transition -->
+      <div class="glass-card gallery-item filter-cinematic fade-in-up" data-category="cinematic" style="padding: 1rem;">
         <div style="position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 16/9; background: #000;">
-          <iframe width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&controls=0&modestbranding=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+          <video class="gpu-accelerated" autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.85); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);" onmouseover="this.style.transform='scale(1.08)'; this.style.filter='brightness(1.05)';" onmouseout="this.style.transform='scale(1)'; this.style.filter='brightness(0.85)';">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-himalayan-valley-with-mountains-in-background-42170-large.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
         </div>
         <div style="padding: 1.5rem 1rem 0.5rem;">
           <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Nike Streetwear Reel</h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Mumbai (Cinematic Edit)</p>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Valley Aerial &amp; Product Motion</p>
           <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
             <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">1.2M+</div>
             <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Views across Meta Network</div>
@@ -114,9 +114,9 @@
       </div>
 
       <!-- ITEM: Social Media -->
-      <div class="glass-card gallery-item filter-social fade-in-up" data-category="social" style="padding: 1rem;">
+      <div class="glass-card gallery-item filter-cinematic fade-in-up" data-category="cinematic" style="padding: 1rem;">
         <div style="position: relative; overflow: hidden; border-radius: 8px;">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?q=80&w=600&auto=format&fit=crop" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" alt="Social Media Growth">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?q=80&w=600&auto=format&fit=crop" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" alt="Social Media Growth">
         </div>
         <div style="padding: 1.5rem 1rem 0.5rem;">
           <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Pahalgam Cafe Social Strategy</h3>
@@ -131,13 +131,70 @@
         </div>
       </div>
 
+      <!-- ITEM: Web & Digital 1 -->
+      <div class="glass-card gallery-item filter-digital fade-in-up" data-category="digital" style="padding: 1rem;">
+        <div style="position: relative; overflow: hidden; border-radius: 8px;">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" alt="Headless E-commerce Design System">
+        </div>
+        <div style="padding: 1.5rem 1rem 0.5rem;">
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Kashmir Loom E-Commerce</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Headless Shopify Store &amp; Identity</p>
+          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">+180%</div>
+            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Sales Lift in 90 Days</div>
+          </div>
+          <div style="font-style: italic; color: var(--text-secondary); font-size: 0.9rem; border-left: 2px solid var(--gold); padding-left: 10px;">
+            "Our digital revenue surpassed retail sales in just three months thanks to Chinar's clean, premium design." — Brand Founder
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM: Web & Digital 2 -->
+      <div class="glass-card gallery-item filter-digital fade-in-up" data-category="digital" style="padding: 1rem;">
+        <div style="position: relative; overflow: hidden; border-radius: 8px;">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" alt="Interactive Retreat Booking Portal">
+        </div>
+        <div style="padding: 1.5rem 1rem 0.5rem;">
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Khyber Booking Portal</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Interactive Next.js Web App</p>
+          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">3x Faster</div>
+            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Room Booking &amp; API Load</div>
+          </div>
+          <div style="font-style: italic; color: var(--text-secondary); font-size: 0.9rem; border-left: 2px solid var(--gold); padding-left: 10px;">
+            "A stunning interface that perfectly captures the prestige of our resort and runs seamlessly." — Operations Director
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM: Web & Digital 3 -->
+      <div class="glass-card gallery-item filter-digital fade-in-up" data-category="digital" style="padding: 1rem;">
+        <div style="position: relative; overflow: hidden; border-radius: 8px;">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=600&auto=format&fit=crop" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" alt="Design System guidelines">
+        </div>
+        <div style="padding: 1.5rem 1rem 0.5rem;">
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Zenith Tech Identity</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Brand Strategy &amp; Complete Design System</p>
+          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">2x Lift</div>
+            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Corporate Lead Conversions</div>
+          </div>
+          <div style="font-style: italic; color: var(--text-secondary); font-size: 0.9rem; border-left: 2px solid var(--gold); padding-left: 10px;">
+            "Our corporate pitch conversion doubled after implementing Chinar's high-contrast brand assets." — CEO, Zenith Cloud
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section style="background: var(--dark-surface); padding: 6rem 1rem; text-align: center; border-top: 1px solid var(--border);">
     <div class="container fade-in-up">
       <h2 style="font-size: 3rem; margin: 1rem 0;">Want similar results?</h2>
-      <a href="pricing.html" class="btn-gold" style="font-size: 1.1rem; padding: 1.2rem 3rem; display: inline-block; text-decoration: none; margin-top: 1rem;">View Pricing Options</a>
+      
+      <div style="display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; position: relative; z-index: 200; margin-top: 1.5rem;">
+        <a href="contact.html" class="btn btn-primary btn-glow" style="font-size: 0.9rem; padding: 1.1rem 2.5rem; border-radius: 30px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display: inline-block; text-decoration: none;">Book Strategy Call</a>
+        <a href="pricing.html" class="btn" style="font-size: 0.9rem; padding: 1.1rem 2.5rem; border-radius: 30px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); display: inline-block; text-decoration: none;">View Pricing Options</a>
+      </div>
     </div>
   </section>
 
@@ -149,24 +206,21 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const filterButtons = document.querySelectorAll(".filter-bar button");
+      const filterButtons = document.querySelectorAll(".segmented-control button");
       const galleryItems = document.querySelectorAll(".gallery-item");
 
       filterButtons.forEach(btn => {
         btn.addEventListener("click", () => {
-          // Reset active state for all buttons
+          // Reset active state class for all buttons
           filterButtons.forEach(b => {
             b.className = "btn";
-            b.style.background = "rgba(255,255,255,0.05)";
-            b.style.borderColor = "var(--border)";
-            b.style.color = "#fff";
+            b.style.background = "";
+            b.style.color = "";
+            b.style.boxShadow = "";
           });
           
           // Mark clicked as active
           btn.className = "btn btn-primary";
-          btn.style.background = "var(--gold)";
-          btn.style.borderColor = "var(--gold)";
-          btn.style.color = "#000";
 
           const filterValue = btn.getAttribute("data-filter");
 
