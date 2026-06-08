@@ -3,7 +3,8 @@ import './modal.css'; // Payment Modal Styles
 import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { db } from './firebase';
-import { collection, addDoc } from 'firebase/firestore';
+import { collection, addDoc, doc, updateDoc } from 'firebase/firestore';
+import { showToast } from './workflow';
 
 // ─── Cart Manager ───
 export interface CartItem {
@@ -80,7 +81,7 @@ declare global {
 }
 
 // ─── UPI Payment Modal ───
-function openUPIModal(amount: number, purpose: string, itemsData?: any) {
+function openUPIModal(amount: number, purpose: string, itemsData?: any, bookingId?: string, clientEmail?: string) {
   const existing = document.getElementById('payment-modal');
   if (existing) existing.remove();
 
@@ -125,7 +126,7 @@ function openUPIModal(amount: number, purpose: string, itemsData?: any) {
             <span style="display:block;font-size:0.7rem;color:#888">UPI ID</span>
             <span style="font-size:0.9rem">${upiId}</span>
           </div>
-          <span style="font-size:0.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px">COPY</span>
+          <span style="font-size:0.75rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px">COPY</span>
         </div>
 
         <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:1rem; margin-top:1rem; text-align:left">
@@ -189,7 +190,7 @@ function openUPIModal(amount: number, purpose: string, itemsData?: any) {
       
       <form id="verification-form" style="text-align:left;">
         <label style="display:block;margin-bottom:0.5rem;color:#eee">Email Address</label>
-        <input type="email" id="verify-email" required placeholder="you@example.com" style="width:100%;padding:0.8rem;border-radius:8px;border:1px solid #444;background:#222;color:#fff;margin-bottom:1rem;">
+        <input type="email" id="verify-email" required placeholder="you@example.com" value="${clientEmail || ''}" ${clientEmail ? 'disabled' : ''} style="width:100%;padding:0.8rem;border-radius:8px;border:1px solid #444;background:#222;color:#fff;margin-bottom:1rem;">
         
         <label style="display:block;margin-bottom:0.5rem;color:#eee">UPI Transaction ID / UTR</label>
         <input type="text" id="verify-utr" required placeholder="e.g. 123456789012" style="width:100%;padding:0.8rem;border-radius:8px;border:1px solid #444;background:#222;color:#fff;margin-bottom:1.5rem;">
@@ -202,7 +203,12 @@ function openUPIModal(amount: number, purpose: string, itemsData?: any) {
 
     document.getElementById('verification-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = (document.getElementById('verify-email') as HTMLInputElement).value;
+      e.stopPropagation();
+      
+      // Since it can be disabled, verify-email value must still be grabbed.
+      // Disabled inputs are still readable in JS via value.
+      const emailInput = document.getElementById('verify-email') as HTMLInputElement;
+      const email = emailInput.value;
       const utr = (document.getElementById('verify-utr') as HTMLInputElement).value;
       const submitBtn = document.getElementById('submit-verification-btn') as HTMLButtonElement;
       
@@ -222,23 +228,45 @@ function openUPIModal(amount: number, purpose: string, itemsData?: any) {
             timestamp: new Date().toISOString()
           });
           
+          if (bookingId) {
+            // Update the booking retainer payment status in service_bookings
+            await updateDoc(doc(db, 'service_bookings', bookingId), {
+              status: 'accepted',
+              utr: utr
+            });
+          }
+          
           CartManager.clear();
           const purchasedItems = itemsData || [{ name: purpose, price: amount, id: 'custom' }];
           
-          cardContent.innerHTML = `
-            <button class="close-btn" id="modal-close-btn">&times;</button>
-            <div style="font-size:3.5rem;margin-bottom:0.5rem">✅</div>
-            <h3 class="text-gold" style="margin-bottom:0.8rem">Order Received!</h3>
-            <p style="color:#ccc;line-height:1.5;margin-bottom:1.5rem">Thank you! Your payment is under verification. We have generated your secure welcome email confirmation.</p>
-            <button id="open-welcome-email-btn" class="btn btn-primary" style="width:100%;padding:1rem;margin-bottom:0.8rem;">📬 Open Welcome Email & Assets</button>
-            <button id="close-success-btn" class="btn btn-outline" style="width:100%">Close</button>
-          `;
+          if (bookingId) {
+            cardContent.innerHTML = `
+              <button class="close-btn" id="modal-close-btn">&times;</button>
+              <div style="font-size:3.5rem;margin-bottom:0.5rem;color:var(--gold);text-align:center;">✓</div>
+              <h3 class="text-gold" style="margin-bottom:0.8rem;text-align:center;">Payment Registered!</h3>
+              <p style="color:#ccc;line-height:1.5;margin-bottom:1.5rem;text-align:center;">Thank you! Your package retainer payment has been logged. Your live workflow portal is ready.</p>
+              <a href="workflow.html?booking=${bookingId}" class="btn btn-primary" style="width:100%;padding:1rem;margin-bottom:0.8rem;text-align:center;display:block;text-decoration:none;">Open Workspace Portal</a>
+              <button id="close-success-btn" class="btn btn-outline" style="width:100%">Close</button>
+            `;
+          } else {
+            cardContent.innerHTML = `
+              <button class="close-btn" id="modal-close-btn">&times;</button>
+              <div style="font-size:3.5rem;margin-bottom:0.5rem;color:var(--gold);text-align:center;">✓</div>
+              <h3 class="text-gold" style="margin-bottom:0.8rem;text-align:center;">Order Received!</h3>
+              <p style="color:#ccc;line-height:1.5;margin-bottom:1.5rem;text-align:center;">Thank you! Your payment is under verification. We have generated your secure welcome email confirmation.</p>
+              <button id="open-welcome-email-btn" class="btn btn-primary" style="width:100%;padding:1rem;margin-bottom:0.8rem;">Open Welcome Email & Assets</button>
+              <button id="close-success-btn" class="btn btn-outline" style="width:100%">Close</button>
+            `;
+          }
           document.getElementById('modal-close-btn')?.addEventListener('click', close);
           document.getElementById('close-success-btn')?.addEventListener('click', close);
-          document.getElementById('open-welcome-email-btn')?.addEventListener('click', () => {
-            close();
-            openWelcomeEmailModal(email, utr, purchasedItems);
-          });
+          const emailBtn = document.getElementById('open-welcome-email-btn');
+          if (emailBtn) {
+            emailBtn.addEventListener('click', () => {
+              close();
+              openWelcomeEmailModal(email, utr, purchasedItems);
+            });
+          }
 
         } catch (err) {
           console.error('Error adding document: ', err);
@@ -952,6 +980,65 @@ function initPageScripts() {
       triggerFreebieDownloadFlow(name, ext);
     });
   });
+
+  // Newsletter Form Handler
+  const newsletterForm = document.getElementById('newsletter-form') as HTMLFormElement | null;
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      // Honeypot check
+      const honeypot = newsletterForm.querySelector('input[name="website"]') as HTMLInputElement | null;
+      if (honeypot && honeypot.value) {
+        console.warn('Bot submission detected, ignoring.');
+        return;
+      }
+
+      // Input email check
+      const emailInput = newsletterForm.querySelector('input[type="email"]') as HTMLInputElement | null;
+      if (!emailInput) return;
+
+      const email = emailInput.value.trim();
+      if (!email || !newsletterForm.checkValidity()) {
+        newsletterForm.reportValidity();
+        return;
+      }
+
+      const submitBtn = newsletterForm.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+      const originalText = submitBtn ? submitBtn.innerText : 'Join';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerText = 'Joining...';
+      }
+
+      try {
+        await addDoc(collection(db, 'subscribers'), {
+          email,
+          timestamp: new Date().toISOString()
+        });
+        
+        showToast('Successfully subscribed to Creator Club!');
+        newsletterForm.reset();
+        
+        if (submitBtn) {
+          submitBtn.innerText = 'Joined!';
+          setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.innerText = originalText;
+          }, 3000);
+        }
+      } catch (err) {
+        console.error('Error adding subscriber:', err);
+        showToast('Subscription failed. Please try again.');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerText = originalText;
+        }
+      }
+    });
+  }
 }
 
 // ─── 5. Visual Email Confirmation & Service Booking Modals ───
@@ -1040,7 +1127,7 @@ function openWelcomeEmailModal(email: string, utr: string, items: any[]) {
           <span style="background:rgba(212,175,55,0.15); color:var(--gold); font-size:0.7rem; font-weight:700; border-radius:4px; padding:2px 8px; text-transform:uppercase; letter-spacing:1px;">Delivered</span>
         </div>
         <div style="font-size:0.8rem; color:#aaa; margin-bottom:0.5rem;">To: <strong>${email}</strong></div>
-        <div style="font-size:1.1rem; color:#fff; font-weight:600;">Welcome to Chinar Frames! Here are your downloads 🍿</div>
+        <div style="font-size:1.1rem; color:#fff; font-weight:600;">Welcome to Chinar Frames! Here are your downloads</div>
       </div>
       
       <div style="font-size:0.95rem; line-height:1.6; color:#ccc;">
@@ -1102,11 +1189,11 @@ function openServiceBookingModal(packageName: string, price: number) {
       
       <h3 style="font-size:1.8rem; margin:0 0 0.5rem 0; color:#fff;">${packageName}</h3>
       <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1.5rem; line-height:1.4;">
-        Submit your project details to initiate your creative retainer. No immediate payment is required.
+        Submit your project details to initiate your creative retainer. Retainer deposit payment will be processed next.
       </p>
 
       <div style="background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.2); border-radius:12px; padding:1rem; margin-bottom:1.5rem; display:flex; justify-content:space-between; align-items:center;">
-        <span style="color:#aaa; font-size:0.85rem;">Estimated Cost:</span>
+        <span style="color:#aaa; font-size:0.85rem;">Retainer Deposit:</span>
         <span style="font-size:1.4rem; font-weight:800; color:var(--gold);">₹${price.toLocaleString('en-IN')} <span style="font-size:0.9rem; color:#aaa; font-weight:400;">/ ~$${usdPrice}</span></span>
       </div>
 
@@ -1131,7 +1218,7 @@ function openServiceBookingModal(packageName: string, price: number) {
           <textarea id="booking-message" required rows="3" placeholder="Tell us what you want to create (goals, references)..." style="width:100%; padding:0.8rem; border-radius:8px; border:1px solid #444; background:#222; color:#fff; resize:none; font-family:inherit;"></textarea>
         </div>
 
-        <button type="submit" id="submit-booking-btn" class="btn btn-primary" style="width:100%; padding:1rem;">Submit Inquiry</button>
+        <button type="submit" id="submit-booking-btn" class="btn btn-primary" style="width:100%; padding:1rem;">Proceed to Retainer Payment</button>
       </form>
     </div>
   `;
@@ -1143,6 +1230,7 @@ function openServiceBookingModal(packageName: string, price: number) {
 
   document.getElementById('service-booking-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    e.stopPropagation();
     const name = (document.getElementById('booking-name') as HTMLInputElement).value;
     const email = (document.getElementById('booking-email') as HTMLInputElement).value;
     const brand = (document.getElementById('booking-brand') as HTMLInputElement).value;
@@ -1150,7 +1238,7 @@ function openServiceBookingModal(packageName: string, price: number) {
     const submitBtn = document.getElementById('submit-booking-btn') as HTMLButtonElement;
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Submitting Inquiry...';
+    submitBtn.textContent = 'Submitting...';
 
     try {
       const docRef = await addDoc(collection(db, 'service_bookings'), {
@@ -1165,102 +1253,22 @@ function openServiceBookingModal(packageName: string, price: number) {
       });
       const bookingId = docRef.id;
 
-      const cardContent = modal.querySelector('.modal-card')!;
-      cardContent.innerHTML = `
-        <button class="close-btn" id="booking-close-btn">&times;</button>
-        <div style="font-size:3.5rem; margin-bottom:0.5rem; text-align:center;">✅</div>
-        <h3 class="text-gold" style="margin-bottom:0.8rem; text-align:center;">Inquiry Received!</h3>
-        <p style="color:#ccc; line-height:1.5; margin-bottom:1.5rem; text-align:center;">
-          Thank you, <strong style="color:#fff">${name}</strong>! We have received your booking inquiry. We've simulated delivering a custom creative partnership email to your inbox.
-        </p>
-        <button id="open-service-email-btn" class="btn btn-primary" style="width:100%; padding:1rem; margin-bottom:0.8rem;">📬 Open Booking Confirmation Email</button>
-        <button id="close-booking-success-btn" class="btn btn-outline" style="width:100%">Close</button>
-      `;
+      close();
 
-      document.getElementById('booking-close-btn')?.addEventListener('click', close);
-      document.getElementById('close-booking-success-btn')?.addEventListener('click', close);
-      document.getElementById('open-service-email-btn')?.addEventListener('click', () => {
-        close();
-        openServiceWelcomeEmailModal(name, email, brand, packageName, price, bookingId);
-      });
+      openUPIModal(
+        price,
+        `Retainer Deposit: ${packageName} Package`,
+        [{ id: `service_${packageName.toLowerCase()}`, name: `${packageName} Package Retainer`, price: price, quantity: 1 }],
+        bookingId,
+        email
+      );
 
     } catch (err) {
       console.error('Error adding booking:', err);
-      alert('Error submitting your inquiry. Please try again.');
+      alert('Error submitting your booking. Please try again.');
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Submit Inquiry';
+      submitBtn.textContent = 'Proceed to Retainer Payment';
     }
   });
 }
 
-function openServiceWelcomeEmailModal(name: string, email: string, brand: string, packageName: string, price: number, bookingId?: string) {
-  const existing = document.getElementById('email-modal');
-  if (existing) existing.remove();
-
-  const modal = document.createElement('div');
-  modal.id = 'email-modal';
-  modal.className = 'modal-overlay';
-
-  const serviceImg = 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?q=80&w=800&auto=format&fit=crop';
-
-  modal.innerHTML = `
-    <div class="modal-card" style="max-width: 600px; text-align: left; padding: 2.5rem; border-color: rgba(212,175,55,0.4); background: #0d0d0d; box-shadow: 0 20px 40px rgba(0,0,0,0.9);">
-      <button class="close-btn" id="email-close-btn">&times;</button>
-      
-      <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; margin-bottom: 1.5rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-          <span style="color:#aaa; font-size:0.8rem;">From: <strong>hello@chinarframes.com</strong></span>
-          <span style="background:rgba(212,175,55,0.15); color:var(--gold); font-size:0.7rem; font-weight:700; border-radius:4px; padding:2px 8px; text-transform:uppercase; letter-spacing:1px;">Delivered</span>
-        </div>
-        <div style="font-size:0.8rem; color:#aaa; margin-bottom:0.5rem;">To: <strong>${email}</strong></div>
-        <div style="font-size:1.1rem; color:#fff; font-weight:600;">Creative Partnership Inquiry Confirmed • Chinar Frames 🏔️</div>
-      </div>
-      
-      <div style="font-size:0.95rem; line-height:1.6; color:#ccc;">
-        <img src="${serviceImg}" alt="Kashmir Shoot" style="width:100%; height:150px; object-fit:cover; border-radius:12px; border:1px solid rgba(212,175,55,0.2); margin-bottom:1.5rem;">
-        
-        <p>Hi ${name},</p>
-        <p>Thank you for reaching out to **Chinar Frames**! We have successfully received your creative inquiry for **${packageName}** (Plan Budget: **₹${price.toLocaleString('en-IN')}**).</p>
-        
-        <p>Our directors are already reviewing your brand brief for **${brand}** against the stunning visual canvas of Kashmir. We're excited to collaborate and create cinematic content that truly commands attention.</p>
-        
-        <h4 style="color:#fff; margin:1.5rem 0 0.5rem 0; font-size:1.05rem;">What Happens Next?</h4>
-        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:1.2rem; display:flex; flex-direction:column; gap:0.8rem; font-size:0.85rem; color:#ccc; margin-bottom:1.5rem;">
-          <div>
-            <strong style="color:var(--gold);">1. Live Strategy Workspace (Generated Now)</strong><br>
-            We have generated a live digital client workspace specifically for your brand. Use it to fill onboarding details, review proposals, track content strategies, and provide revision feedback.
-          </div>
-          <div>
-            <strong style="color:var(--gold);">2. Discovery Call & Setup</strong><br>
-            We'll connect to lock down scripting, locations, timelines, and raw formats.
-          </div>
-          <div>
-            <strong style="color:var(--gold);">3. Production & Delivery</strong><br>
-            We deliver a full creative concept proposal, initiate shoots in Kashmir, and go live.
-          </div>
-        </div>
-        
-        <div style="display:flex; flex-direction:column; gap:0.8rem; margin:2rem 0; align-items:center;">
-          ${bookingId ? `
-          <a href="workflow.html?booking=${bookingId}" target="_blank" style="background:var(--gold); color:#000; text-decoration:none; padding:14px 32px; border-radius:30px; font-weight:800; font-size:1rem; box-shadow:0 4px 15px rgba(255,200,0,0.35); display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%;">
-            📂 Open Your Live Workspace Portal
-          </a>` : ''}
-          <a href="https://wa.me/917006604612?text=${encodeURIComponent(`Hi John, I just opened our project workspace for the ${packageName} package! Let's lock in our strategy call.`)}" target="_blank" style="background:#25D366; color:#fff; text-decoration:none; padding:12px 30px; border-radius:30px; font-weight:700; font-size:0.95rem; box-shadow:0 4px 12px rgba(37,211,102,0.3); display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:0.4rem;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle; width:18px; height:18px; margin-right:4px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.029 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.052 0C5.495 0 .16 5.333.158 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.332 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            Chat with Directors on WhatsApp
-          </a>
-        </div>
-        
-        <p style="margin-top:2rem; font-size:0.85rem; color:var(--text-muted); text-align:center;">
-          © 2026 Chinar Frames. Srinagar, Kashmir.<br>
-          You are receiving this because you initiated a creative partnership inquiry on chinarframes.app
-        </p>
-      </div>
-    </div>
-  `;
-
-  document.body.appendChild(modal);
-
-  const close = () => { modal.remove(); };
-  document.getElementById('email-close-btn')?.addEventListener('click', close);
-}

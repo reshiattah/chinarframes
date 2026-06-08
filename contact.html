@@ -122,6 +122,7 @@
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        e.stopPropagation();
         btn.textContent = 'Sending...';
         const data = new FormData(form);
         try {

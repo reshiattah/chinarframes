@@ -68,7 +68,7 @@ export function showToast(msg: string) {
   
   const t = document.createElement('div');
   t.className = 'custom-toast';
-  t.innerHTML = `<span>✨</span><span>${msg}</span>`;
+  t.innerHTML = `<span>${msg}</span>`;
   document.body.appendChild(t);
   setTimeout(() => {
     t.style.opacity = '0';
