@@ -370,7 +370,14 @@ function isRateLimited(formId: string, cooldownMs: number = 5000): boolean {
 // ─── 1. Persistent Canvas Setup ───
 const canvas = document.createElement('canvas');
 canvas.id = 'wireframe';
-document.body.prepend(canvas);
+
+if (document.body) {
+  document.body.prepend(canvas);
+} else {
+  document.addEventListener('DOMContentLoaded', () => {
+    document.body.prepend(canvas);
+  });
+}
 
 let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 function resize() {
@@ -392,16 +399,20 @@ document.addEventListener('mousemove', e => {
 });
 
 let bgWorker: Worker | null = null;
-if ('transferControlToOffscreen' in canvas) {
-  const offscreen = canvas.transferControlToOffscreen();
-  bgWorker = new Worker(new URL('./bg-worker.ts', import.meta.url), { type: 'module' });
-  bgWorker.postMessage({ 
-    type: 'init', 
-    canvas: offscreen, 
-    dpr: Math.min(window.devicePixelRatio || 1, 1.5),
-    W: window.innerWidth,
-    H: window.innerHeight
-  }, [offscreen]);
+try {
+  if ('transferControlToOffscreen' in canvas) {
+    const offscreen = canvas.transferControlToOffscreen();
+    bgWorker = new Worker(new URL('./bg-worker.ts', import.meta.url), { type: 'module' });
+    bgWorker.postMessage({ 
+      type: 'init', 
+      canvas: offscreen, 
+      dpr: Math.min(window.devicePixelRatio || 1, 1.5),
+      W: window.innerWidth,
+      H: window.innerHeight
+    }, [offscreen]);
+  }
+} catch (e) {
+  console.warn('OffscreenCanvas Web Worker failed to initialize:', e);
 }
 
 window.addEventListener('resize', () => {
@@ -411,12 +422,12 @@ window.addEventListener('resize', () => {
 });
 
 // ─── 2. Scroll-responsive Navbar ───
-const pillNav = document.querySelector('.pill-nav') as HTMLElement | null;
 let ticking = false;
 
 function onScroll() {
   if (!ticking) {
     requestAnimationFrame(() => {
+      const pillNav = document.querySelector('.pill-nav') as HTMLElement | null;
       if (pillNav) {
         if (window.scrollY > 80) {
           pillNav.classList.add('scrolled');
@@ -897,16 +908,32 @@ function initPageScripts() {
     });
   });
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
+  if (!window.IntersectionObserver) {
+    document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title').forEach(el => {
+      el.classList.add('visible');
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  } else {
+    try {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target); // Unobserve to optimize scroll performance once visible
+          }
+        });
+      }, { threshold: 0.01, rootMargin: '0px 0px 100px 0px' });
 
-  document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title').forEach(el => {
-    el.classList.add('fade-in-up');
-    observer.observe(el);
-  });
+      document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title').forEach(el => {
+        el.classList.add('fade-in-up');
+        observer.observe(el);
+      });
+    } catch (err) {
+      console.warn('IntersectionObserver registration failed, falling back to instant visibility:', err);
+      document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title').forEach(el => {
+        el.classList.add('visible');
+      });
+    }
+  }
 
   // Re-initialize page filters if bar exists
   if (document.querySelector('.segmented-control') || document.querySelector('.filter-bar')) {
