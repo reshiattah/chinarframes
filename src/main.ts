@@ -2,8 +2,6 @@ import './style.css';
 import './modal.css'; // Payment Modal Styles
 import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
-import { db } from './firebase';
-import { collection, addDoc, doc, updateDoc } from 'firebase/firestore';
 import { showToast } from './workflow';
 
 // ─── Cart Manager ───
@@ -218,6 +216,9 @@ function openUPIModal(amount: number, purpose: string, itemsData?: any, bookingI
       // Yield to the browser paint cycle to avoid INP (Interaction to Next Paint) delays
       setTimeout(async () => {
         try {
+          const { db } = await import('./firebase');
+          const { collection, addDoc, doc, updateDoc } = await import('firebase/firestore');
+
           await addDoc(collection(db, 'orders'), {
             email,
             utr,
@@ -1014,6 +1015,9 @@ function initPageScripts() {
       }
 
       try {
+        const { db } = await import('./firebase');
+        const { collection, addDoc } = await import('firebase/firestore');
+
         await addDoc(collection(db, 'subscribers'), {
           email,
           timestamp: new Date().toISOString()
@@ -1241,6 +1245,9 @@ function openServiceBookingModal(packageName: string, price: number) {
     submitBtn.textContent = 'Submitting...';
 
     try {
+      const { db } = await import('./firebase');
+      const { collection, addDoc } = await import('firebase/firestore');
+
       const docRef = await addDoc(collection(db, 'service_bookings'), {
         name,
         email,

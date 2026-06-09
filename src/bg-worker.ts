@@ -6,8 +6,8 @@ let H = 0;
 let time = 0;
 let mx = 0.5, my = 0.5;
 
-const LINES = 30;
-const SEGMENTS = 40;
+const LINES = 16;
+const SEGMENTS = 24;
 const LINE_GAP = 12;
 
 self.onmessage = (e) => {
