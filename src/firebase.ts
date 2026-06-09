@@ -25,4 +25,11 @@ export const db = getFirestore(app);
 export const auth = getAuth(app);
 
 // Initialize Analytics
-export const analytics = typeof window !== 'undefined' ? getAnalytics(app) : null;
+export const analytics = typeof window !== 'undefined' ? (() => {
+  try {
+    return getAnalytics(app);
+  } catch (err) {
+    console.warn("Firebase Analytics failed to initialize (likely blocked by ad-blocker):", err);
+    return null;
+  }
+})() : null;

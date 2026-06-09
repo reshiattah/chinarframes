@@ -516,14 +516,17 @@ document.body.addEventListener('click', async (e) => {
   const href = target.getAttribute('href');
   if (!href) return;
 
-  // EXCLUSION LIST: Skip external links, specialized protocols, and anchors
+  // EXCLUSION LIST: Skip external links, specialized protocols, anchors, and client/admin portals
+  const targetName = href.split('/').pop() || href;
   if (
     href.startsWith('http') ||
     href.startsWith('#') ||
     href.startsWith('mailto:') ||
     href.startsWith('tel:') ||
     href.startsWith('https://wa.me') ||
-    href.startsWith('javascript:')
+    href.startsWith('javascript:') ||
+    targetName === 'workflow.html' ||
+    targetName === 'admin.html'
   ) return;
 
   e.preventDefault();
@@ -536,7 +539,6 @@ document.body.addEventListener('click', async (e) => {
 
   // OPTIMIZATION: Avoid re-fetching the page we are already on
   const currentName = window.location.pathname.split('/').pop() || 'index.html';
-  const targetName = href.split('/').pop() || href;
   const isRoot = (window.location.pathname === '/' && targetName === 'index.html');
 
   if (targetName === currentName && !isRoot) return;
@@ -1066,6 +1068,59 @@ function initPageScripts() {
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.innerText = originalText;
+        }
+      }
+    });
+  }
+
+  // Contact Form Handler
+  const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const btn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+      const status = document.getElementById('form-status') as HTMLElement | null;
+      const originalText = btn ? btn.innerText : 'Submit Application';
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Sending...';
+      }
+
+      // Honeypot check
+      const honeypot = contactForm.querySelector('input[name="website"]') as HTMLInputElement | null;
+      if (honeypot && honeypot.value) {
+        console.warn('Bot submission detected, ignoring.');
+        return;
+      }
+
+      const data = new FormData(contactForm);
+      try {
+        const response = await fetch(contactForm.action, {
+          method: contactForm.method,
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+          if (status) status.style.display = 'block';
+          contactForm.reset();
+          if (btn) {
+            btn.disabled = false;
+            btn.innerText = originalText;
+          }
+        } else {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerText = 'Error sending message. Try again.';
+          }
+        }
+      } catch (error) {
+        console.error('Error submitting contact form:', error);
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = 'Error sending message. Try again.';
         }
       }
     });
