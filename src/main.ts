@@ -831,7 +831,7 @@ function initPageScripts() {
   if (bundleBtn) {
     bundleBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      CartManager.add({ id: 'bundle_1', name: 'Ultimate Creator Bundle', price: 8299 });
+      openUPIModal(8299, 'Ultimate Creator Bundle', [{ id: 'bundle_1', name: 'Ultimate Creator Bundle', price: 8299, quantity: 1 }]);
     });
   }
 
@@ -839,7 +839,7 @@ function initPageScripts() {
   if (photoBtn) {
     photoBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      CartManager.add({ id: 'service_photo', name: 'Photo Retouching Deposit', price: 1200 });
+      openUPIModal(1200, 'Photo Retouching Deposit', [{ id: 'service_photo', name: 'Photo Retouching Deposit', price: 1200, quantity: 1 }]);
     });
   }
 
@@ -847,7 +847,7 @@ function initPageScripts() {
   if (videoBtn) {
     videoBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      CartManager.add({ id: 'service_video', name: 'Video Grading Deposit', price: 4200 });
+      openUPIModal(4200, 'Video Grading Deposit', [{ id: 'service_video', name: 'Video Grading Deposit', price: 4200, quantity: 1 }]);
     });
   }
 
@@ -860,7 +860,7 @@ function initPageScripts() {
       const id = btn.getAttribute('data-id') || `prod_${index}`;
       
       if (price > 0) {
-        CartManager.add({ id, name, price });
+        openUPIModal(price, name, [{ id, name, price, quantity: 1 }]);
       }
     });
   });
