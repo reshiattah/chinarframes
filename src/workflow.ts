@@ -141,18 +141,34 @@ export function prefillDefaultFields(booking: any) {
   });
 
   // Prefill invoice details
-  const serviceInput = document.querySelector('#page-invoice table input[placeholder*="Cinematic Reels"]') as HTMLInputElement;
+  const serviceInput = document.querySelector('#page-invoice table input[placeholder*="Cinematic"]') as HTMLInputElement;
   if (serviceInput) {
     serviceInput.value = `Cinematic Content (${booking.service} Package)`;
   }
   
-  const priceInput = document.querySelector('#page-invoice table input[placeholder="2000"]') as HTMLInputElement;
+  const priceInput = document.querySelector('#page-invoice table input[placeholder="3000"]') as HTMLInputElement;
   if (priceInput) {
-    let basePrice = 2000;
-    if (booking.service === 'Starter') basePrice = 2000; // 6 reels * 2000 = 12000
-    else if (booking.service === 'Growth') basePrice = 2000; // 12 reels * 2000 = 24000
-    else if (booking.service === 'Premium') basePrice = 2000; // 20 reels * 2000 = 40000
+    let basePrice = 3000;
+    let qty = 8;
+    if (booking.service === 'Starter') {
+      basePrice = 3000; // 4 cinematic posts * 3000 = 12000
+      qty = 4;
+    } else if (booking.service === 'Growth') {
+      basePrice = 3000; // 8 cinematic posts * 3000 = 24000
+      qty = 8;
+    } else if (booking.service === 'Premium') {
+      basePrice = 3333; // 12 cinematic posts * 3333 ≈ 40000
+      qty = 12;
+    }
     priceInput.value = String(basePrice);
+
+    const row = priceInput.closest('tr');
+    if (row) {
+      const qtyInput = row.querySelector('input[type="number"]:not([placeholder])') as HTMLInputElement;
+      if (qtyInput) {
+        qtyInput.value = String(qty);
+      }
+    }
   }
 
   // Set Recommended Package Select
