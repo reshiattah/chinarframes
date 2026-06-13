@@ -151,13 +151,13 @@ export function prefillDefaultFields(booking: any) {
     let basePrice = 3000;
     let qty = 8;
     if (booking.service === 'Starter') {
-      basePrice = 3000; // 4 cinematic posts * 3000 = 12000
+      basePrice = 3000; // 4 cinematic reels * 3000 = 12000
       qty = 4;
     } else if (booking.service === 'Growth') {
-      basePrice = 3000; // 8 cinematic posts * 3000 = 24000
+      basePrice = 3000; // 8 cinematic reels * 3000 = 24000
       qty = 8;
     } else if (booking.service === 'Premium') {
-      basePrice = 3333; // 12 cinematic posts * 3333 ≈ 40000
+      basePrice = 3333; // 12 cinematic reels * 3333 ≈ 40000
       qty = 12;
     }
     priceInput.value = String(basePrice);
