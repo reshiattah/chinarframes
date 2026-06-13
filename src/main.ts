@@ -973,25 +973,34 @@ function initPageScripts() {
         return;
       }
 
-      const data = new FormData(contactForm);
       try {
-        const response = await fetch(contactForm.action, {
-          method: contactForm.method,
-          body: data,
-          headers: { 'Accept': 'application/json' }
+        const { db } = await import('./firebase');
+        const { collection, addDoc } = await import('firebase/firestore');
+
+        const formData = new FormData(contactForm);
+        const data: Record<string, string> = {};
+        formData.forEach((value, key) => {
+          if (key !== 'website') {
+            data[key] = value.toString();
+          }
         });
-        if (response.ok) {
-          if (status) status.style.display = 'block';
-          contactForm.reset();
-          if (btn) {
-            btn.disabled = false;
+        data.timestamp = new Date().toISOString();
+
+        await addDoc(collection(db, 'messages'), data);
+
+        if (status) {
+          status.textContent = 'Thank you! We will respond within 24 hours.';
+          status.style.display = 'block';
+          status.style.color = 'var(--gold)';
+        }
+        contactForm.reset();
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = 'Message Sent';
+          setTimeout(() => {
             btn.innerText = originalText;
-          }
-        } else {
-          if (btn) {
-            btn.disabled = false;
-            btn.innerText = 'Error sending message. Try again.';
-          }
+            if(status) status.style.display = 'none';
+          }, 4000);
         }
       } catch (error) {
         console.error('Error submitting contact form:', error);
