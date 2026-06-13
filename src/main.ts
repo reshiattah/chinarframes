@@ -947,13 +947,17 @@ function initPageScripts() {
       }
 
       try {
-        const { db } = await import('./firebase');
-        const { collection, addDoc } = await import('firebase/firestore');
+        const formData = new FormData();
+        formData.append('access_key', '933ad90f-33ae-483f-94ea-6c9225ea638f');
+        formData.append('subject', 'New Creator Club Newsletter Subscription');
+        formData.append('email', email);
 
-        await addDoc(collection(db, 'subscribers'), {
-          email,
-          timestamp: new Date().toISOString()
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
         });
+
+        if (!response.ok) throw new Error('Web3Forms submission failed');
         
         showToast('Successfully subscribed to Creator Club!');
         newsletterForm.reset();
@@ -1001,8 +1005,8 @@ function initPageScripts() {
 
       try {
         const formData = new FormData(contactForm);
-        // Replace this with your Web3Forms access key
-        formData.append('access_key', 'YOUR_ACCESS_KEY_HERE');
+        // User's Web3Forms access key
+        formData.append('access_key', '933ad90f-33ae-483f-94ea-6c9225ea638f');
 
         const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
