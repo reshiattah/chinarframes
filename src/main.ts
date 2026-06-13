@@ -893,60 +893,6 @@ function initPageScripts() {
   // Initialize Pricing Toggle
   initPricingToggle();
 
-  // Attach AJAX Form Handlers for Contact & Newsletter
-  const contactForm = document.getElementById('contact-form') as HTMLFormElement;
-  if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = contactForm.querySelector('button[type="submit"]') as HTMLButtonElement;
-      const originalText = btn.innerHTML;
-      btn.innerHTML = 'Sending...';
-      btn.disabled = true;
-
-      try {
-        const formData = new FormData(contactForm);
-        const response = await fetch(contactForm.action, {
-          method: contactForm.method,
-          body: formData,
-          headers: {
-            'Accept': 'application/json'
-          }
-        });
-        
-        if (response.ok) {
-          showToast('Message sent successfully! We will get back to you soon.', 'success');
-          contactForm.reset();
-        } else {
-          showToast('Oops! There was a problem submitting your form.', 'error');
-        }
-      } catch (error) {
-        showToast('Network error. Please try again later.', 'error');
-      } finally {
-        btn.innerHTML = originalText;
-        btn.disabled = false;
-      }
-    });
-  }
-
-  const newsletterForm = document.getElementById('newsletter-form') as HTMLFormElement;
-  if (newsletterForm) {
-    newsletterForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = newsletterForm.querySelector('button[type="submit"]') as HTMLButtonElement;
-      if (btn) {
-        const originalText = btn.innerHTML;
-        btn.innerHTML = 'Subscribing...';
-        btn.disabled = true;
-        // Simulate a network request for the newsletter since there is no backend action yet
-        setTimeout(() => {
-          showToast('Successfully subscribed to the newsletter!', 'success');
-          newsletterForm.reset();
-          btn.innerHTML = originalText;
-          btn.disabled = false;
-        }, 1200);
-      }
-    });
-  }
 
   // Attach Book Service Listeners
   document.querySelectorAll('.book-service-btn').forEach((btn) => {
@@ -1054,39 +1000,41 @@ function initPageScripts() {
       }
 
       try {
-        const { db } = await import('./firebase');
-        const { collection, addDoc } = await import('firebase/firestore');
-
         const formData = new FormData(contactForm);
-        const data: Record<string, string> = {};
-        formData.forEach((value, key) => {
-          if (key !== 'website') {
-            data[key] = value.toString();
-          }
+        // Replace this with your Web3Forms access key
+        formData.append('access_key', 'YOUR_ACCESS_KEY_HERE');
+
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
         });
-        data.timestamp = new Date().toISOString();
 
-        await addDoc(collection(db, 'messages'), data);
-
-        if (status) {
-          status.textContent = 'Thank you! We will respond within 24 hours.';
-          status.style.display = 'block';
-          status.style.color = 'var(--gold)';
-        }
-        contactForm.reset();
-        if (btn) {
-          btn.disabled = false;
-          btn.innerText = 'Message Sent';
-          setTimeout(() => {
-            btn.innerText = originalText;
-            if(status) status.style.display = 'none';
-          }, 4000);
+        if (response.ok) {
+          if (status) {
+            status.textContent = 'Thank you! We will respond within 24 hours.';
+            status.style.display = 'block';
+            status.style.color = 'var(--gold)';
+          }
+          contactForm.reset();
+          if (btn) {
+            btn.disabled = false;
+            btn.innerText = 'Message Sent';
+            setTimeout(() => {
+              btn.innerText = originalText;
+              if(status) status.style.display = 'none';
+            }, 4000);
+          }
+        } else {
+          throw new Error('Web3Forms submission failed');
         }
       } catch (error) {
         console.error('Error submitting contact form:', error);
         if (btn) {
           btn.disabled = false;
           btn.innerText = 'Error sending message. Try again.';
+          setTimeout(() => {
+            btn.innerText = originalText;
+          }, 4000);
         }
       }
     });
