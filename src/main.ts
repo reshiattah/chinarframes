@@ -1006,7 +1006,7 @@ function initPageScripts() {
       try {
         const formData = new FormData(contactForm);
         // User's Web3Forms access key
-        formData.append('access_key', '933ad90f-33ae-483f-94ea-6c9225ea638f');
+        formData.set('access_key', '933ad90f-33ae-483f-94ea-6c9225ea638f');
 
         const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
