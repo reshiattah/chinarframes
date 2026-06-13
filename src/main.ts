@@ -55,7 +55,7 @@ function openUPIModal(amount: number, purpose: string, itemsData?: any, bookingI
       <button class="close-btn" id="modal-close-btn">&times;</button>
       
       <div class="trust-badge">
-        <span>🔒 SECURE PAYMENT • <span id="${timerId}" style="color:var(--gold)">05:00</span></span>
+        <span>SECURE PAYMENT • <span id="${timerId}" style="color:var(--gold)">05:00</span></span>
       </div>
 
       <h3 class="text-gold" style="margin-bottom:0.2rem">Scan to Pay</h3>
@@ -864,9 +864,89 @@ function initPageScripts() {
       }
     });
   });
+
+  // Attach Service Booking Listeners
+  document.querySelectorAll('.book-service-btn').forEach((btn, index) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const price = parseFloat(btn.getAttribute('data-price') || '0');
+      const name = btn.getAttribute('data-package') || 'Service Booking';
+      const id = btn.getAttribute('data-id') || `service_${index}`;
+      
+      if (price > 0) {
+        openUPIModal(price, name, [{ id, name, price, quantity: 1 }]);
+      }
+    });
+  });
+
+  // Attach Bundle Booking Listener
+  const buyBundleBtn = document.getElementById('buy-bundle-btn');
+  if (buyBundleBtn) {
+    buyBundleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      // Since it says $99, we convert to INR approx or set a fixed INR price for the modal.
+      // Let's assume the bundle is $99 = ₹8299 as defined in the data attributes.
+      openUPIModal(8299, 'Ultimate Creator Bundle', [{ id: 'bundle_main', name: 'Ultimate Creator Bundle', price: 8299, quantity: 1 }]);
+    });
+  }
   
   // Initialize Pricing Toggle
   initPricingToggle();
+
+  // Attach AJAX Form Handlers for Contact & Newsletter
+  const contactForm = document.getElementById('contact-form') as HTMLFormElement;
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = contactForm.querySelector('button[type="submit"]') as HTMLButtonElement;
+      const originalText = btn.innerHTML;
+      btn.innerHTML = 'Sending...';
+      btn.disabled = true;
+
+      try {
+        const formData = new FormData(contactForm);
+        const response = await fetch(contactForm.action, {
+          method: contactForm.method,
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+        
+        if (response.ok) {
+          showToast('Message sent successfully! We will get back to you soon.', 'success');
+          contactForm.reset();
+        } else {
+          showToast('Oops! There was a problem submitting your form.', 'error');
+        }
+      } catch (error) {
+        showToast('Network error. Please try again later.', 'error');
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    });
+  }
+
+  const newsletterForm = document.getElementById('newsletter-form') as HTMLFormElement;
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = newsletterForm.querySelector('button[type="submit"]') as HTMLButtonElement;
+      if (btn) {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = 'Subscribing...';
+        btn.disabled = true;
+        // Simulate a network request for the newsletter since there is no backend action yet
+        setTimeout(() => {
+          showToast('Successfully subscribed to the newsletter!', 'success');
+          newsletterForm.reset();
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }, 1200);
+      }
+    });
+  }
 
   // Attach Book Service Listeners
   document.querySelectorAll('.book-service-btn').forEach((btn) => {

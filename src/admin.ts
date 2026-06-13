@@ -121,7 +121,7 @@ const DEFAULT_SERVICES: Service[] = [
     {
         id: 's1', name: 'Photo Retouching',
         description: "Whether it's wedding photos, portraits, or commercial shots, we bring out the best in every frame. Fast turnaround, professional results.",
-        icon: '📷', pricing: 'Standard — $5/photo\nPremium — $15/photo', pricingInr: 'Standard — ₹420/photo\nPremium — ₹1,250/photo',
+        icon: 'Photo', pricing: 'Standard — $5/photo\nPremium — $15/photo', pricingInr: 'Standard — ₹420/photo\nPremium — ₹1,250/photo',
         features: 'Color Correction & Lighting\nSkin Retouching\nCinematic Grade',
         image: 'https://images.unsplash.com/photo-1549488497-6a5676ee5218?q=80&w=2670&auto=format&fit=crop',
         visible: true
@@ -129,7 +129,7 @@ const DEFAULT_SERVICES: Service[] = [
     {
         id: 's2', name: 'Video Color Grading',
         description: 'Transform flat Log footage into vibrant, cinematic visuals. We work with Premiere Pro & DaVinci Resolve to deliver Netflix-ready color.',
-        icon: '🎬', pricing: 'Reels — $50\nWedding — $200+', pricingInr: 'Reels — ₹4,200\nWedding — ₹16,500+',
+        icon: 'Video', pricing: 'Reels — $50\nWedding — $200+', pricingInr: 'Reels — ₹4,200\nWedding — ₹16,500+',
         features: 'Shot Matching & Balancing\nFilm Emulation (Kodak/Fuji)\nSkin Tone Protection',
         image: '', visible: true
     },
@@ -544,7 +544,7 @@ function renderServices() {
 
     list.innerHTML = services.map(s => `
     <div class="item-card ${s.visible ? '' : 'disabled'}">
-      <span style="font-size:1.8rem;flex-shrink:0">${s.icon || '⚙️'}</span>
+      <span style="font-size:1.8rem;flex-shrink:0">${s.icon || '*'}</span>
       <div class="item-info">
         <h4>${s.name}</h4>
         <p>${s.description.slice(0, 80)}...</p>
@@ -921,7 +921,7 @@ function renderOrders() {
 };
 
 (window as any)._adminDeleteOrder = async (id: string) => {
-    if (!confirm("⚠️ Are you sure you want to permanently delete this order from Firestore?")) return;
+    if (!confirm("WARNING: Are you sure you want to permanently delete this order from Firestore?")) return;
     try {
         const docRef = doc(db, 'orders', id);
         await deleteDoc(docRef);
@@ -1092,7 +1092,7 @@ function renderBookings() {
 };
 
 (window as any)._adminDeleteBooking = async (id: string) => {
-    if (!confirm("⚠️ Are you sure you want to permanently delete this booking inquiry?")) return;
+    if (!confirm("WARNING: Are you sure you want to permanently delete this booking inquiry?")) return;
     try {
         const docRef = doc(db, 'service_bookings', id);
         await deleteDoc(docRef);
@@ -1183,7 +1183,7 @@ function initSettings() {
     });
 
     $('#reset-data-btn').addEventListener('click', () => {
-        if (!confirm('⚠️ Reset ALL admin data to defaults? This cannot be undone.')) return;
+        if (!confirm('WARNING: Reset ALL admin data to defaults? This cannot be undone.')) return;
         if (!confirm('Are you really sure?')) return;
 
         products = [...DEFAULT_PRODUCTS];
