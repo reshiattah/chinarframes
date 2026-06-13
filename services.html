@@ -119,40 +119,7 @@
       flex-wrap: wrap;
     }
 
-    /* ── Service Pillars Strip ── */
-    .pillars-strip {
-      display: flex;
-      justify-content: center;
-      gap: 0;
-      flex-wrap: wrap;
-      border-top: 1px solid rgba(255,255,255,.06);
-      border-bottom: 1px solid rgba(255,255,255,.06);
-      background: rgba(0,0,0,.3);
-      backdrop-filter: blur(12px);
-    }
-    .pillar-chip {
-      padding: 1.4rem 2rem;
-      border-right: 1px solid rgba(255,255,255,.06);
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      color: var(--text-secondary);
-      font-size: .82rem;
-      font-weight: 500;
-      letter-spacing: .04em;
-      cursor: pointer;
-      transition: all .3s;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .pillar-chip:last-child { border-right: none; }
-    .pillar-chip:hover { color: var(--gold); background: rgba(255,200,0,.04); }
-    .pillar-chip .chip-num {
-      color: var(--gold);
-      font-size: .7rem;
-      font-weight: 800;
-      opacity: .5;
-    }
+
 
     /* ── Services ── */
     .services-section {
@@ -847,7 +814,10 @@
   ════════════════════════════════ -->
   <section class="svc-hero container fade-in-up">
     <div class="hero-eyebrow">Agency Services</div>
-    <h1>what we<br><em>create</em></h1>
+    <h1 style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+      <span>what we</span>
+      <em>create</em>
+    </h1>
     <p class="lead">
       From Dal Lake to your audience's feed. We build cinematic content and digital presences that command attention and drive real business growth.
     </p>
