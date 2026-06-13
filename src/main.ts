@@ -4,50 +4,7 @@ import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { showToast } from './workflow';
 
-// ─── Cart Manager ───
-export interface CartItem {
-  id: string;
-  name: string;
-  price: number;
-  quantity: number;
-}
 
-export const CartManager = {
-  getItems(): CartItem[] {
-    const data = localStorage.getItem('chinar_cart');
-    return data ? JSON.parse(data) : [];
-  },
-  saveItems(items: CartItem[]) {
-    localStorage.setItem('chinar_cart', JSON.stringify(items));
-    this.updateBadge();
-  },
-  add(item: Omit<CartItem, 'quantity'>) {
-    const items = this.getItems();
-    const existing = items.find(i => i.id === item.id);
-    if (existing) existing.quantity++;
-    else items.push({ ...item, quantity: 1 });
-    this.saveItems(items);
-    renderCartModal();
-  },
-  remove(id: string) {
-    const items = this.getItems().filter(i => i.id !== id);
-    this.saveItems(items);
-    renderCartModal();
-  },
-  clear() {
-    localStorage.removeItem('chinar_cart');
-    this.updateBadge();
-    renderCartModal();
-  },
-  getTotal(): number {
-    return this.getItems().reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  },
-  updateBadge() {
-    const count = this.getItems().reduce((sum, item) => sum + item.quantity, 0);
-    const badges = document.querySelectorAll('.cart-counter');
-    badges.forEach(b => b.textContent = count.toString());
-  }
-};
 
 // Initialize Vercel Analytics & Speed Insights
 inject();
@@ -237,7 +194,7 @@ function openUPIModal(amount: number, purpose: string, itemsData?: any, bookingI
             });
           }
           
-          CartManager.clear();
+          localStorage.removeItem('chinar_cart');
           const purchasedItems = itemsData || [{ name: purpose, price: amount, id: 'custom' }];
           
           if (bookingId) {
@@ -280,71 +237,7 @@ function openUPIModal(amount: number, purpose: string, itemsData?: any, bookingI
   });
 }
 
-// ─── Cart Rendering UI ───
-export function renderCartModal() {
-  let modal = document.getElementById('cart-modal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'cart-modal';
-    modal.className = 'modal-overlay';
-    document.body.appendChild(modal);
-  }
 
-  const items = CartManager.getItems();
-  const total = CartManager.getTotal();
-
-  let itemsHtml = items.map(item => `
-    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:1rem;border-radius:8px;margin-bottom:0.5rem">
-      <div style="text-align:left">
-        <p style="margin:0;font-weight:600;color:#fff">${item.name}</p>
-        <p style="margin:0;font-size:0.8rem;color:#aaa">₹${item.price} x ${item.quantity}</p>
-      </div>
-      <div style="display:flex;align-items:center;gap:1rem">
-        <p style="margin:0;color:var(--gold);font-weight:700">₹${item.price * item.quantity}</p>
-        <button class="remove-item-btn" data-id="${item.id}" style="background:none;border:none;color:#ff4444;cursor:pointer;font-size:1.2rem">&times;</button>
-      </div>
-    </div>
-  `).join('');
-
-  if (items.length === 0) {
-    itemsHtml = `<p style="color:#aaa;padding:2rem 0">Your cart is empty.</p>`;
-  }
-
-  modal.innerHTML = `
-    <div class="modal-card" style="max-width:450px;">
-      <button class="close-btn" id="cart-close-btn">&times;</button>
-      <h3 class="text-gold" style="margin-bottom:1.5rem">Your Cart</h3>
-      
-      <div style="max-height:50vh;overflow-y:auto;margin-bottom:1.5rem;padding-right:0.5rem">
-        ${itemsHtml}
-      </div>
-
-      <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
-        <span style="font-size:1.2rem;color:#eee">Total</span>
-        <span style="font-size:1.5rem;font-weight:700;color:var(--gold)">₹${total}</span>
-      </div>
-
-      <button id="cart-checkout-btn" class="btn btn-primary" style="width:100%;padding:1rem" ${items.length === 0 ? 'disabled style="opacity:0.5"' : ''}>Proceed to Checkout</button>
-    </div>
-  `;
-
-  document.getElementById('cart-close-btn')?.addEventListener('click', () => {
-    modal?.remove();
-  });
-
-  document.querySelectorAll('.remove-item-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const id = (e.currentTarget as HTMLElement).getAttribute('data-id');
-      if (id) CartManager.remove(id);
-    });
-  });
-
-  document.getElementById('cart-checkout-btn')?.addEventListener('click', () => {
-    if (items.length === 0) return;
-    modal?.remove();
-    openUPIModal(total, 'Cart Checkout', items);
-  });
-}
 
 // ─── Security Helpers ───
 
@@ -755,22 +648,6 @@ function initMasterclassUI() {
   }
 
 
-
-  // Inject Shopping Cart Badge
-  const nav = document.querySelector('.pill-nav');
-  if (nav && !document.getElementById('cart-link')) {
-    const cartA = document.createElement('a');
-    cartA.id = 'cart-link';
-    cartA.href = '#';
-    cartA.innerHTML = 'Cart <span class="cart-counter">0</span>';
-    cartA.addEventListener('click', e => {
-      e.preventDefault();
-      renderCartModal();
-    });
-    nav.appendChild(cartA);
-  }
-  // Initialize cart badge on load
-  CartManager.updateBadge();
 
   // Inject Floating WhatsApp Widget
   if (!document.getElementById('wa-widget')) {
