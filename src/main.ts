@@ -954,6 +954,9 @@ function initPageScripts() {
 
         const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
+          headers: {
+            'Accept': 'application/json'
+          },
           body: formData
         });
 
@@ -1010,34 +1013,41 @@ function initPageScripts() {
 
         const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
+          headers: {
+            'Accept': 'application/json'
+          },
           body: formData
         });
 
+        const data = await response.json();
+
         if (response.ok) {
           if (status) {
-            status.textContent = 'Thank you! We will respond within 24 hours.';
+            status.textContent = 'Success! Your message has been sent.';
             status.style.display = 'block';
             status.style.color = 'var(--gold)';
           }
           contactForm.reset();
-          if (btn) {
-            btn.disabled = false;
-            btn.innerText = 'Message Sent';
-            setTimeout(() => {
-              btn.innerText = originalText;
-              if(status) status.style.display = 'none';
-            }, 4000);
-          }
         } else {
-          throw new Error('Web3Forms submission failed');
+          if (status) {
+            status.textContent = 'Error: ' + data.message;
+            status.style.display = 'block';
+            status.style.color = '#ff4444';
+          }
         }
       } catch (error) {
         console.error('Error submitting contact form:', error);
+        if (status) {
+          status.textContent = 'Something went wrong. Please try again.';
+          status.style.display = 'block';
+          status.style.color = '#ff4444';
+        }
+      } finally {
         if (btn) {
           btn.disabled = false;
-          btn.innerText = 'Error sending message. Try again.';
+          btn.innerText = originalText;
           setTimeout(() => {
-            btn.innerText = originalText;
+            if(status) status.style.display = 'none';
           }, 4000);
         }
       }
