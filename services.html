@@ -96,6 +96,7 @@
       font-size: clamp(3.2rem, 7vw, 6rem);
       font-weight: 800;
       letter-spacing: -.05em;
+      padding-right: .05em; /* Optical centering for negative letter spacing */
       line-height: .92;
       margin: 0 auto 1.8rem;
       text-transform: lowercase;
@@ -461,7 +462,7 @@
       background: rgba(255,255,255,.04);
       border: 1px solid rgba(255,255,255,.1);
       color: rgba(255,255,255,.5);
-      padding: .75rem 1.5rem;
+      padding: .75rem 1.5rem .75rem calc(1.5rem + .04em);
       border-radius: 30px;
       font-size: .8rem;
       font-weight: 600;
