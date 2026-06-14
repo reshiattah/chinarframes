@@ -3,6 +3,8 @@ import './modal.css'; // Payment Modal Styles
 import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { showToast } from './workflow';
+import { db } from './firebase';
+import { collection, addDoc, doc, updateDoc } from 'firebase/firestore';
 
 
 
@@ -173,8 +175,7 @@ function openUPIModal(amount: number, purpose: string, itemsData?: any, bookingI
       // Yield to the browser paint cycle to avoid INP (Interaction to Next Paint) delays
       setTimeout(async () => {
         try {
-          const { db } = await import('./firebase');
-          const { collection, addDoc, doc, updateDoc } = await import('firebase/firestore');
+          // Statically imported firebase
 
           await addDoc(collection(db, 'orders'), {
             email,
@@ -1255,8 +1256,7 @@ function openServiceBookingModal(packageName: string, price: number) {
     submitBtn.textContent = 'Submitting...';
 
     try {
-      const { db } = await import('./firebase');
-      const { collection, addDoc } = await import('firebase/firestore');
+      // Statically imported firebase
 
       const docRef = await addDoc(collection(db, 'service_bookings'), {
         name,
