@@ -152,7 +152,7 @@ Access the admin panel at `/admin.html` to manage all website content:
 
 ## 📄 License
 
-© 2025 **Chinar Frames**. All rights reserved.
+© 2026 **Chinar Frames**. All rights reserved.
 
 All presets, LUTs, overlays, and digital products are proprietary. The website source code is for personal/portfolio use only. Unauthorized redistribution of digital products is strictly prohibited.
 

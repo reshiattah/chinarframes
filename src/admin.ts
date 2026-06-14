@@ -168,7 +168,7 @@ const DEFAULT_CONTACT: ContactInfo = {
 const DEFAULT_SETTINGS: SiteSettings = {
     brand: 'chinar frames',
     tagline: 'the new cinema',
-    footer: '© 2025 Chinar Frames. The New Cinema.',
+    footer: '© 2026 Chinar Frames. The New Cinema.',
 };
 
 const DEFAULT_PASSWORD = 'admin123';

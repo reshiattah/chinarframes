@@ -867,18 +867,8 @@ function initPageScripts() {
   });
 
   // Attach Service Booking Listeners
-  document.querySelectorAll('.book-service-btn').forEach((btn, index) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const price = parseFloat(btn.getAttribute('data-price') || '0');
-      const name = btn.getAttribute('data-package') || 'Service Booking';
-      const id = btn.getAttribute('data-id') || `service_${index}`;
-      
-      if (price > 0) {
-        openUPIModal(price, name, [{ id, name, price, quantity: 1 }]);
-      }
-    });
-  });
+  // (Removed duplicate .book-service-btn listener that triggered openUPIModal directly)
+
 
   // Attach Bundle Booking Listener
   const buyBundleBtn = document.getElementById('buy-bundle-btn');
@@ -894,6 +884,22 @@ function initPageScripts() {
   // Initialize Pricing Toggle
   initPricingToggle();
 
+  // Initialize Before/After Slider
+  const baSlider = document.getElementById('baSlider');
+  const baBefore = document.getElementById('baBefore');
+  const baHandle = document.getElementById('baHandle');
+  const baRange = document.getElementById('baRange') as HTMLInputElement | null;
+
+  if (baSlider && baBefore && baHandle && baRange) {
+    const updateSlider = () => {
+      const val = baRange.value;
+      baBefore.style.width = `${val}%`;
+      baHandle.style.left = `${val}%`;
+    };
+    baRange.addEventListener('input', updateSlider);
+    // Initial call to set correct visual state
+    updateSlider();
+  }
 
   // Attach Book Service Listeners
   document.querySelectorAll('.book-service-btn').forEach((btn) => {
@@ -1256,19 +1262,32 @@ function openServiceBookingModal(packageName: string, price: number) {
     submitBtn.textContent = 'Submitting...';
 
     try {
-      // Statically imported firebase
+      // Submit to Web3Forms to guarantee delivery
+      const w3fData = new FormData();
+      w3fData.append('access_key', '933ad90f-33ae-483f-94ea-6c9225ea638f');
+      w3fData.append('subject', `New Service Booking: ${packageName}`);
+      w3fData.append('name', name);
+      w3fData.append('email', email);
+      w3fData.append('brand', brand);
+      w3fData.append('service', packageName);
+      w3fData.append('budget', `₹${price.toLocaleString('en-IN')}`);
+      w3fData.append('message', message);
 
-      const docRef = await addDoc(collection(db, 'service_bookings'), {
-        name,
-        email,
-        brand,
-        service: packageName,
-        budget: `₹${price.toLocaleString('en-IN')}`,
-        message,
-        status: 'pending',
-        timestamp: new Date().toISOString()
+      await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: w3fData
       });
-      const bookingId = docRef.id;
+
+      try {
+        await addDoc(collection(db, 'service_bookings'), {
+          name, email, brand, service: packageName, budget: `₹${price.toLocaleString('en-IN')}`, message, status: 'pending', timestamp: new Date().toISOString()
+        });
+      } catch(fbErr) {
+        console.warn('Firebase sync skipped:', fbErr);
+      }
+      
+      const bookingId = 'W3F-' + Date.now();
 
       close();
 
