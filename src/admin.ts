@@ -1,6 +1,8 @@
 import './admin.css';
 import { db } from './firebase';
 import { collection, getDocs, doc, updateDoc, deleteDoc, query, orderBy } from 'firebase/firestore';
+import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'firebase/auth';
+import { auth } from './firebase';
 
 // ════════════════════════════════════════════
 //  Chinar Frames — Admin Panel Logic
@@ -173,17 +175,7 @@ const DEFAULT_PASSWORD = 'admin123';
 
 // ─── Security Helpers ───
 
-/**
- * SHA-256 Hashing Algorithm using Web Crypto API.
- * Securely hashes passwords with a static salt to prevent plain-text discovery.
- */
-async function hashPassword(pw: string): Promise<string> {
-    const encoder = new TextEncoder();
-    const data = encoder.encode(pw + 'cf_salt_2025');
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-}
+// Removed hashPassword function
 
 /**
  * XSS Sanitizer.
@@ -201,32 +193,8 @@ let lockoutUntil = 0;
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_MS = 30000; // 30 seconds
 
-// Session timeout (30 min)
-const SESSION_TIMEOUT_MS = 30 * 60 * 1000;
-let lastActivity = Date.now();
-
-function resetActivity() {
-    lastActivity = Date.now();
-    sessionStorage.setItem('cf_last_activity', lastActivity.toString());
-}
-
-function checkSessionTimeout(): boolean {
-    const stored = sessionStorage.getItem('cf_last_activity');
-    if (stored) {
-        const elapsed = Date.now() - parseInt(stored, 10);
-        if (elapsed > SESSION_TIMEOUT_MS) {
-            sessionStorage.removeItem('cf_auth');
-            sessionStorage.removeItem('cf_last_activity');
-            return true; // expired
-        }
-    }
-    return false;
-}
-
-// Track activity for session timeout
-['click', 'keydown', 'mousemove'].forEach(event => {
-    document.addEventListener(event, resetActivity, { passive: true });
-});
+// Session timeout (handled by Firebase Auth session persistence)
+// Firebase Auth handles session persistence automatically.
 
 // ─── Storage Helpers ───
 function loadData<T>(key: string, defaults: T): T {
@@ -274,27 +242,20 @@ function toast(msg: string, isError = false) {
 //  Authentication
 // ═══════════════════════════════════════
 
-function isLoggedIn(): boolean {
-    if (checkSessionTimeout()) return false;
-    return sessionStorage.getItem('cf_auth') === 'true';
-}
-
 function initAuth() {
-    if (isLoggedIn()) {
-        hide($('#login-screen'));
-        show($('#admin-dashboard'));
-        resetActivity();
-        refreshAll();
-    }
-
-    // Periodic session timeout check (every 60s)
-    setInterval(() => {
-        if (isLoggedIn() && checkSessionTimeout()) {
+    // Listen to Firebase Auth state
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            sessionStorage.setItem('cf_auth', 'true');
+            hide($('#login-screen'));
+            show($('#admin-dashboard'));
+            refreshAll();
+        } else {
+            sessionStorage.removeItem('cf_auth');
             show($('#login-screen'));
             hide($('#admin-dashboard'));
-            toast('Session expired. Please log in again.', true);
         }
-    }, 60000);
+    });
 
     $('#login-form').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -306,50 +267,49 @@ function initAuth() {
             return;
         }
 
-        const input = ($('#login-password') as HTMLInputElement).value;
+        const email = ($('#login-email') as HTMLInputElement).value;
+        const password = ($('#login-password') as HTMLInputElement).value;
 
-        // Check hashed password first, fall back to plain text for migration
-        const hashedInput = await hashPassword(input);
-        const storedHash = localStorage.getItem('cf_password_hash');
+        try {
+            const submitBtn = $('#login-form button[type="submit"]') as HTMLButtonElement;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Authenticating...';
 
-        let isValid = false;
-        if (storedHash) {
-            isValid = hashedInput === storedHash;
-        } else {
-            // First-time migration: compare plain text, then store hash
-            isValid = input === password;
-            if (isValid) {
-                localStorage.setItem('cf_password_hash', hashedInput);
-            }
-        }
-
-        if (isValid) {
-            loginAttempts = 0;
-            sessionStorage.setItem('cf_auth', 'true');
-            resetActivity();
-            hide($('#login-screen'));
-            show($('#admin-dashboard'));
-            refreshAll();
-            ($('#login-password') as HTMLInputElement).value = '';
+            await signInWithEmailAndPassword(auth, email, password);
+            
+            // onAuthStateChanged will handle the UI transition
             $('#login-error').textContent = '';
-        } else {
+            
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Login';
+        } catch (error: any) {
             loginAttempts++;
             if (loginAttempts >= MAX_ATTEMPTS) {
                 lockoutUntil = Date.now() + LOCKOUT_MS;
-                loginAttempts = 0;
-                $('#login-error').textContent = 'Too many failed attempts. Locked for 30 seconds.';
+                loginAttempts = 0; // reset after lockout triggers
+                $('#login-error').textContent = `Account locked. Try again in 30s.`;
             } else {
-                $('#login-error').textContent = `Incorrect password (${MAX_ATTEMPTS - loginAttempts} attempts remaining)`;
+                $('#login-error').textContent = 'Invalid email or password.';
             }
+            
+            const submitBtn = $('#login-form button[type="submit"]') as HTMLButtonElement;
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Login';
         }
     });
 
-    $('#logout-btn').addEventListener('click', (e) => {
+    $('#logout-btn').addEventListener('click', async (e) => {
         e.preventDefault();
-        sessionStorage.removeItem('cf_auth');
-        sessionStorage.removeItem('cf_last_activity');
-        show($('#login-screen'));
-        hide($('#admin-dashboard'));
+        try {
+            await signOut(auth);
+            sessionStorage.removeItem('cf_auth');
+            hide($('#admin-dashboard'));
+            show($('#login-screen'));
+            ($('#login-password') as HTMLInputElement).value = '';
+            ($('#login-email') as HTMLInputElement).value = '';
+        } catch (error) {
+            console.error('Logout error', error);
+        }
     });
 }
 
