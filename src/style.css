@@ -1681,9 +1681,24 @@ footer .container {
   color: var(--gold);
   font-weight: 800;
   opacity: 0.7;
-} 
- / *   C o n t a c t   P a g e   G r i d   * /  
- . c o n t a c t - g r i d   {   d i s p l a y :   g r i d ;   g r i d - t e m p l a t e - c o l u m n s :   1 f r   1 f r ;   g a p :   1 . 5 r e m ;   m a r g i n - b o t t o m :   1 . 5 r e m ;   }  
- . c o n t a c t - o p t i o n s - g r i d   {   d i s p l a y :   g r i d ;   g r i d - t e m p l a t e - c o l u m n s :   1 f r   1 f r ;   g a p :   2 r e m ;   m a r g i n - t o p :   4 r e m ;   t e x t - a l i g n :   c e n t e r ;   }  
- @ m e d i a   ( m a x - w i d t h :   7 6 8 p x )   {   . c o n t a c t - g r i d ,   . c o n t a c t - o p t i o n s - g r i d   {   g r i d - t e m p l a t e - c o l u m n s :   1 f r ;   }   }  
- 
+}
+
+/* Contact Page Grid */
+.contact-grid { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 1.5rem; 
+  margin-bottom: 1.5rem; 
+}
+.contact-options-grid { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 2rem; 
+  margin-top: 4rem; 
+  text-align: center; 
+}
+@media (max-width: 768px) { 
+  .contact-grid, .contact-options-grid { 
+    grid-template-columns: 1fr; 
+  } 
+}
