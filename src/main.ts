@@ -613,7 +613,18 @@ function replaceContent(html: string) {
       document.body.insertBefore(imported, scriptRef);
     });
 
-    window.scrollTo(0, 0);
+    const hash = window.location.hash;
+    if (hash) {
+      const targetEl = document.getElementById(hash.substring(1));
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+    
     updateNavState();
     initPageScripts();
 
