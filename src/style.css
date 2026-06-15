@@ -1080,7 +1080,7 @@ section {
 
 /* ─── Footer (Atmospheric Polymorphism) ─── */
 footer {
-  background: rgba(255, 255, 255, .01);
+  background: transparent;
   padding: 6rem 0;
   border-top: 1px solid rgba(255, 255, 255, .03);
   text-align: center;
@@ -1089,8 +1089,6 @@ footer {
   position: relative;
   z-index: 10;
   margin-top: 8rem;
-  backdrop-filter: blur(60px);
-  -webkit-backdrop-filter: blur(60px);
 }
 
 /* ─── Animations ─── */
