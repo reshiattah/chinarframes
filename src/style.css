@@ -1646,12 +1646,27 @@ footer .container {
 /* ─── Pillars Strip ─── */
 .pillars-strip {
   display: flex;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
   gap: 1rem;
   margin: 3rem auto 5rem auto;
   max-width: 1000px;
   padding: 0 1rem;
+  /* Mobile Defaults: Scrollable horizontal row */
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pillars-strip::-webkit-scrollbar { display: none; }
+
+@media (min-width: 861px) {
+  .pillars-strip {
+    /* Desktop Defaults: Wrapped and perfectly centered symmetrically */
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: hidden;
+  }
 }
 
 .pillar-chip {
