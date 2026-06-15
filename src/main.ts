@@ -1172,7 +1172,7 @@ function openWelcomeEmailModal(email: string, utr: string, items: any[]) {
   const imageMap: Record<string, string> = {
     'p1': '/images/cinematic-master.png',
     'p2': '/images/moody-travel.jpg',
-    'p3': 'https://images.unsplash.com/photo-1588668214407-6ea9a6d8c26e?q=80&w=800&auto=format&fit=crop',
+    'p3': '/images/film-grain.jpg',
     'p4': 'https://images.unsplash.com/photo-1600100397608-f010e422964b?q=80&w=800&auto=format&fit=crop',
     'p5': 'https://images.unsplash.com/photo-1618326269415-3b91a76c8c41?q=80&w=800&auto=format&fit=crop',
     'bundle_1': '/images/cinematic-master.png'
