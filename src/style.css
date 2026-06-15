@@ -14,6 +14,9 @@
   --white: #ffffff;
   --muted: rgba(255, 255, 255, .7);
   --font: 'Outfit', sans-serif;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-muted: rgba(255, 255, 255, 0.45);
 
   /* ── Card System ── */
   --border: rgba(255, 255, 255, 0.09);
