@@ -850,6 +850,7 @@ function initPageScripts() {
         e.stopPropagation();
       }
       if (video.paused) {
+        video.muted = false; // Unmute on explicit user interaction
         video.play();
         if (playIcon) playIcon.style.display = 'none';
         if (pauseIcon) pauseIcon.style.display = 'block';
@@ -985,6 +986,28 @@ function initPageScripts() {
         isScrubbing = false;
       }
     });
+
+    // Autoplay on Scroll (using IntersectionObserver)
+    if ('IntersectionObserver' in window) {
+      const scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // Autoplay when in viewport
+            video.play().then(() => {
+              if (playIcon) playIcon.style.display = 'none';
+              if (pauseIcon) pauseIcon.style.display = 'block';
+            }).catch(err => console.log('Autoplay blocked or interrupted:', err));
+          } else {
+            // Pause when out of viewport to save resources
+            video.pause();
+            if (playIcon) playIcon.style.display = 'block';
+            if (pauseIcon) pauseIcon.style.display = 'none';
+          }
+        });
+      }, { threshold: 0.5 }); // Trigger when 50% of the video is visible
+      
+      scrollObserver.observe(video);
+    }
   }
 
   // Update copyright year dynamically
