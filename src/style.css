@@ -1646,8 +1646,8 @@ footer .container {
 /* ─── Pillars Strip ─── */
 .pillars-strip {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
   gap: 1rem;
   margin: 3rem auto 5rem auto;
   max-width: 1000px;

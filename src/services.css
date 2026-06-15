@@ -76,7 +76,8 @@
     /* ── Pillars Strip ── */
     .pillars-strip {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
       gap: 1rem;
       padding: 1.5rem 1rem;
       overflow-x: auto;
@@ -139,6 +140,12 @@
         padding: 3.5rem 0;
       }
       .service-block.reverse .svc-visual { order: 0; }
+    }
+    
+    @media (min-width: 861px) {
+      .pillars-strip {
+        justify-content: center;
+      }
     }
 
     /* Service number bg watermark */
