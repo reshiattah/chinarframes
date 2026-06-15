@@ -1173,7 +1173,7 @@ function openWelcomeEmailModal(email: string, utr: string, items: any[]) {
     'p1': '/images/cinematic-master.png',
     'p2': '/images/moody-travel.jpg',
     'p3': '/images/film-grain.jpg',
-    'p4': 'https://images.unsplash.com/photo-1600100397608-f010e422964b?q=80&w=800&auto=format&fit=crop',
+    'p4': '/images/portrait-retouch.jpg',
     'p5': 'https://images.unsplash.com/photo-1618326269415-3b91a76c8c41?q=80&w=800&auto=format&fit=crop',
     'bundle_1': '/images/cinematic-master.png'
   };
