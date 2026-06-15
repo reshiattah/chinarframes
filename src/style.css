@@ -1782,7 +1782,6 @@ footer .container {
 }
 
 .controls-top,
-.controls-center,
 .controls-bottom {
   display: flex;
   align-items: center;
@@ -1794,6 +1793,12 @@ footer .container {
 }
 
 .controls-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
   justify-content: center;
   gap: 2rem;
 }
