@@ -824,6 +824,169 @@ function initPricingToggle() {
 }
 
 function initPageScripts() {
+  // ─── Custom Video Player Setup ───
+  const videoWrapper = document.querySelector('.custom-video-wrapper') as HTMLElement | null;
+  const video = document.getElementById('showreel-video') as HTMLVideoElement | null;
+  
+  if (videoWrapper && video) {
+    const playPauseBtn = videoWrapper.querySelector('.btn-play-pause') as HTMLButtonElement | null;
+    const playIcon = videoWrapper.querySelector('.play-icon') as HTMLElement | null;
+    const pauseIcon = videoWrapper.querySelector('.pause-icon') as HTMLElement | null;
+    const seekBackBtn = videoWrapper.querySelector('.btn-seek-back') as HTMLButtonElement | null;
+    const seekForwardBtn = videoWrapper.querySelector('.btn-seek-forward') as HTMLButtonElement | null;
+    const closeBtn = videoWrapper.querySelector('.btn-close') as HTMLButtonElement | null;
+    const pipBtn = videoWrapper.querySelector('.btn-pip') as HTMLButtonElement | null;
+    
+    const progressContainer = videoWrapper.querySelector('.progress-bar-container') as HTMLElement | null;
+    const progressBar = videoWrapper.querySelector('.progress-bar') as HTMLElement | null;
+    const currentTimeEl = videoWrapper.querySelector('#current-time') as HTMLElement | null;
+    const durationTimeEl = videoWrapper.querySelector('#duration-time') as HTMLElement | null;
+    
+    let controlsTimer: number;
+
+    const togglePlay = (e?: Event) => {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if (video.paused) {
+        video.play();
+        if (playIcon) playIcon.style.display = 'none';
+        if (pauseIcon) pauseIcon.style.display = 'block';
+        resetControlsTimeout();
+      } else {
+        video.pause();
+        if (playIcon) playIcon.style.display = 'block';
+        if (pauseIcon) pauseIcon.style.display = 'none';
+        showControls();
+      }
+    };
+
+    const showControls = () => {
+      videoWrapper.classList.add('controls-active');
+      clearTimeout(controlsTimer);
+    };
+
+    const hideControls = () => {
+      if (!video.paused) {
+        videoWrapper.classList.remove('controls-active');
+      }
+    };
+
+    const resetControlsTimeout = () => {
+      showControls();
+      if (!video.paused) {
+        controlsTimer = window.setTimeout(hideControls, 3000);
+      }
+    };
+
+    // Click on video to play/pause
+    video.addEventListener('click', togglePlay);
+    playPauseBtn?.addEventListener('click', togglePlay);
+
+    // Controls visibility
+    videoWrapper.addEventListener('mousemove', resetControlsTimeout);
+    videoWrapper.addEventListener('mouseleave', () => {
+      if (!video.paused) {
+        hideControls();
+      }
+    });
+    
+    // Seek back/forward
+    seekBackBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      video.currentTime = Math.max(0, video.currentTime - 10);
+      resetControlsTimeout();
+    });
+    
+    seekForwardBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+      resetControlsTimeout();
+    });
+
+    // Close button (reset video)
+    closeBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      video.pause();
+      video.currentTime = 0;
+      if (playIcon) playIcon.style.display = 'block';
+      if (pauseIcon) pauseIcon.style.display = 'none';
+      showControls();
+    });
+
+    // Picture in picture
+    pipBtn?.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      try {
+        if (document.pictureInPictureElement) {
+          await document.exitPictureInPicture();
+        } else {
+          await video.requestPictureInPicture();
+        }
+      } catch (err) {
+        console.error('PiP failed', err);
+      }
+    });
+
+    // Format time (e.g. 1:23)
+    const formatTime = (time: number) => {
+      const mins = Math.floor(time / 60);
+      const secs = Math.floor(time % 60).toString().padStart(2, '0');
+      return `${mins}:${secs}`;
+    };
+
+    // Update progress & times
+    video.addEventListener('timeupdate', () => {
+      if (video.duration) {
+        const percent = (video.currentTime / video.duration) * 100;
+        if (progressBar) progressBar.style.width = `${percent}%`;
+      }
+      if (currentTimeEl) currentTimeEl.textContent = formatTime(video.currentTime);
+    });
+
+    video.addEventListener('loadedmetadata', () => {
+      if (durationTimeEl && video.duration) {
+        durationTimeEl.textContent = formatTime(video.duration);
+      }
+    });
+    
+    // Fallback in case metadata was loaded before listener
+    if (video.duration && durationTimeEl) {
+      durationTimeEl.textContent = formatTime(video.duration);
+    }
+
+    // Seek bar scrubbing
+    const scrub = (e: MouseEvent) => {
+      if (progressContainer && video.duration) {
+        const rect = progressContainer.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const width = rect.width;
+        const percentage = Math.max(0, Math.min(1, clickX / width));
+        video.currentTime = percentage * video.duration;
+      }
+    };
+
+    let isScrubbing = false;
+    progressContainer?.addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      isScrubbing = true;
+      scrub(e);
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (isScrubbing) {
+        scrub(e);
+      }
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (isScrubbing) {
+        isScrubbing = false;
+      }
+    });
+  }
+
   // Update copyright year dynamically
   document.querySelectorAll('.copyright-year').forEach(el => {
     el.textContent = new Date().getFullYear().toString();
