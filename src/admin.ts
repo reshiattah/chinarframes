@@ -604,7 +604,7 @@ function renderPortfolio() {
       <img src="${g.image}" alt="${g.title}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22><rect fill=%22%23222%22 width=%221%22 height=%221%22/></svg>'" />
       <div class="portfolio-thumb-overlay">
         <h4>${g.title}</h4>
-        <p>${g.subtitle} · ${g.category}${g.featured ? ' · ⭐ Featured' : ''}</p>
+        <p>${g.subtitle} · ${g.category}${g.featured ? ' · [Featured]' : ''}</p>
       </div>
       <div class="portfolio-thumb-actions">
         <button onclick="window._adminEditPortfolio('${g.id}')" title="Edit">
