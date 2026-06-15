@@ -710,7 +710,7 @@ function initMasterclassUI() {
   if (!document.getElementById('wa-widget')) {
     const wa = document.createElement('a');
     wa.id = 'wa-widget';
-    wa.href = 'https://wa.me/917006604612';
+    wa.href = 'https://wa.me/917006604612?text=Hey!%20I%20would%20like%20to%20start%20a%20conversation%20with%20you.';
     wa.target = '_blank';
     wa.innerHTML = `
       <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
