@@ -565,6 +565,51 @@ function replaceContent(html: string) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   document.title = doc.title;
 
+  // Sync Head Stylesheets
+  const newStylesheets = Array.from(doc.querySelectorAll('link[rel="stylesheet"]'));
+  const currentStylesheets = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
+
+  // 1. Add new stylesheets that aren't already present
+  newStylesheets.forEach(newSheet => {
+    const href = newSheet.getAttribute('href');
+    if (!href) return;
+    
+    const newBaseHref = href.split('?')[0];
+    const exists = currentStylesheets.some(currSheet => {
+      const currHref = currSheet.getAttribute('href');
+      return currHref && currHref.split('?')[0] === newBaseHref;
+    });
+
+    if (!exists) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      if (newSheet.hasAttribute('crossorigin')) {
+        link.setAttribute('crossorigin', newSheet.getAttribute('crossorigin') || '');
+      }
+      document.head.appendChild(link);
+    }
+  });
+
+  // 2. Remove page-specific stylesheets that are not in the new document
+  currentStylesheets.forEach(currSheet => {
+    const href = currSheet.getAttribute('href');
+    if (!href) return;
+
+    const baseHref = href.split('?')[0];
+    // Never remove style.css or main production CSS (global stylesheet)
+    if (baseHref.endsWith('style.css') || baseHref.includes('main-')) return;
+
+    const inNewDoc = newStylesheets.some(newSheet => {
+      const newHref = newSheet.getAttribute('href');
+      return newHref && newHref.split('?')[0] === baseHref;
+    });
+
+    if (!inNewDoc) {
+      currSheet.remove();
+    }
+  });
+
   // Update meta description dynamically
   const newMeta = doc.querySelector('meta[name="description"]');
   const currentMeta = document.querySelector('meta[name="description"]');
