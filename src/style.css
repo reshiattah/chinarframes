@@ -20,7 +20,7 @@
 
   /* ── Card System ── */
   --border: rgba(255, 255, 255, 0.09);
-  --card-bg: rgba(18, 18, 18, 0.88);
+  --card-bg: rgba(10, 10, 10, 0.45);
   --card-border: rgba(255, 255, 255, 0.09);
   --card-border-hover: rgba(255, 200, 0, 0.38);
   --card-shadow: 0 4px 32px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.05) inset;

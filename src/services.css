@@ -743,7 +743,7 @@
 
     /* ── Portal Card ── */
     .portal-card {
-      background: rgba(10,10,10,.8);
+      background: rgba(10,10,10,.45);
       border: 1px solid rgba(255,255,255,.07);
       border-radius: 20px;
       padding: clamp(2rem,5vw,3.5rem);
