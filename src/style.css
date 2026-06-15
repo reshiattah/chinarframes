@@ -1648,6 +1648,7 @@ footer .container {
   display: flex;
   gap: 1rem;
   margin: 3rem auto 5rem auto;
+  width: 100%;
   max-width: 1000px;
   padding: 0 1rem;
   /* Mobile Defaults: Scrollable horizontal row */
