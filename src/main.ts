@@ -1170,12 +1170,12 @@ function openWelcomeEmailModal(email: string, utr: string, items: any[]) {
   modal.className = 'modal-overlay';
   
   const imageMap: Record<string, string> = {
-    'p1': 'https://images.unsplash.com/photo-1595878715977-2e8f8df18ea8?q=80&w=800&auto=format&fit=crop',
-    'p2': 'https://images.unsplash.com/photo-1566228015668-4c45dbc4e2f5?q=80&w=800&auto=format&fit=crop',
+    'p1': '/images/cinematic-master.png',
+    'p2': '/images/moody-travel.jpg',
     'p3': 'https://images.unsplash.com/photo-1588668214407-6ea9a6d8c26e?q=80&w=800&auto=format&fit=crop',
     'p4': 'https://images.unsplash.com/photo-1600100397608-f010e422964b?q=80&w=800&auto=format&fit=crop',
     'p5': 'https://images.unsplash.com/photo-1618326269415-3b91a76c8c41?q=80&w=800&auto=format&fit=crop',
-    'bundle_1': 'https://images.unsplash.com/photo-1595878715977-2e8f8df18ea8?q=80&w=800&auto=format&fit=crop'
+    'bundle_1': '/images/cinematic-master.png'
   };
 
   const fallbackImg = 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?q=80&w=800&auto=format&fit=crop';
