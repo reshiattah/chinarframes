@@ -1030,8 +1030,49 @@ function initPageScripts() {
     });
   });
 
+  // ─── Text Reveal Splitting ───
+  const textElements = document.querySelectorAll(
+    '.reveal-text, .page-hero h1, .hero-fullscreen h1, .section-header h2, .bento-title, .section-title, h1.logo-main, .netflix-title, .section-tag'
+  );
+  
+  textElements.forEach(el => {
+    if (el.classList.contains('is-split')) return;
+    
+    // Do not split if there are HTML tags inside to prevent breaking links/icons
+    if (el.children.length > 0) return;
+    
+    const text = el.textContent?.trim() || '';
+    if (!text) return;
+    
+    el.innerHTML = '';
+    const words = text.split(/\s+/);
+    words.forEach((wordText, wordIdx) => {
+      const wordSpan = document.createElement('span');
+      wordSpan.className = 'animate-word';
+      wordSpan.style.setProperty('--word-index', wordIdx.toString());
+      
+      const letters = wordText.split('');
+      letters.forEach((char, charIdx) => {
+        const charSpan = document.createElement('span');
+        charSpan.className = 'animate-char';
+        charSpan.textContent = char;
+        charSpan.style.setProperty('--char-index', charIdx.toString());
+        wordSpan.appendChild(charSpan);
+      });
+      
+      el.appendChild(wordSpan);
+      
+      if (wordIdx < words.length - 1) {
+        el.appendChild(document.createTextNode(' '));
+      }
+    });
+    
+    el.classList.add('reveal-text');
+    el.classList.add('is-split');
+  });
+
   if (!window.IntersectionObserver) {
-    document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title').forEach(el => {
+    document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title, .reveal-text').forEach(el => {
       el.classList.add('visible');
     });
   } else {
@@ -1045,15 +1086,63 @@ function initPageScripts() {
         });
       }, { threshold: 0.01, rootMargin: '0px 0px 100px 0px' });
 
-      document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title').forEach(el => {
-        el.classList.add('fade-in-up');
+      document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title, .reveal-text').forEach(el => {
+        if (!el.classList.contains('reveal-text')) {
+          el.classList.add('fade-in-up');
+        }
         observer.observe(el);
       });
     } catch (err) {
       console.warn('IntersectionObserver registration failed, falling back to instant visibility:', err);
-      document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title').forEach(el => {
+      document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title, .reveal-text').forEach(el => {
         el.classList.add('visible');
       });
+    }
+  }
+
+  // ─── Trust Metrics Number Counter Animation ───
+  const counters = document.querySelectorAll('.counter-val');
+  if (counters.length > 0) {
+    if (!window.IntersectionObserver) {
+      counters.forEach(el => {
+        el.textContent = el.getAttribute('data-target') || '';
+      });
+    } else {
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            const targetStr = el.getAttribute('data-target') || el.textContent || '';
+            const match = targetStr.match(/^(\d+)(.*)$/);
+            if (match) {
+              const targetNum = parseInt(match[1], 10);
+              const suffix = match[2] || '';
+              
+              const duration = 800; // ms
+              const start = performance.now();
+              
+              const step = (now: number) => {
+                const progress = Math.min((now - start) / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 3); // Cubic ease-out
+                const val = Math.floor(ease * targetNum);
+                
+                el.textContent = val + suffix;
+                
+                if (progress < 1) {
+                  requestAnimationFrame(step);
+                } else {
+                  el.textContent = targetStr;
+                }
+              };
+              
+              requestAnimationFrame(step);
+              counterObserver.unobserve(el);
+            }
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      counters.forEach(el => counterObserver.observe(el));
     }
   }
 
