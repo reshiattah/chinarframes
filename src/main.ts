@@ -1071,8 +1071,13 @@ function initPageScripts() {
     el.classList.add('is-split');
   });
 
+  // Dynamically apply focus-reveal class to subheadings and paragraphs
+  document.querySelectorAll('.page-hero .lead, .section-header p, section p.lead, .hero-subtitle, .bento-tagline, .section-tag').forEach(el => {
+    el.classList.add('focus-reveal');
+  });
+
   if (!window.IntersectionObserver) {
-    document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title, .reveal-text').forEach(el => {
+    document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title, .reveal-text, .focus-reveal, .counter-val').forEach(el => {
       el.classList.add('visible');
     });
   } else {
@@ -1086,15 +1091,15 @@ function initPageScripts() {
         });
       }, { threshold: 0.01, rootMargin: '0px 0px 100px 0px' });
 
-      document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title, .reveal-text').forEach(el => {
-        if (!el.classList.contains('reveal-text')) {
+      document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title, .reveal-text, .focus-reveal, .counter-val').forEach(el => {
+        if (!el.classList.contains('reveal-text') && !el.classList.contains('focus-reveal') && !el.classList.contains('counter-val')) {
           el.classList.add('fade-in-up');
         }
         observer.observe(el);
       });
     } catch (err) {
       console.warn('IntersectionObserver registration failed, falling back to instant visibility:', err);
-      document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title, .reveal-text').forEach(el => {
+      document.querySelectorAll('.fade-in-up, .product-card, .service-card, .card-3d, .freebie-card, .gallery-item, .price-card, .logo-block, .page-hero, .mission-card, .contact-form, .feature-list, .price-box, .section-title, .reveal-text, .focus-reveal, .counter-val').forEach(el => {
         el.classList.add('visible');
       });
     }
