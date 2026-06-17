@@ -1258,21 +1258,7 @@ function initPageScripts() {
     });
   });
 
-  // Attach Service Booking Listeners
-  // (Removed duplicate .book-service-btn listener that triggered openUPIModal directly)
 
-
-  // Attach Bundle Booking Listener
-  const buyBundleBtn = document.getElementById('buy-bundle-btn');
-  if (buyBundleBtn) {
-    buyBundleBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      // Since it says $99, we convert to INR approx or set a fixed INR price for the modal.
-      // Let's assume the bundle is $99 = ₹8299 as defined in the data attributes.
-      openUPIModal(8299, 'Ultimate Creator Bundle', [{ id: 'bundle_main', name: 'Ultimate Creator Bundle', price: 8299, quantity: 1 }]);
-    });
-  }
-  
   // Initialize Pricing Toggle
   initPricingToggle();
 

@@ -25,3 +25,15 @@ dist-ssr
 *.sw?
 
 .vercel
+
+# Dev dump files — never commit these
+git_log.txt
+diff.txt
+css.txt
+temp_style.css
+ai-context.md
+refactor.py
+stitch_generated.html
+previous_services*.html
+build*.log
+error.log
