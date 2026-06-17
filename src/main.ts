@@ -706,8 +706,12 @@ function initMasterclassUI() {
 
 
 
-  // Inject Floating WhatsApp Widget
-  if (!document.getElementById('wa-widget')) {
+  // Inject Floating WhatsApp Widget — contact page only
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  const isContactPage = currentPage === 'contact.html';
+  const existingWa = document.getElementById('wa-widget');
+
+  if (isContactPage && !existingWa) {
     const wa = document.createElement('a');
     wa.id = 'wa-widget';
     wa.href = 'https://wa.me/917006604612?text=Hey!%20I%20would%20like%20to%20start%20a%20conversation%20with%20you.';
@@ -736,6 +740,9 @@ function initMasterclassUI() {
     wa.addEventListener('mouseover', () => wa.style.transform = 'scale(1.1)');
     wa.addEventListener('mouseout', () => wa.style.transform = 'scale(1)');
     document.body.appendChild(wa);
+  } else if (!isContactPage && existingWa) {
+    // Remove widget when navigating away from contact page
+    existingWa.remove();
   }
 
   // Inject Client Portal link to Footer
