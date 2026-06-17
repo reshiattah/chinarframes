@@ -987,6 +987,55 @@ function initPageScripts() {
       }
     });
 
+    // ─── Touch scrubbing for mobile ───
+    const touchScrub = (e: TouchEvent) => {
+      if (progressContainer && video.duration) {
+        const touch = e.touches[0];
+        const rect = progressContainer.getBoundingClientRect();
+        const clickX = touch.clientX - rect.left;
+        const percentage = Math.max(0, Math.min(1, clickX / rect.width));
+        video.currentTime = percentage * video.duration;
+      }
+    };
+
+    progressContainer?.addEventListener('touchstart', (e) => {
+      e.stopPropagation();
+      isScrubbing = true;
+      touchScrub(e);
+      resetControlsTimeout();
+    }, { passive: true });
+
+    progressContainer?.addEventListener('touchmove', (e) => {
+      if (isScrubbing) touchScrub(e);
+    }, { passive: true });
+
+    progressContainer?.addEventListener('touchend', () => {
+      isScrubbing = false;
+    }, { passive: true });
+
+    // ─── Tap-to-toggle controls on touch devices ───
+    let lastTap = 0;
+    videoWrapper.addEventListener('touchend', (e) => {
+      // Don't intercept taps on control buttons themselves
+      if ((e.target as HTMLElement).closest('.control-btn, .progress-bar-container')) return;
+
+      const now = Date.now();
+      const timeSinceLastTap = now - lastTap;
+      lastTap = now;
+
+      if (timeSinceLastTap < 300) {
+        // Double-tap: toggle play/pause
+        togglePlay();
+      } else {
+        // Single tap: toggle controls visibility
+        if (videoWrapper.classList.contains('controls-active')) {
+          hideControls();
+        } else {
+          resetControlsTimeout();
+        }
+      }
+    }, { passive: true });
+
     // Autoplay on Scroll (using IntersectionObserver)
     if ('IntersectionObserver' in window) {
       const scrollObserver = new IntersectionObserver((entries) => {

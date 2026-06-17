@@ -27,6 +27,10 @@
   --card-shadow-hover: 0 20px 60px rgba(0,0,0,0.7), 0 0 30px rgba(255,200,0,0.06);
   --card-radius: 16px;
 
+  /* Dark section backgrounds */
+  --dark-mid: #080808;
+  --dark-surface: #0d0d0d;
+
   /* Aliases for old pages that use --color-primary */
   --color-primary: #FFC800;
   --color-primary-dim: #A68300;
@@ -1212,6 +1216,11 @@ footer {
 
 @media(max-width:768px) {
 
+  /* ── Give page body room below the fixed bottom nav ── */
+  body {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+  }
+
   /* ── Bottom tab bar behavior ── */
   .pill-nav,
   .pill-nav.scrolled {
@@ -1671,6 +1680,41 @@ footer .container {
   }
 }
 
+/* ─── Bento Arrow Link ─── */
+.bento-arrow-link {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.bento-arrow-link:hover {
+  transform: translateX(5px);
+  opacity: 0.85;
+}
+
+/* ─── Dark Section Background ─── */
+.section-dark-mid {
+  background: var(--dark-mid);
+  position: relative;
+  z-index: 10;
+}
+
+/* Ensure bento inner split-layout collapses on mobile */
+@media (max-width: 900px) {
+  .bento-card .split-layout {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    text-align: left !important;
+  }
+}
+
 /* ─── Document Card Indexes ─── */
 .doc-card-num {
   font-family: 'Syne', sans-serif;
@@ -1686,6 +1730,7 @@ footer .container {
   position: fixed;
   bottom: 6rem;
   right: 2rem;
+  left: auto;
   background: rgba(10, 10, 10, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -1708,6 +1753,17 @@ footer .container {
 @keyframes slideUpFade {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .custom-toast {
+    /* On mobile: sit above the bottom nav bar */
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    right: 1rem;
+    left: 1rem;
+    border-radius: 16px;
+    font-size: 0.8rem;
+  }
 }
 
 /* ─── Pillars Strip ─── */
