@@ -65,14 +65,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B5EM6TB37V"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-B5EM6TB37V');
-  </script>
+
 </head>
 
 <body>
@@ -128,7 +121,7 @@
       <div
         style="position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 16/9; background: #000; box-shadow: inset 0 0 100px rgba(0,0,0,0.8);">
         <div class="custom-video-wrapper">
-          <video id="showreel-video" width="100%" height="100%" playsinline preload="auto" muted loop
+          <video id="showreel-video" width="100%" height="100%" playsinline preload="none" poster="/images/cinematic-shoot.webp" muted loop
             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 12px; object-fit: cover;">
             <source src="/videos/showreel.mp4" type="video/mp4">
             Your browser does not support the video tag.
@@ -417,7 +410,7 @@
           </div>
         </div>
         <div>
-          <img loading="lazy" decoding="async" src="/images/kashmir-product.jpg"
+          <img loading="lazy" decoding="async" src="/images/kashmir-product.webp"
             style="width: 100%; border-radius: 12px; border: 1px solid var(--border); object-fit: cover; aspect-ratio: 4/3;"
             alt="Kashmir Cinematic Production">
         </div>

@@ -1,33 +1,33 @@
 import './style.css';
 import './modal.css'; // Payment Modal Styles
-import { inject } from '@vercel/analytics';
-import { injectSpeedInsights } from '@vercel/speed-insights';
 import { showToast } from './workflow';
-import { db } from './firebase';
-import { collection, addDoc, doc, updateDoc } from 'firebase/firestore';
-
-
-
-// Initialize Vercel Analytics & Speed Insights
-inject();
-injectSpeedInsights();
+// Defer third-party tracking scripts to avoid blocking the main thread
+setTimeout(async () => {
+  // Initialize Vercel Analytics & Speed Insights dynamically
+  const { inject } = await import('@vercel/analytics');
+  const { injectSpeedInsights } = await import('@vercel/speed-insights');
+  inject();
+  injectSpeedInsights();
 
 // Inject GA4 Tracking Script Globally
-if (!document.querySelector('script[src*="G-B5EM6TB37V"]')) {
-  const gaScript = document.createElement('script');
-  gaScript.async = true;
-  gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-B5EM6TB37V';
-  document.head.appendChild(gaScript);
+  // Inject GA4 Tracking Script Globally after a delay
+  if (!document.querySelector('script[src*="G-B5EM6TB37V"]')) {
+    const gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-B5EM6TB37V';
+    document.head.appendChild(gaScript);
 
-  const inlineScript = document.createElement('script');
-  inlineScript.innerHTML = `
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-B5EM6TB37V');
-  `;
-  document.head.appendChild(inlineScript);
-}
+    const inlineScript = document.createElement('script');
+    inlineScript.innerHTML = `
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-B5EM6TB37V');
+    `;
+    document.head.appendChild(inlineScript);
+  }
+}, 3000); // 3-second delay to ensure critical path is completely free
+
 
 declare global {
   interface Window {
@@ -175,7 +175,9 @@ function openUPIModal(amount: number, purpose: string, itemsData?: any, bookingI
       // Yield to the browser paint cycle to avoid INP (Interaction to Next Paint) delays
       setTimeout(async () => {
         try {
-          // Statically imported firebase
+          // Dynamically import firebase only when needed
+          const { db } = await import('./firebase');
+          const { collection, addDoc, doc, updateDoc } = await import('firebase/firestore');
 
           await addDoc(collection(db, 'orders'), {
             email,
@@ -1658,6 +1660,8 @@ function openServiceBookingModal(packageName: string, price: number) {
       });
 
       try {
+        const { db } = await import('./firebase');
+        const { collection, addDoc } = await import('firebase/firestore');
         await addDoc(collection(db, 'service_bookings'), {
           name, email, brand, service: packageName, budget: `₹${price.toLocaleString('en-IN')}`, message, status: 'pending', timestamp: new Date().toISOString()
         });
