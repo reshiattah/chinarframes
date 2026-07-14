@@ -2,8 +2,6 @@
     Brand Colors: Black → Gold gradient
     Font: Outfit (clean geometric sans)              */
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
-
 /* ─── Design Tokens ─── */
 :root {
   --gold: #FFC800;
@@ -90,7 +88,7 @@ body {
   background-image:
     radial-gradient(at 100% 0%, rgba(166, 131, 0, 0.08) 0px, transparent 50%),
     radial-gradient(at 50% 100%, rgba(15, 15, 5, 0.8) 0px, transparent 70%);
-  min-height: 100vh;
+  min-height: 100svh;
   overflow-x: hidden;
   width: 100%;
   position: relative;
@@ -153,7 +151,7 @@ p {
   width: 100%;
   max-width: 1600px;
   /* Outer frame limit */
-  height: 100vh;
+  height: 100svh;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -271,7 +269,7 @@ p {
 
 /* ─── Page Hero (Sub Pages) ─── */
 .page-hero {
-  padding-top: clamp(12rem, 24vh, 24rem);
+  padding-top: clamp(12rem, 24svh, 24rem);
   /* Dramatic 'Mid-Top' focal point */
   padding-bottom: 7rem;
   text-align: center;
@@ -304,7 +302,7 @@ p {
 
 /* ─── Netflix Style Hero (Bundle Page) ─── */
 .netflix-hero {
-  padding: clamp(12rem, 24vh, 24rem) 0 10rem;
+  padding: clamp(12rem, 24svh, 24rem) 0 10rem;
   position: relative;
   overflow: hidden;
   display: flex;

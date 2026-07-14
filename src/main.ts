@@ -1093,41 +1093,44 @@ function initPageScripts() {
     '.reveal-text, .page-hero h1, .hero-fullscreen h1, .section-header h2, .bento-title, .section-title, h1.logo-main, .netflix-title, .section-tag'
   );
   
-  textElements.forEach(el => {
-    if (el.classList.contains('is-split')) return;
-    
-    // Do not split if there are HTML tags inside to prevent breaking links/icons
-    if (el.children.length > 0) return;
-    
-    const text = el.textContent?.trim() || '';
-    if (!text) return;
-    
-    el.innerHTML = '';
-    const words = text.split(/\s+/);
-    words.forEach((wordText, wordIdx) => {
-      const wordSpan = document.createElement('span');
-      wordSpan.className = 'animate-word';
-      wordSpan.style.setProperty('--word-index', wordIdx.toString());
+  // Disable text splitting on mobile to prevent massive CLS (Layout Shift)
+  if (window.innerWidth > 768) {
+    textElements.forEach(el => {
+      if (el.classList.contains('is-split')) return;
       
-      const letters = wordText.split('');
-      letters.forEach((char, charIdx) => {
-        const charSpan = document.createElement('span');
-        charSpan.className = 'animate-char';
-        charSpan.textContent = char;
-        charSpan.style.setProperty('--char-index', charIdx.toString());
-        wordSpan.appendChild(charSpan);
+      // Do not split if there are HTML tags inside to prevent breaking links/icons
+      if (el.children.length > 0) return;
+      
+      const text = el.textContent?.trim() || '';
+      if (!text) return;
+      
+      el.innerHTML = '';
+      const words = text.split(/\s+/);
+      words.forEach((wordText, wordIdx) => {
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'animate-word';
+        wordSpan.style.setProperty('--word-index', wordIdx.toString());
+        
+        const letters = wordText.split('');
+        letters.forEach((char, charIdx) => {
+          const charSpan = document.createElement('span');
+          charSpan.className = 'animate-char';
+          charSpan.textContent = char;
+          charSpan.style.setProperty('--char-index', charIdx.toString());
+          wordSpan.appendChild(charSpan);
+        });
+        
+        el.appendChild(wordSpan);
+        
+        if (wordIdx < words.length - 1) {
+          el.appendChild(document.createTextNode(' '));
+        }
       });
       
-      el.appendChild(wordSpan);
-      
-      if (wordIdx < words.length - 1) {
-        el.appendChild(document.createTextNode(' '));
-      }
+      el.classList.add('reveal-text');
+      el.classList.add('is-split');
     });
-    
-    el.classList.add('reveal-text');
-    el.classList.add('is-split');
-  });
+  }
 
   // Dynamically apply focus-reveal class to subheadings and paragraphs
   document.querySelectorAll('.page-hero .lead, .section-header p, section p.lead, .hero-subtitle, .bento-tagline, .section-tag').forEach(el => {
