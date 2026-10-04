@@ -1,4 +1,21 @@
 {
+  "redirects": [
+    {
+      "source": "/shop(.*)",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/bundle(.*)",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/freebies(.*)",
+      "destination": "/services.html",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

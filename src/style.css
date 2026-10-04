@@ -95,15 +95,7 @@ body {
   line-height: 1.6;
 }
 
-/* ─── 3D Wireframe Canvas ─── */
-#wireframe {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
+
 
 /* ─── Typography ─── */
 h1,
@@ -1230,27 +1222,22 @@ footer {
     width: 100%;
     border-radius: 0;
     border: none;
-    border-top: 1px solid rgba(255, 255, 255, .15);
-    justify-content: flex-start;
-    /* Allow scrolling */
-    background: rgba(10, 10, 10, .85);
-    /* Darker for better contrast */
-    padding: .8rem 1rem;
-    padding-bottom: calc(.8rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    justify-content: center;
+    background: rgba(8, 8, 8, .92);
+    padding: .6rem .5rem;
+    padding-bottom: calc(.6rem + env(safe-area-inset-bottom, 0px));
     transform: none;
-    backdrop-filter: blur(45px);
-    -webkit-backdrop-filter: blur(45px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     z-index: 1000;
     overflow-x: auto;
-    /* Scrollable nav */
     white-space: nowrap;
-    gap: 0.5rem;
+    gap: 0.35rem;
 
     /* Hide scrollbar */
     -ms-overflow-style: none;
-    /* IE and Edge */
     scrollbar-width: none;
-    /* Firefox */
   }
 
   .pill-nav::-webkit-scrollbar {
@@ -1259,19 +1246,20 @@ footer {
 
   .pill-nav a,
   .pill-nav.scrolled a {
-    padding: .5rem .9rem;
-    font-size: .7rem;
+    padding: .45rem .8rem;
+    font-size: .68rem;
+    letter-spacing: .06em;
     text-transform: uppercase;
     font-weight: 600;
     flex: 0 0 auto;
-    /* Prevent shrinking */
-    background: rgba(255, 255, 255, 0.05);
-    /* Slight bubble bg */
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
   }
 
   .pill-nav a.active {
     background: var(--gold);
     color: #000;
+    font-weight: 700;
   }
 
   /* ── Aggressive Page Hero Centering (Mid-Top) ── */
