@@ -1,32 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Primary Meta -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio | Chinar Frames — Cinematic Agency, Kashmir</title>
+  <title>Work | Chinar Frames — Cinematic Agency, Kashmir</title>
   <meta name="description" content="Explore our cinematic portfolio featuring luxury hotels, global brands, and premium creators. Shot in Kashmir and around the world.">
-  <meta name="keywords" content="Chinar Frames, Chinar Frames Srinagar, Chinar Frames Kashmir, Chinar Frames portfolio, cinematic video portfolio, Kashmir video agency, brand commercial videography, travel filmmaking, Instagram reels editor">
+  <meta name="keywords" content="Chinar Frames portfolio, cinematic video portfolio Kashmir, brand commercial videography, travel filmmaking, web development Kashmir">
   <meta name="author" content="Chinar Frames">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#D4AF37" />
+  <meta name="theme-color" content="#FFC800">
   <link rel="canonical" href="https://chinarframes.vercel.app/portfolio.html">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chinarframes.vercel.app/portfolio.html">
-  <meta property="og:title" content="Portfolio | Chinar Frames">
-  <meta property="og:description" content="Explore our cinematic portfolio featuring luxury hotels, global brands, and premium creators.">
+  <meta property="og:title" content="Work | Chinar Frames">
+  <meta property="og:description" content="Cinematic case studies — luxury hotels, global brands, and digital systems.">
   <meta property="og:image" content="https://chinarframes.vercel.app/og-image.png">
   <meta property="og:locale" content="en_IN">
   <meta property="og:site_name" content="Chinar Frames">
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@chinarframes">
-  <meta name="twitter:title" content="Portfolio | Chinar Frames">
-  <meta name="twitter:description" content="Explore our cinematic portfolio.">
+  <meta name="twitter:title" content="Work | Chinar Frames">
+  <meta name="twitter:description" content="Cinematic case studies — luxury hotels, global brands, and digital systems.">
   <meta name="twitter:image" content="https://chinarframes.vercel.app/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,230 +31,206 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css">
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9466883261753573"
-     crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9466883261753573" crossorigin="anonymous"></script>
 </head>
 <body>
 
-  <!-- Floating Pill Nav -->
-  <nav class="pill-nav" role="navigation" aria-label="Main navigation">
+  <button class="nav-mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">Menu</button>
+  <nav class="pill-nav" id="main-nav" role="navigation" aria-label="Main navigation">
     <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="portfolio.html" class="active">Portfolio</a>
+    <a href="portfolio.html" class="active">Work</a>
     <a href="pricing.html">Pricing</a>
     <a href="contact.html">Contact</a>
   </nav>
 
-  <section class="page-hero container" style="padding-top: 10rem; text-align: center;">
-    <div class="section-header fade-in-up">
-      <span class="section-tag" style="color: var(--gold); letter-spacing: 2px; text-transform: uppercase;">Our Work</span>
-      <h1 style="font-size: 3.5rem; margin: 1rem 0;">Cinematic Case Studies</h1>
-      <p class="section-sub" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
-        We don't just shoot pretty videos. We build content that generates ROI. Explore our work below.
-      </p>
-    </div>
+  <!-- ════════ HERO ════════ -->
+  <section class="page-hero container fade-in-up">
+    <span class="eyebrow">Our Work</span>
+    <h1>case studies</h1>
+    <p class="lead">We don't just shoot pretty videos. We build content that generates ROI. Explore our work below.</p>
 
-    <!-- Category Filter Bar (Segmented Control Layout) -->
-    <div class="segmented-control fade-in-up">
-      <button class="btn btn-primary" data-filter="all">All Work</button>
-      <button class="btn" data-filter="cinematic">Cinematic Work</button>
-      <button class="btn" data-filter="digital">Web &amp; Digital</button>
+    <!-- Filter Bar -->
+    <div class="filter-bar" style="margin-top:2.5rem;" id="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Work</button>
+      <button class="filter-btn" data-filter="cinematic">Cinematic</button>
+      <button class="filter-btn" data-filter="digital">Web &amp; Digital</button>
     </div>
   </section>
 
-  <!-- Portfolio Grid -->
-  <section class="container" style="padding: 4rem 1rem;">
-    <div id="portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 2rem;">
-      
-      <!-- ITEM: Hotels (Before/After Slider) -->
-      <div class="glass-card gallery-item filter-cinematic fade-in-up" data-category="cinematic" style="padding: 1rem;">
-        <div style="position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 16/9;" class="ba-slider">
-          <img loading="lazy" decoding="async" src="/images/taj-vivanta.webp" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="After Grading">
-          <div class="ba-before" style="position: absolute; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; border-right: 2px solid var(--gold);">
-            <img loading="lazy" decoding="async" src="/images/taj-vivanta.webp" style="width: 200%; height: 100%; object-fit: cover; max-width: none; filter: contrast(70%) saturate(30%) brightness(1.1);" alt="Before Grading (Log)">
+  <!-- ════════ PORTFOLIO GRID ════════ -->
+  <section class="container" style="padding:0 0 6rem;" aria-label="Portfolio">
+    <div class="portfolio-grid" id="portfolio-grid">
+
+      <!-- Taj Vivanta -->
+      <div class="portfolio-card fade-in-up gallery-item" data-category="cinematic">
+        <div class="thumb ba-slider" id="ba-1">
+          <img class="ba-after" loading="lazy" decoding="async" src="/images/taj-vivanta.webp" alt="After Grading — Taj Vivanta">
+          <div class="ba-before">
+            <img src="/images/taj-vivanta.webp" alt="Before Grading — Log footage">
           </div>
-          <input type="range" min="0" max="100" value="50" class="ba-slider-input" aria-label="Compare before and after color grading" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize;" oninput="this.previousElementSibling.style.width = this.value + '%'">
-          <div style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); padding: 4px 8px; font-size: 0.7rem; border-radius: 4px; pointer-events: none;">RAW LOG</div>
-          <div style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); padding: 4px 8px; font-size: 0.7rem; border-radius: 4px; pointer-events: none;">GRADED</div>
+          <input type="range" min="0" max="100" value="50" class="ba-input"
+            aria-label="Compare before and after color grading"
+            oninput="this.previousElementSibling.style.width = this.value + '%'">
+          <span class="ba-label left">RAW LOG</span>
+          <span class="ba-label right">GRADED</span>
         </div>
-        <div style="padding: 1.5rem 1rem 0.5rem;">
-          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Taj Vivanta Resort Promo</h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Kashmir (Color Grading Showcase)</p>
-          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
-            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">+45%</div>
-            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Direct Bookings via IG</div>
-          </div>
-          <div style="font-style: italic; color: var(--text-secondary); font-size: 0.9rem; border-left: 2px solid var(--gold); padding-left: 10px;">
-            "Chinar Frames transformed our digital presence. The cinematic quality is unmatched." — Hotel Manager
-          </div>
+        <div class="card-body">
+          <span class="portfolio-tag">Hospitality · Color Grade</span>
+          <h3>Taj Vivanta Resort Promo</h3>
+          <p>Kashmir · Cinematic property promo with full color grade</p>
+          <span class="portfolio-metric">+45% Direct Bookings</span>
+          <blockquote class="portfolio-quote">"Chinar Frames transformed our digital presence. The cinematic quality is unmatched." — Hotel Manager</blockquote>
         </div>
       </div>
 
-      <!-- ITEM: Brands (Nike Streetwear Reel) -->
-      <div class="glass-card gallery-item filter-cinematic fade-in-up" data-category="cinematic" style="padding: 1rem;">
-        <div style="position: relative; overflow: hidden; border-radius: 8px;">
-          <img loading="lazy" decoding="async" src="/images/nike-streetwear.webp" width="1600" height="900" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" alt="Nike Streetwear Campaign">
+      <!-- Nike Streetwear -->
+      <div class="portfolio-card fade-in-up gallery-item" data-category="cinematic" style="transition-delay:.06s">
+        <div class="thumb">
+          <img loading="lazy" decoding="async" src="/images/nike-streetwear.webp" width="1600" height="900" alt="Nike Streetwear Campaign">
         </div>
-        <div style="padding: 1.5rem 1rem 0.5rem;">
-          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Nike Streetwear Reel</h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Downtown Srinagar (Shehr-e-Khaas) Campaign</p>
-          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
-            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">1.2M+</div>
-            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Views across Meta Network</div>
-          </div>
-          <div style="font-style: italic; color: var(--text-secondary); font-size: 0.9rem; border-left: 2px solid var(--gold); padding-left: 10px;">
-            "Chinar captured the raw, historic textures of Downtown Srinagar in a streetwear edit that went viral." — Marketing Lead
-          </div>
+        <div class="card-body">
+          <span class="portfolio-tag">Global Brand · Reel</span>
+          <h3>Nike Streetwear Reel</h3>
+          <p>Downtown Srinagar (Shehr-e-Khaas) Campaign</p>
+          <span class="portfolio-metric">1.2M+ Views</span>
+          <blockquote class="portfolio-quote">"Chinar captured the raw, historic textures of Downtown Srinagar in a streetwear edit that went viral." — Marketing Lead</blockquote>
         </div>
       </div>
 
-      <!-- ITEM: Social Media -->
-      <div class="glass-card gallery-item filter-cinematic fade-in-up" data-category="cinematic" style="padding: 1rem;">
-        <div style="position: relative; overflow: hidden; border-radius: 8px;">
-          <img loading="lazy" decoding="async" src="/images/pahalgam-cafe.webp" width="1600" height="900" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" alt="Social Media Growth">
+      <!-- Pahalgam Cafe -->
+      <div class="portfolio-card fade-in-up gallery-item" data-category="cinematic" style="transition-delay:.12s">
+        <div class="thumb">
+          <img loading="lazy" decoding="async" src="/images/pahalgam-cafe.webp" width="1600" height="900" alt="Pahalgam Cafe Social Strategy">
         </div>
-        <div style="padding: 1.5rem 1rem 0.5rem;">
-          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Pahalgam Cafe Social Strategy</h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Monthly Management Retainer</p>
-          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
-            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">50k+</div>
-            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">New followers in 30 days</div>
-          </div>
-          <div style="font-style: italic; color: var(--text-secondary); font-size: 0.9rem; border-left: 2px solid var(--gold); padding-left: 10px;">
-            "We handed them our Instagram, and our foot traffic tripled within a month." — Cafe Owner
-          </div>
+        <div class="card-body">
+          <span class="portfolio-tag">Social Strategy · Monthly Retainer</span>
+          <h3>Pahalgam Cafe Social Strategy</h3>
+          <p>Monthly management retainer — content calendar + reels</p>
+          <span class="portfolio-metric">50k+ New Followers / 30 Days</span>
+          <blockquote class="portfolio-quote">"We handed them our Instagram, and our foot traffic tripled within a month." — Cafe Owner</blockquote>
         </div>
       </div>
 
-      <!-- ITEM: Web & Digital 1 -->
-      <div class="glass-card gallery-item filter-digital fade-in-up" data-category="digital" style="padding: 1rem;">
-        <div style="position: relative; overflow: hidden; border-radius: 8px;">
-          <img loading="lazy" decoding="async" src="/images/kashmir-loom.webp" width="1600" height="900" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" alt="Headless E-commerce Design System">
+      <!-- Kashmir Loom -->
+      <div class="portfolio-card fade-in-up gallery-item" data-category="digital" style="transition-delay:.06s">
+        <div class="thumb">
+          <img loading="lazy" decoding="async" src="/images/kashmir-loom.webp" width="1600" height="900" alt="Kashmir Loom E-Commerce">
         </div>
-        <div style="padding: 1.5rem 1rem 0.5rem;">
-          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Kashmir Loom E-Commerce</h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Shopify Storefront for Srinagar Heritage Loom</p>
-          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
-            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">+180%</div>
-            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Sales Lift in 90 Days</div>
-          </div>
-          <div style="font-style: italic; color: var(--text-secondary); font-size: 0.9rem; border-left: 2px solid var(--gold); padding-left: 10px;">
-            "Our digital revenue surpassed retail sales in just three months thanks to Chinar's clean, premium design." — Brand Founder
-          </div>
+        <div class="card-body">
+          <span class="portfolio-tag">Web · E-Commerce</span>
+          <h3>Kashmir Loom E-Commerce</h3>
+          <p>Shopify storefront for Srinagar heritage loom brand</p>
+          <span class="portfolio-metric">+180% Sales Lift / 90 Days</span>
+          <blockquote class="portfolio-quote">"Our digital revenue surpassed retail sales in just three months." — Brand Founder</blockquote>
         </div>
       </div>
 
-      <!-- ITEM: Web & Digital 2 -->
-      <div class="glass-card gallery-item filter-digital fade-in-up" data-category="digital" style="padding: 1rem;">
-        <div style="position: relative; overflow: hidden; border-radius: 8px;">
-          <img loading="lazy" decoding="async" src="/images/khyber-portal.webp" width="1600" height="900" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" alt="Interactive Retreat Booking Portal">
+      <!-- Khyber Booking -->
+      <div class="portfolio-card fade-in-up gallery-item" data-category="digital" style="transition-delay:.12s">
+        <div class="thumb">
+          <img loading="lazy" decoding="async" src="/images/khyber-portal.webp" width="1600" height="900" alt="Khyber Booking Portal">
         </div>
-        <div style="padding: 1.5rem 1rem 0.5rem;">
-          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Khyber Booking Portal</h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Next.js Booking Engine for Gulmarg Retreat</p>
-          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
-            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">3x Faster</div>
-            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Room Booking &amp; API Load</div>
-          </div>
-          <div style="font-style: italic; color: var(--text-secondary); font-size: 0.9rem; border-left: 2px solid var(--gold); padding-left: 10px;">
-            "A stunning interface that perfectly captures the prestige of our resort and runs seamlessly." — Operations Director
-          </div>
+        <div class="card-body">
+          <span class="portfolio-tag">Web · Booking Engine</span>
+          <h3>Khyber Booking Portal</h3>
+          <p>Next.js booking engine for Gulmarg retreat</p>
+          <span class="portfolio-metric">3× Faster API Load</span>
+          <blockquote class="portfolio-quote">"A stunning interface that perfectly captures the prestige of our resort." — Operations Director</blockquote>
         </div>
       </div>
 
-      <!-- ITEM: Web & Digital 3 -->
-      <div class="glass-card gallery-item filter-digital fade-in-up" data-category="digital" style="padding: 1rem;">
-        <div style="position: relative; overflow: hidden; border-radius: 8px;">
-          <img loading="lazy" decoding="async" src="/images/zenith-tech.webp" width="1600" height="900" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" alt="Design System guidelines">
+      <!-- Zenith Tech -->
+      <div class="portfolio-card fade-in-up gallery-item" data-category="digital" style="transition-delay:.18s">
+        <div class="thumb">
+          <img loading="lazy" decoding="async" src="/images/zenith-tech.webp" width="1600" height="900" alt="Zenith Tech Identity">
         </div>
-        <div style="padding: 1.5rem 1rem 0.5rem;">
-          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Zenith Tech Identity</h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Brand Design for Srinagar Software Enterprise</p>
-          <div style="background: rgba(212,175,55,0.1); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
-            <div style="color: var(--gold); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem;">2x Lift</div>
-            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Corporate Lead Conversions</div>
-          </div>
-          <div style="font-style: italic; color: var(--text-secondary); font-size: 0.9rem; border-left: 2px solid var(--gold); padding-left: 10px;">
-            "Our corporate pitch conversion doubled after implementing Chinar's high-contrast brand assets." — CEO, Zenith Cloud
-          </div>
+        <div class="card-body">
+          <span class="portfolio-tag">Web · Brand Identity</span>
+          <h3>Zenith Tech Brand Identity</h3>
+          <p>Brand design for Srinagar software enterprise</p>
+          <span class="portfolio-metric">2× Corporate Lead Conversions</span>
+          <blockquote class="portfolio-quote">"Our corporate pitch conversion doubled after implementing Chinar's high-contrast brand assets." — CEO, Zenith Cloud</blockquote>
         </div>
       </div>
+
     </div>
   </section>
 
-  <section style="background: var(--dark-surface); padding: 6rem 1rem; text-align: center; border-top: 1px solid var(--border);">
-    <div class="container fade-in-up">
-      <h2 style="font-size: 3rem; margin: 1rem 0;">Want similar results?</h2>
-      
-      <div style="display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; position: relative; z-index: 200; margin-top: 1.5rem;">
-        <a href="contact.html" class="btn btn-primary btn-glow" style="font-size: 0.9rem; padding: 1.1rem 2.5rem; border-radius: 30px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display: inline-block; text-decoration: none;">Book Strategy Call</a>
-        <a href="pricing.html" class="btn" style="font-size: 0.9rem; padding: 1.1rem 2.5rem; border-radius: 30px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); display: inline-block; text-decoration: none;">View Pricing Options</a>
-      </div>
+  <!-- ════════ CTA ════════ -->
+  <div class="cta-section fade-in-up" style="border-top:1px solid var(--border);">
+    <span class="eyebrow">Want Similar Results?</span>
+    <h2>Let's Start<br>Your Project</h2>
+    <p>First strategy call is free. No pitch decks. No commitment.</p>
+    <div class="cta-btns">
+      <a href="contact.html" class="btn btn-glow">Book Strategy Call</a>
+      <a href="pricing.html" class="btn">View Pricing</a>
     </div>
-  </section>
+  </div>
 
+  <!-- ════════ FOOTER ════════ -->
   <footer>
-    <div class="container text-center" style="padding: 4rem 1rem;">
-      <div class="social-links" style="margin-bottom: 2rem; display: flex; justify-content: center; gap: 1.5rem; align-items: center;">
-        <a href="https://instagram.com/chinar.frames" target="_blank" style="color: var(--text-primary); font-size: 1.5rem; transition: color 0.3s ease;">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+    <div class="footer-inner">
+      <div class="footer-brand">chinar frames</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="portfolio.html">Work</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://instagram.com/chinar.frames" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         </a>
-        <a href="https://youtube.com/c/chinarframes" target="_blank" style="color: var(--text-primary); font-size: 1.5rem; transition: color 0.3s ease;">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+        <a href="https://youtube.com/c/chinarframes" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
         </a>
-        <a href="https://g.page/r/CZ1r9hk7td0oEBI/review" target="_blank" style="color: var(--text-primary); transition: color 0.3s ease; display: inline-flex; align-items: center;" aria-label="Google Review">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.24 10.285V13.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.866-3.577-7.866-8s3.536-8 7.866-8c2.46 0 4.105 1.025 5.047 1.926l2.427-2.334C17.955 2.192 15.34 1 12.24 1 5.92 1 1 5.92 1 12s4.92 11 11.24 11c6.6 0 11-4.65 11-11.2 0-.756-.08-1.333-.177-1.815H12.24z"/></svg>
+        <a href="https://g.page/r/CZ1r9hk7td0oEBI/review" target="_blank" rel="noopener" aria-label="Google Review">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.24 10.285V13.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.866-3.577-7.866-8s3.536-8 7.866-8c2.46 0 4.105 1.025 5.047 1.926l2.427-2.334C17.955 2.192 15.34 1 12.24 1 5.92 1 1 5.92 1 12s4.92 11 11.24 11c6.6 0 11-4.65 11-11.2 0-.756-.08-1.333-.177-1.815H12.24z"/></svg>
         </a>
       </div>
-      <p style="color: var(--text-muted);">&copy; <span class="copyright-year">2026</span> Chinar Frames. The New Cinema.</p>
+      <p class="footer-copy">&copy; <span class="copyright-year">2026</span> Chinar Frames. Srinagar, Kashmir.</p>
     </div>
   </footer>
 
+  <script type="module" src="/src/main.ts"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const filterButtons = document.querySelectorAll(".segmented-control button");
-      const galleryItems = document.querySelectorAll(".gallery-item");
+    // Mobile nav
+    const toggle = document.getElementById('mobile-toggle');
+    const nav    = document.getElementById('main-nav');
+    toggle.addEventListener('click', () => nav.classList.toggle('mobile-open'));
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) nav.classList.remove('mobile-open');
+    });
 
-      filterButtons.forEach(btn => {
-        btn.addEventListener("click", () => {
-          // Reset active state class for all buttons
-          filterButtons.forEach(b => {
-            b.className = "btn";
-            b.style.background = "";
-            b.style.color = "";
-            b.style.boxShadow = "";
-          });
-          
-          // Mark clicked as active
-          btn.className = "btn btn-primary";
-
-          const filterValue = btn.getAttribute("data-filter");
-
-          galleryItems.forEach(item => {
-            const categories = item.getAttribute("data-category") || "";
-            const isMatch = filterValue === "all" || categories.split(" ").includes(filterValue);
-            
-            if (isMatch) {
-              item.style.display = "block";
-              setTimeout(() => {
-                item.style.opacity = "1";
-                item.style.transform = "scale(1)";
-                item.style.transition = "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)";
-              }, 10);
-            } else {
-              item.style.opacity = "0";
-              item.style.transform = "scale(0.95)";
-              item.style.transition = "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)";
-              setTimeout(() => {
-                item.style.display = "none";
-              }, 400);
-            }
-          });
+    // Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const items       = document.querySelectorAll('.gallery-item');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        items.forEach(item => {
+          const match = f === 'all' || item.dataset.category === f;
+          item.style.transition = 'opacity .35s, transform .35s';
+          if (match) {
+            item.style.display = 'block';
+            requestAnimationFrame(() => { item.style.opacity = '1'; item.style.transform = 'none'; });
+          } else {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(.95)';
+            setTimeout(() => { item.style.display = 'none'; }, 360);
+          }
         });
       });
     });
+
+    // Pre-select filter from URL param
+    const urlFilter = new URLSearchParams(location.search).get('filter');
+    if (urlFilter) {
+      const target = document.querySelector(`.filter-btn[data-filter="${urlFilter}"]`);
+      if (target) target.click();
+    }
   </script>
-  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

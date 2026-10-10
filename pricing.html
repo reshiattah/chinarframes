@@ -1,625 +1,633 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <!-- Primary Meta -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pricing | Chinar Frames — Cinematic Agency, Kashmir</title>
-  <meta name="description"
-    content="Cinematic video production and website development pricing by Chinar Frames. View our India and International service packages.">
-  <meta name="keywords"
-    content="Chinar Frames, Chinar Frames Srinagar, Chinar Frames Kashmir, Chinar Frames pricing, Chinar Frames package, cinematic video production Kashmir, Srinagar videographer, reels editing India, LUT presets Kashmir, social media agency Kashmir, website development Srinagar">
+  <meta name="description" content="Transparent pricing for cinematic video production, social media management, and website development by Chinar Frames, Kashmir.">
+  <meta name="keywords" content="Chinar Frames pricing, video production cost Kashmir, website development price Srinagar, social media management package">
   <meta name="author" content="Chinar Frames">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#D4AF37" />
+  <meta name="theme-color" content="#FFC800">
   <link rel="canonical" href="https://chinarframes.vercel.app/pricing.html">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chinarframes.vercel.app/pricing.html">
-  <meta property="og:title" content="Pricing | Chinar Frames — Cinematic Agency, Kashmir">
-  <meta property="og:description"
-    content="Cinematic video production and website development pricing by Chinar Frames. View our India and International service packages.">
+  <meta property="og:title" content="Pricing | Chinar Frames">
+  <meta property="og:description" content="Transparent pricing for cinematic video, web development, and social media by Chinar Frames, Kashmir.">
   <meta property="og:image" content="https://chinarframes.vercel.app/og-image.png">
   <meta property="og:locale" content="en_IN">
   <meta property="og:site_name" content="Chinar Frames">
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@chinarframes">
   <meta name="twitter:title" content="Pricing | Chinar Frames">
-  <meta name="twitter:description"
-    content="Cinematic video production and website development pricing by Chinar Frames.">
+  <meta name="twitter:description" content="Transparent pricing for cinematic video, web development, and social media.">
   <meta name="twitter:image" content="https://chinarframes.vercel.app/og-image.png">
 
-  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CreativeAgency",
     "name": "Chinar Frames",
-    "description": "Cinematic creative digital agency and production house based in Srinagar, Kashmir.",
     "url": "https://chinarframes.vercel.app",
-    "priceRange": "₹4,999 – ₹19,999 / $99 – $399"
+    "priceRange": "₹4,999 – ₹49,999 / $99 – $590+"
   }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css">
-  <link rel="stylesheet" href="/src/services.css">
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9466883261753573"
-     crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9466883261753573" crossorigin="anonymous"></script>
+
+  <style>
+    /* Pricing page specifics */
+    .pricing-section-title {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid rgba(255,200,0,.15);
+      padding-bottom: .8rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Compare table */
+    .compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 2.5rem; border-radius: var(--card-radius); border: 1px solid var(--border); }
+    .compare-table { width: 100%; border-collapse: collapse; }
+    .compare-table th, .compare-table td { padding: .85rem 1.1rem; text-align: left; }
+    .compare-table thead th { font-size: .73rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid var(--border); }
+    .compare-table thead th:first-child { color: var(--text-muted); }
+    .compare-table tbody td { font-size: .83rem; color: var(--text-secondary); border-bottom: 1px solid rgba(255,255,255,.04); }
+    .compare-table tbody tr:last-child td { border-bottom: none; }
+    .compare-table tbody td:first-child { font-weight: 600; color: var(--text-primary); }
+    .check-yes { color: #4ade80; font-weight: 700; }
+    .check-no  { color: var(--text-muted); }
+    .check-gold { color: var(--gold); font-weight: 600; }
+
+    /* Invoice calculator */
+    .invoice-select {
+      width: 100%;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: .85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: .88rem;
+      cursor: pointer;
+      outline: none;
+      margin-bottom: 1rem;
+      transition: border-color .25s;
+      -webkit-appearance: none; appearance: none;
+    }
+    .invoice-select:focus { border-color: var(--gold); }
+    .invoice-check-item {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.02);
+      font-size: .84rem;
+      color: var(--white);
+      cursor: pointer;
+      margin-bottom: .5rem;
+      transition: border-color .2s;
+    }
+    .invoice-check-item:hover { border-color: var(--border-gold); }
+    .invoice-check-item input[type="checkbox"] { accent-color: var(--gold); }
+    .invoice-display {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--card-radius);
+      padding: 2rem;
+    }
+    .invoice-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: .7rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .85rem;
+      color: var(--text-secondary);
+      gap: 1rem;
+    }
+    .invoice-line:last-child { border-bottom: none; }
+    .invoice-total {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: -.04em;
+      display: block;
+      margin-top: .5rem;
+    }
+
+    /* Tab system */
+    .tab-bar {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      padding: .7rem 1.4rem;
+      font-family: var(--font);
+      font-size: .73rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color .2s, border-color .2s;
+      margin-bottom: -1px;
+    }
+    .tab-btn:hover  { color: var(--white); }
+    .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* AI badge */
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      background: rgba(255,200,0,.08);
+      border: 1px solid rgba(255,200,0,.22);
+      border-radius: 4px;
+      padding: .2rem .6rem;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .8rem;
+    }
+    .ai-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .ai-feature-card {
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(255,200,0,.1);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem;
+    }
+    .ai-feature-card strong { color: var(--white); font-size: .88rem; display: block; margin-bottom: .3rem; }
+    .ai-feature-card span { font-size: .7rem; color: var(--gold); display: block; margin-bottom: .5rem; }
+    .ai-feature-card p { font-size: .8rem; color: var(--text-secondary); line-height: 1.5; margin: 0; }
+
+    /* Addon row */
+    .addon-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .8rem 1.1rem;
+      background: rgba(255,255,255,.02);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: .85rem;
+      color: var(--text-secondary);
+      margin-bottom: .5rem;
+    }
+    .addon-price { color: var(--gold); font-weight: 700; }
+
+    @media (max-width: 640px) {
+      .pricing-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
 </head>
-
 <body>
 
-  <!-- Floating Pill Nav -->
-  <nav class="pill-nav" role="navigation" aria-label="Main navigation">
+  <button class="nav-mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">Menu</button>
+  <nav class="pill-nav" id="main-nav" role="navigation" aria-label="Main navigation">
     <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="portfolio.html">Portfolio</a>
+    <a href="portfolio.html">Work</a>
     <a href="pricing.html" class="active">Pricing</a>
     <a href="contact.html">Contact</a>
   </nav>
 
-  <section class="page-hero container" style="padding-top: 10rem; text-align: center;">
-    <div class="section-header fade-in-up">
-      <h1 style="font-size: 4rem; margin: 0; font-weight: 800; letter-spacing: 2px;">CHINAR FRAMES</h1>
-      <div
-        style="color: var(--gold); font-size: 0.9rem; letter-spacing: 4px; text-transform: uppercase; margin: 1.5rem 0 0.5rem;">
-        VISUAL STORYTELLING &nbsp;&middot;&nbsp; BRANDING &nbsp;&middot;&nbsp; DIGITAL GROWTH
-      </div>
-      <div style="color: var(--text-muted); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;">
-        EST. 2020 &nbsp;&middot;&nbsp; SRINAGAR, KASHMIR
-      </div>
-    </div>
+  <!-- ════════ HERO ════════ -->
+  <section class="page-hero container fade-in-up">
+    <span class="eyebrow">Transparent Pricing</span>
+    <h1>our packages</h1>
+    <p class="lead">No hidden fees. No vague quotes. Clear packages built for hospitality, tourism, and global brands.</p>
   </section>
 
-  <section class="container fade-in-up" style="padding: 4rem 1rem; max-width: 900px; margin: 0 auto;">
-    <div style="text-align: center; color: var(--gold); letter-spacing: 4px; font-size: 0.9rem; margin-bottom: 1rem; text-transform: uppercase;">
-      &mdash; CHINAR CINEMA &mdash;
+  <!-- ════════ CONTENT TABS ════════ -->
+  <section class="container" style="padding: 0 0 6rem;" aria-label="Pricing">
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" role="tab" data-tab="tab-content">Content &amp; Social</button>
+      <button class="tab-btn" role="tab" data-tab="tab-web">Website Development</button>
+      <button class="tab-btn" role="tab" data-tab="tab-compare">Feature Comparison</button>
+      <button class="tab-btn" role="tab" data-tab="tab-invoice">Invoice Calculator</button>
     </div>
 
-    <h3 style="text-align: center; font-size: 2rem; margin-bottom: 2rem; color: #fff; font-weight: 700;">Creative Services</h3>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 4rem;">
-      <!-- Cinematic Shoot -->
-      <div class="glass-card" style="padding: 2.5rem; border: 1px solid rgba(212,175,55,0.2); background: rgba(0,0,0,0.4); display: flex; flex-direction: column;">
-        <h2 style="font-size: 1.5rem; margin: 0 0 0.5rem 0; text-transform: uppercase; letter-spacing: 1px;">Cinematic Commercial Shoot</h2>
-        <div style="font-size: 1.8rem; font-weight: 700; color: var(--gold); margin-bottom: 1.5rem;">₹35,000</div>
-        <div class="package-features" style="flex:1;">
-          <div style="color: var(--text-muted); font-size: 0.95rem; margin-bottom:0.4rem;">&bull; 4K Ultra HD Commercial Production</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem; margin-bottom:0.4rem;">&bull; Full Creative Direction &amp; Storyboarding</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem; margin-bottom:0.4rem;">&bull; Drone &amp; Stabilized Gimbal Capture</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem; margin-bottom:0.4rem;">&bull; On-Location: Srinagar, Dal Lake, Gulmarg</div>
+    <!-- ── CONTENT & SOCIAL ── -->
+    <div id="tab-content" class="tab-panel active">
+
+      <!-- Cinematic Production -->
+      <p class="pricing-section-title">Cinematic Production</p>
+      <div class="pricing-grid" style="margin-bottom:4rem;">
+        <div class="pricing-card">
+          <div class="pricing-tier">Production</div>
+          <div class="pricing-name">Cinematic Commercial Shoot</div>
+          <div class="pricing-desc">Full-day on-location shoot in Srinagar, Gulmarg, Pahalgam, or Dal Lake.</div>
+          <div class="pricing-price">₹35,000 <span>/ project</span></div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>4K Ultra HD Commercial Production</li>
+            <li>Full Creative Direction &amp; Storyboarding</li>
+            <li>Drone &amp; Stabilized Gimbal Capture</li>
+            <li>Cinema-grade Color Science</li>
+            <li>On-Location: Srinagar, Dal Lake, Gulmarg</li>
+          </ul>
+          <a href="contact.html" class="btn btn-glow" style="width:100%; justify-content:center;">Book Production</a>
         </div>
-        <button class="btn-gold book-service-btn" data-package="Cinematic Commercial Shoot" data-price="35000" style="margin-top: 1.5rem; width: 100%; border: none;">Book Production</button>
+        <div class="pricing-card">
+          <div class="pricing-tier">Post-Production</div>
+          <div class="pricing-name">High-End Reel Production</div>
+          <div class="pricing-desc">Premium editing and color grading for your existing footage or brand content.</div>
+          <div class="pricing-price">₹4,200 <span>/ reel</span></div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Hollywood-Grade Color Science</li>
+            <li>Bespoke Sound Design &amp; Foley</li>
+            <li>High-Retention Pacing (Meta / TikTok / YouTube)</li>
+            <li>Mastered 4K MP4 &amp; ProRes Delivery</li>
+          </ul>
+          <a href="contact.html" class="btn btn-glow" style="width:100%; justify-content:center;">Book Edit</a>
+        </div>
       </div>
 
-      <!-- Reel Editing -->
-      <div class="glass-card" style="padding: 2.5rem; border: 1px solid rgba(212,175,55,0.2); background: rgba(0,0,0,0.4); display: flex; flex-direction: column;">
-        <h2 style="font-size: 1.5rem; margin: 0 0 0.5rem 0; text-transform: uppercase; letter-spacing: 1px;">High-End Reel Production</h2>
-        <div style="font-size: 1.8rem; font-weight: 700; color: var(--gold); margin-bottom: 1.5rem;">₹4,200</div>
-        <div class="package-features" style="flex:1;">
-          <div style="color: var(--text-muted); font-size: 0.95rem; margin-bottom:0.4rem;">&bull; Hollywood-Grade Color Science</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem; margin-bottom:0.4rem;">&bull; Bespoke Sound Design &amp; Foley</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem; margin-bottom:0.4rem;">&bull; High-Retention Pacing (Meta/TikTok/YouTube)</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem; margin-bottom:0.4rem;">&bull; Mastered 4K MP4 &amp; ProRes Delivery</div>
+      <!-- Social Management -->
+      <p class="pricing-section-title">Social Media &amp; Content Management</p>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-name">Starter Plan</div>
+          <div class="pricing-desc">Perfect for early-stage brands building a presence.</div>
+          <div class="pricing-price">₹12,000 <span>/ month</span></div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>4 Cinematic Posts &amp; 6 Reels / mo</li>
+            <li>Instagram Optimisation</li>
+            <li>Content Planning &amp; Calendar</li>
+            <li>1 Round of Revisions / deliverable</li>
+            <li>Monthly Performance Summary</li>
+          </ul>
+          <a href="contact.html" class="btn" style="width:100%; justify-content:center;">Get Started</a>
         </div>
-        <button class="btn-gold book-service-btn" data-package="High-End Reel Production" data-price="4200" style="margin-top: 1.5rem; width: 100%; border: none;">Book Edit</button>
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-tier">Growth</div>
+          <div class="pricing-name">Growth Plan</div>
+          <div class="pricing-desc">Full management for brands ready to scale and dominate their niche.</div>
+          <div class="pricing-price">₹24,000 <span>/ month</span></div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>8 Cinematic Posts &amp; 12 Reels / mo</li>
+            <li>Full Social Media Management</li>
+            <li>Captions, Scheduling &amp; Engagement</li>
+            <li>Content Strategy Planning</li>
+            <li>2 Rounds of Revisions / deliverable</li>
+            <li>Monthly Analytics Report</li>
+          </ul>
+          <a href="contact.html" class="btn btn-glow" style="width:100%; justify-content:center;">Get Started</a>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-tier">Premium</div>
+          <div class="pricing-name">Premium Plan</div>
+          <div class="pricing-desc">Total brand transformation for established businesses.</div>
+          <div class="pricing-price">₹40,000+ <span>/ month</span></div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>12 Cinematic Posts &amp; 20 Reels / mo</li>
+            <li>Full Brand Identity Integration</li>
+            <li>Custom Strategy + Trend Analysis</li>
+            <li>5 Revision Rounds</li>
+            <li>Priority Production &amp; Delivery</li>
+            <li>Monthly Strategy Call with Team</li>
+          </ul>
+          <a href="contact.html" class="btn" style="width:100%; justify-content:center;">Get Started</a>
+        </div>
       </div>
     </div>
 
-    <h3 style="text-align: center; font-size: 2rem; margin-bottom: 3rem; color: #fff; font-weight: 700;">Social Media &amp; Content Management</h3>
-
-    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-
-      <!-- Starter Package -->
-      <div class="glass-card"
-        style="padding: 2.5rem; border: 1px solid rgba(212,175,55,0.1); background: rgba(0,0,0,0.4); display: flex; flex-direction: column; position: relative;">
-        <div
-          style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
-          <div>
-            <h2 style="font-size: 1.5rem; margin: 0 0 0.5rem 0; text-transform: uppercase; letter-spacing: 1px;">STARTER
-            </h2>
-            <p style="color: var(--text-secondary); font-style: italic; font-size: 0.95rem; margin: 0;">Perfect for
-              early-stage brands building a presence.</p>
+    <!-- ── WEBSITE DEVELOPMENT ── -->
+    <div id="tab-web" class="tab-panel">
+      <div style="text-align:center; margin-bottom:3rem; padding: 1.5rem; background:rgba(255,200,0,.04); border:1px solid rgba(255,200,0,.18); border-radius:var(--card-radius);">
+        <span class="eyebrow" style="margin-bottom:.5rem;">2026 Edition</span>
+        <h2 style="font-size:clamp(1.6rem,3.5vw,2.5rem); margin-bottom:.8rem;">Every Website.<br><span class="text-gold">AI Built In.</span></h2>
+        <p style="color:var(--text-secondary); max-width:520px; margin:0 auto; font-size:.9rem; line-height:1.7;">Starting today, every package ships with AI woven into the core — not as an upgrade, not as an add-on.</p>
+        <div style="display:flex; justify-content:center; gap:.8rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <div style="background:rgba(0,0,0,.4); border:1px solid rgba(255,200,0,.2); border-radius:8px; padding:.5rem 1rem; text-align:center;">
+            <span style="font-size:.6rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); display:block;">AI Inside</span>
+            <span style="font-size:.85rem; font-weight:800;">Standard</span>
           </div>
-          <div style="font-size: 1.8rem; font-weight: 700; color: var(--gold);">₹12,000<span
-              style="font-size: 1rem; color: var(--text-muted); font-weight: 400;"> / month</span></div>
+          <div style="background:rgba(0,0,0,.4); border:1px solid rgba(255,200,0,.2); border-radius:8px; padding:.5rem 1rem; text-align:center;">
+            <span style="font-size:.6rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); display:block;">Extra Cost</span>
+            <span style="font-size:.85rem; font-weight:800;">Zero</span>
+          </div>
         </div>
-        <div class="package-features">
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; 4 Cinematic Posts (Images) &amp; 6 Reels / mo</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Instagram Optimization</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Content Planning Management</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; 1 Round of Revisions per deliverable</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Monthly Performance Summary</div>
-        </div>
-        <button class="btn-gold book-service-btn" data-package="Starter Management Plan" data-price="12000"
-          style="margin-top: 1.5rem; width: 100%; border: none;">Book Starter Plan</button>
       </div>
 
-      <!-- Growth Package -->
-      <div class="glass-card"
-        style="padding: 2.5rem; border: 1px solid var(--gold); background: linear-gradient(135deg, rgba(212,175,55,0.05), rgba(0,0,0,0.6)); display: flex; flex-direction: column; position: relative;">
-        <div
-          style="position: absolute; top: 0; right: 0; background: var(--gold); color: var(--black); font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 14px; border-radius: 0 16px 0 10px;">
-          Most Popular</div>
-        <div
-          style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
-          <div>
-            <h2 style="font-size: 1.5rem; margin: 0 0 0.5rem 0; text-transform: uppercase; letter-spacing: 1px;">GROWTH
-            </h2>
-            <p style="color: var(--text-secondary); font-style: italic; font-size: 0.95rem; margin: 0;">Full management
-              for brands ready to scale.</p>
-          </div>
-          <div style="font-size: 1.8rem; font-weight: 700; color: var(--gold);">₹24,000<span
-              style="font-size: 1rem; color: var(--text-muted); font-weight: 400;"> / month</span></div>
+      <div class="pricing-grid">
+        <!-- Starter Web -->
+        <div class="pricing-card">
+          <div class="ai-badge">✦ AI Inside</div>
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-name">Starter Website</div>
+          <div class="pricing-desc">Freelancers, personal brands, and small businesses that need a fast, clean presence.</div>
+          <div class="pricing-price">₹15,000 <span>/ $180</span></div>
+          <div style="font-size:.75rem; color:var(--text-muted); margin-bottom:1rem;">2–3 weeks delivery</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Up to 5 pages</li>
+            <li>Responsive modern design</li>
+            <li>Contact form + basic SEO</li>
+            <li>1 month support · 2 revision rounds</li>
+            <li style="color:var(--gold);">◆ AI Smart Enquiry Bot</li>
+            <li style="color:var(--gold);">◆ AI-generated meta &amp; SEO tags</li>
+          </ul>
+          <a href="contact.html" class="btn" style="width:100%; justify-content:center;">Get Started</a>
         </div>
-        <div class="package-features">
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; 8 Cinematic Posts (Images) &amp; 12 Reels / mo</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Full Social Media Management (captions, scheduling, engagement)</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Content Strategy Planning</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; 2 Rounds of Revisions per deliverable</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Monthly Analytics Report with Insights</div>
+
+        <!-- Medium Web -->
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Popular</div>
+          <div class="ai-badge">✦ AI Inside</div>
+          <div class="pricing-tier">Medium</div>
+          <div class="pricing-name">Medium Website</div>
+          <div class="pricing-desc">Growing businesses that need a site working hard for them round the clock.</div>
+          <div class="pricing-price">₹25,000 <span>/ $300</span></div>
+          <div style="font-size:.75rem; color:var(--text-muted); margin-bottom:1rem;">4–6 weeks delivery</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Up to 12 pages</li>
+            <li>Custom UI/UX design</li>
+            <li>CMS + admin panel</li>
+            <li>Blog or portfolio · On-page SEO</li>
+            <li>3 months support · 3 revision rounds</li>
+            <li style="color:var(--gold);">◆ AI Chat Assistant (brand-trained)</li>
+            <li style="color:var(--gold);">◆ AI Smart Search</li>
+            <li style="color:var(--gold);">◆ AI Content Tools in CMS</li>
+          </ul>
+          <a href="contact.html" class="btn btn-glow" style="width:100%; justify-content:center;">Get Started</a>
         </div>
-        <button class="btn-gold book-service-btn" data-package="Growth Management Plan" data-price="24000"
-          style="margin-top: 1.5rem; width: 100%; border: none;">Book Growth Plan</button>
+
+        <!-- Premium Web -->
+        <div class="pricing-card">
+          <div class="ai-badge">✦ Full AI Suite</div>
+          <div class="pricing-tier">Premium</div>
+          <div class="pricing-name">Premium Website</div>
+          <div class="pricing-desc">Brands that want to dominate their category with serious engineering.</div>
+          <div class="pricing-price">₹49,000+ <span>/ $590+</span></div>
+          <div style="font-size:.75rem; color:var(--text-muted); margin-bottom:1rem;">8–14 weeks delivery</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Unlimited pages</li>
+            <li>Full-stack web app · Custom dashboard</li>
+            <li>API development · 2026 motion UI</li>
+            <li>E-commerce ready · 6 months support</li>
+            <li>Unlimited revisions (during dev)</li>
+            <li style="color:var(--gold);">◆ Full AI Suite — all features</li>
+            <li style="color:var(--gold);">◆ Personalisation Engine</li>
+            <li style="color:var(--gold);">◆ AI Analytics &amp; Insights</li>
+          </ul>
+          <a href="contact.html" class="btn" style="width:100%; justify-content:center;">Get Started</a>
+        </div>
       </div>
 
-      <!-- Premium Package -->
-      <div class="glass-card"
-        style="padding: 2.5rem; border: 1px solid rgba(212,175,55,0.1); background: rgba(0,0,0,0.4); display: flex; flex-direction: column; position: relative;">
-        <div
-          style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
-          <div>
-            <h2 style="font-size: 1.5rem; margin: 0 0 0.5rem 0; text-transform: uppercase; letter-spacing: 1px;">PREMIUM
-            </h2>
-            <p style="color: var(--text-secondary); font-style: italic; font-size: 0.95rem; margin: 0;">Total brand
-              transformation for established businesses.</p>
+      <!-- AI Features -->
+      <div style="margin-top:3rem;">
+        <p class="pricing-section-title">AI Features — What's Inside</p>
+        <div class="ai-feature-grid">
+          <div class="ai-feature-card">
+            <strong>Smart Enquiry Bot</strong>
+            <span>Starter · Medium · Premium</span>
+            <p>Captures visitor intent 24/7. Converts window-shoppers into warm leads.</p>
           </div>
-          <div style="font-size: 1.8rem; font-weight: 700; color: var(--gold);">₹40,000+<span
-              style="font-size: 1rem; color: var(--text-muted); font-weight: 400;"> / month</span></div>
+          <div class="ai-feature-card">
+            <strong>AI Chat Assistant</strong>
+            <span>Medium · Premium</span>
+            <p>Custom-trained on your brand. Books calls, qualifies leads, gets smarter over time.</p>
+          </div>
+          <div class="ai-feature-card">
+            <strong>AI Smart Search</strong>
+            <span>Medium · Premium</span>
+            <p>Semantic, context-aware search. Visitors find exactly what they need — by intent.</p>
+          </div>
+          <div class="ai-feature-card">
+            <strong>AI Content Tools</strong>
+            <span>Medium · Premium</span>
+            <p>Write, rewrite, and generate SEO copy directly inside your CMS dashboard.</p>
+          </div>
+          <div class="ai-feature-card">
+            <strong>Personalisation Engine</strong>
+            <span>Premium only</span>
+            <p>Your site adapts in real time to each visitor — surfacing the right offer at the right moment.</p>
+          </div>
+          <div class="ai-feature-card">
+            <strong>AI Analytics &amp; Insights</strong>
+            <span>Premium only</span>
+            <p>Flags drop-off patterns and recommends fixes without you reading a single report.</p>
+          </div>
         </div>
-        <div class="package-features">
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; 12 Cinematic Posts (Images) &amp; 20 Reels / mo</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Full Brand Identity Integration</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Custom Content Strategy + Trend Analysis</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; 5 Revisions</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Priority Production &amp; Delivery</div>
-          <div style="color: var(--text-muted); font-size: 0.95rem;">&bull; Monthly Strategy Call with the Chinar Frames team</div>
-        </div>
-        <button class="btn-gold book-service-btn" data-package="Premium Management Plan" data-price="40000"
-          style="margin-top: 1.5rem; width: 100%; border: none;">Book Premium Plan</button>
       </div>
 
+      <!-- Add-ons -->
+      <div style="margin-top:2.5rem;">
+        <p class="pricing-section-title">Website Add-Ons</p>
+        <div class="addon-row"><span>E-commerce store</span><span class="addon-price">+₹12,000 / $145</span></div>
+        <div class="addon-row"><span>Custom booking system</span><span class="addon-price">+₹8,000 / $95</span></div>
+        <div class="addon-row"><span>Multilingual support</span><span class="addon-price">+₹6,000 / $72</span></div>
+        <div class="addon-row"><span>SEO audit + 3-month strategy</span><span class="addon-price">+₹5,000 / $60</span></div>
+        <div class="addon-row"><span>Monthly maintenance retainer</span><span class="addon-price">₹3,500 / mo</span></div>
+      </div>
     </div>
+
+    <!-- ── FEATURE COMPARISON ── -->
+    <div id="tab-compare" class="tab-panel">
+      <p class="pricing-section-title">Website Package Feature Matrix</p>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Starter<br><span style="color:rgba(255,255,255,.35); font-weight:400;">₹15K / $180</span></th>
+              <th>Medium<br><span style="color:rgba(255,255,255,.35); font-weight:400;">₹25K / $300</span></th>
+              <th>Premium<br><span style="color:rgba(255,255,255,.35); font-weight:400;">₹49K+ / $590+</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Pages</td><td>5</td><td>12</td><td>Unlimited</td></tr>
+            <tr><td>Custom UI/UX Design</td><td class="check-no">—</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+            <tr><td>CMS / Admin Panel</td><td class="check-no">—</td><td class="check-yes">✓</td><td class="check-gold">✓ Custom</td></tr>
+            <tr><td>Full-Stack Web App</td><td class="check-no">—</td><td class="check-no">—</td><td class="check-yes">✓</td></tr>
+            <tr><td>E-Commerce</td><td class="check-no">—</td><td>Add-on</td><td class="check-gold">✓ Included</td></tr>
+            <tr><td>Motion UI (2026)</td><td class="check-no">—</td><td class="check-yes">✓</td><td class="check-gold">✓ Full</td></tr>
+            <tr><td>Revision Rounds</td><td>2</td><td>3</td><td>Unlimited</td></tr>
+            <tr><td>Post-Launch Support</td><td>1 month</td><td>3 months</td><td>6 months</td></tr>
+            <tr><td>Delivery</td><td>2–3 wks</td><td>4–6 wks</td><td>8–14 wks</td></tr>
+            <tr style="background:rgba(255,200,0,.025)">
+              <td colspan="4" style="font-size:.65rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); padding:.6rem 1.1rem;">◆ AI Features</td>
+            </tr>
+            <tr style="background:rgba(255,200,0,.02)"><td style="color:var(--gold);">◆ AI Smart Enquiry Bot</td><td class="check-yes">✓</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+            <tr style="background:rgba(255,200,0,.02)"><td style="color:var(--gold);">◆ AI Chat Assistant</td><td class="check-no">—</td><td class="check-yes">✓</td><td class="check-gold">✓ Advanced</td></tr>
+            <tr style="background:rgba(255,200,0,.02)"><td style="color:var(--gold);">◆ AI Smart Search</td><td class="check-no">—</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+            <tr style="background:rgba(255,200,0,.02)"><td style="color:var(--gold);">◆ AI Content Tools</td><td class="check-no">—</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+            <tr style="background:rgba(255,200,0,.02)"><td style="color:var(--gold);">◆ Personalisation Engine</td><td class="check-no">—</td><td class="check-no">—</td><td class="check-yes">✓</td></tr>
+            <tr style="background:rgba(255,200,0,.02)"><td style="color:var(--gold);">◆ AI Analytics &amp; Insights</td><td class="check-no">—</td><td class="check-no">—</td><td class="check-yes">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── INVOICE CALCULATOR ── -->
+    <div id="tab-invoice" class="tab-panel">
+      <p class="pricing-section-title">Interactive Invoice Planner</p>
+      <p style="color:var(--text-secondary); margin-bottom:2rem; font-size:.9rem; line-height:1.7;">Build your custom package. Select a base and add-ons to preview your estimate including GST.</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start;">
+        <div>
+          <label class="form-label" for="invoice-pkg">Base Package</label>
+          <select id="invoice-pkg" class="invoice-select" onchange="recalcInvoice()">
+            <option value="15000">Starter Website (₹15,000 / $180)</option>
+            <option value="25000" selected>Medium Website (₹25,000 / $300)</option>
+            <option value="49000">Premium Website (₹49,000 / $590)</option>
+            <option value="35000">Cinematic Commercial Shoot (₹35,000)</option>
+            <option value="4200">High-End Reel Production (₹4,200)</option>
+            <option value="12000">Starter Social Plan (₹12,000 / mo)</option>
+            <option value="24000">Growth Social Plan (₹24,000 / mo)</option>
+            <option value="40000">Premium Social Plan (₹40,000 / mo)</option>
+          </select>
+
+          <label class="form-label" style="margin-top:1rem;">Add-Ons (optional)</label>
+          <label class="invoice-check-item"><input type="checkbox" class="invoice-addon" value="12000" onchange="recalcInvoice()"> E-commerce store (+₹12,000)</label>
+          <label class="invoice-check-item"><input type="checkbox" class="invoice-addon" value="8000" onchange="recalcInvoice()"> Custom booking system (+₹8,000)</label>
+          <label class="invoice-check-item"><input type="checkbox" class="invoice-addon" value="6000" onchange="recalcInvoice()"> Multilingual support (+₹6,000)</label>
+          <label class="invoice-check-item"><input type="checkbox" class="invoice-addon" value="5000" onchange="recalcInvoice()"> SEO audit + strategy (+₹5,000)</label>
+          <label class="invoice-check-item"><input type="checkbox" class="invoice-addon" value="3500" onchange="recalcInvoice()"> Monthly retainer (+₹3,500)</label>
+        </div>
+
+        <div class="invoice-display" id="invoice-display">
+          <p style="font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:1.2rem;">Estimate</p>
+          <div id="invoice-lines"></div>
+          <div class="pricing-divider" style="margin:1rem 0;"></div>
+          <div class="invoice-line" style="border-bottom:none; padding:0;">
+            <span style="font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em;">Total (incl. 18% GST)</span>
+            <span class="invoice-total" id="invoice-total">₹29,500</span>
+          </div>
+          <p style="font-size:.73rem; color:var(--text-muted); margin-top:1rem;">* Final quote confirmed during strategy call. International pricing available in USD/GBP/EUR.</p>
+          <a href="contact.html" class="btn btn-glow" style="width:100%; justify-content:center; margin-top:1.5rem; border-radius:8px;">Book Strategy Call</a>
+        </div>
+      </div>
+    </div>
+
   </section>
 
-    <!-- ════════════════════════════════
-       WEB DEV CLIENT PORTAL
-  ════════════════════════════════ -->
-  <section id="interactive-workspace" class="portal-section">
-    <div class="container">
-
-      <!-- Portal Hero Banner -->
-      <div class="fade-in-up" style="text-align:center;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:3rem;">
-        <span style="font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:1rem;">Chinar Frames · 2026 Edition</span>
-        <h2 style="font-size:clamp(2rem,5vw,3.4rem);font-weight:900;letter-spacing:-.055em;line-height:.95;margin-bottom:1rem;">Every Website.<br><span style="color:var(--gold);">Now with Intelligence</span><br>Built In.</h2>
-        <p style="color:var(--text-secondary);max-width:560px;margin:0 auto 2rem;font-size:1rem;line-height:1.75;">Starting today, every package we build ships with AI woven into the core — not as an upgrade, not as an add-on. Your website doesn't just exist online. It thinks, responds, and works for your business around the clock.</p>
-        <div style="display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;">
-          <div style="background:rgba(0,0,0,.5);border:1px solid rgba(255,200,0,.25);border-radius:8px;padding:.6rem 1.2rem;text-align:center;">
-            <span style="font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:block;">AI Inside</span>
-            <span style="font-size:.9rem;font-weight:800;color:#fff;">Standard</span>
-          </div>
-          <div style="background:rgba(0,0,0,.5);border:1px solid rgba(255,200,0,.25);border-radius:8px;padding:.6rem 1.2rem;text-align:center;">
-            <span style="font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:block;">All Packages</span>
-            <span style="font-size:.9rem;font-weight:800;color:#fff;">Starter · Medium · Premium</span>
-          </div>
-          <div style="background:rgba(0,0,0,.5);border:1px solid rgba(255,200,0,.25);border-radius:8px;padding:.6rem 1.2rem;text-align:center;">
-            <span style="font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:block;">Extra Cost</span>
-            <span style="font-size:.9rem;font-weight:800;color:#fff;">Zero</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tabs -->
-      <div class="workspace-tabs" role="tablist">
-        <button class="w-tab active" role="tab" aria-selected="true" onclick="switchWTab('w-packages', this)">01 Packages</button>
-        <button class="w-tab" role="tab" onclick="switchWTab('w-compare', this)">02 Compare</button>
-        <button class="w-tab" role="tab" onclick="switchWTab('w-invoice', this)">03 Invoice</button>
-        <button class="w-tab" role="tab" onclick="switchWTab('w-guide', this)">04 Project Guide</button>
-      </div>
-
-      <!-- Portal Card -->
-      <div class="portal-card">
-
-        <!-- 01 PACKAGES -->
-        <div id="w-packages" class="w-content active">
-          <h3 class="portal-h3">Why Us</h3>
-          <p class="portal-lead">We build websites the way we shoot films — with intention, precision, and a complete intolerance for mediocrity. In 2026, your website is your most important employee. It works 24/7, talks to every client, and forms the first impression that decides whether they trust you or don't. We make sure it wins that moment every time.<br><br>Every site is engineered from scratch by full-stack developers who understand both code and design. No page builders. No recycled templates. No shortcuts. And from today — no website leaves our hands without intelligence built in.</p>
-
-          <!-- Package Cards -->
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-bottom:2.5rem;">
-
-            <!-- Starter -->
-            <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.8rem;display:flex;flex-direction:column;transition:border-color .3s;" onmouseover="this.style.borderColor='rgba(255,200,0,.25)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
-              <div style="display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,200,0,.08);border:1px solid rgba(255,200,0,.2);border-radius:4px;padding:.2rem .6rem;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;">✦ AI Inside</div>
-              <div style="font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:#fff;margin-bottom:.2rem;">Starter</div>
-              <div style="font-size:2rem;font-weight:900;letter-spacing:-.06em;color:var(--gold);line-height:1;">₹15,000</div>
-              <div style="font-size:.75rem;color:rgba(255,255,255,.35);margin-bottom:1.2rem;font-weight:500;">2–3 weeks delivery</div>
-              <ul style="list-style:none;padding:0;margin:0 0 1.2rem;flex:1;display:flex;flex-direction:column;gap:.45rem;">
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>Up to 5 pages</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>Responsive design</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>Modern UI layout</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>Contact form + basic SEO</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>1 month support · 2 revision rounds</li>
-                <li style="border-top:1px solid rgba(255,255,255,.06);padding-top:.6rem;margin-top:.3rem;display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--gold);font-weight:600;"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>◆ AI Smart Enquiry Bot</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--gold);font-weight:600;"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>◆ AI-generated meta &amp; SEO tags</li>
-              </ul>
-              <a href="contact.html" style="display:block;width:100%;text-align:center;padding:.75rem;border-radius:8px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border:1px solid rgba(255,255,255,.15);color:#fff;background:transparent;text-decoration:none;transition:all .3s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='#fff'">Get Started</a>
-            </div>
-
-            <!-- Medium -->
-            <div style="background:rgba(255,200,0,.04);border:1px solid rgba(255,200,0,.22);border-radius:14px;padding:1.8rem;display:flex;flex-direction:column;position:relative;">
-              <div style="position:absolute;top:-1px;right:1.2rem;background:var(--gold);color:#000;font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .7rem;border-radius:0 0 7px 7px;">Popular</div>
-              <div style="display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,200,0,.08);border:1px solid rgba(255,200,0,.2);border-radius:4px;padding:.2rem .6rem;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;">✦ AI Inside</div>
-              <div style="font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:#fff;margin-bottom:.2rem;">Medium</div>
-              <div style="font-size:2rem;font-weight:900;letter-spacing:-.06em;color:var(--gold);line-height:1;">₹25,000</div>
-              <div style="font-size:.75rem;color:rgba(255,255,255,.35);margin-bottom:1.2rem;font-weight:500;">4–6 weeks delivery</div>
-              <ul style="list-style:none;padding:0;margin:0 0 1.2rem;flex:1;display:flex;flex-direction:column;gap:.45rem;">
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>Up to 12 pages</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>Custom UI/UX design</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>CMS + admin panel</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>Blog or portfolio · on-page SEO</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>3 months support · 3 revision rounds</li>
-                <li style="border-top:1px solid rgba(255,255,255,.06);padding-top:.6rem;margin-top:.3rem;display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--gold);font-weight:600;"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>◆ AI Chat Assistant (brand-trained)</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--gold);font-weight:600;"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>◆ AI Smart Search</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--gold);font-weight:600;"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>◆ AI Content Tools in CMS</li>
-              </ul>
-              <a href="contact.html" class="btn-gold" style="display:block;width:100%;text-align:center;padding:.75rem;border-radius:8px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border:none;text-decoration:none;">Get Started</a>
-            </div>
-
-            <!-- Premium -->
-            <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.8rem;display:flex;flex-direction:column;transition:border-color .3s;" onmouseover="this.style.borderColor='rgba(255,200,0,.25)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
-              <div style="display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,200,0,.08);border:1px solid rgba(255,200,0,.2);border-radius:4px;padding:.2rem .6rem;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;">✦ Full AI Suite</div>
-              <div style="font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:#fff;margin-bottom:.2rem;">Premium</div>
-              <div style="font-size:2rem;font-weight:900;letter-spacing:-.06em;color:var(--gold);line-height:1;">₹49,000<span style="font-size:1.1rem;opacity:.6;">+</span></div>
-              <div style="font-size:.75rem;color:rgba(255,255,255,.35);margin-bottom:1.2rem;font-weight:500;">8–14 weeks delivery</div>
-              <ul style="list-style:none;padding:0;margin:0 0 1.2rem;flex:1;display:flex;flex-direction:column;gap:.45rem;">
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>Unlimited pages</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>Full-stack web app · custom dashboard</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>API development · 2026 motion UI</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>E-commerce ready · 6 months support</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.68);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>Unlimited revisions</li>
-                <li style="border-top:1px solid rgba(255,255,255,.06);padding-top:.6rem;margin-top:.3rem;display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--gold);font-weight:600;"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>◆ Full AI Suite — all features</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--gold);font-weight:600;"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>◆ Personalisation Engine</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--gold);font-weight:600;"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>◆ AI Analytics &amp; Insights</li>
-                <li style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--gold);font-weight:600;"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.45rem;flex-shrink:0;display:block;"></span>◆ Custom AI workflows</li>
-              </ul>
-              <a href="contact.html" style="display:block;width:100%;text-align:center;padding:.75rem;border-radius:8px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border:1px solid rgba(255,255,255,.15);color:#fff;background:transparent;text-decoration:none;transition:all .3s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='#fff'">Get Started</a>
-            </div>
-
-          </div><!-- /pkg grid -->
-
-          <!-- AI Features -->
-          <h4 style="font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:2rem 0 .8rem;border-bottom:1px solid rgba(255,200,0,.12);padding-bottom:.4rem;">AI — What's Inside</h4>
-          <p style="color:var(--text-secondary);font-size:.88rem;line-height:1.7;margin-bottom:1.2rem;">Not a chatbot bolted on. Not a plugin purchased separately. Purpose-built AI features engineered into the fabric of your website — scaled to your package.</p>
-          <div class="ai-grid">
-            <div class="ai-cap"><strong>Smart Enquiry Bot</strong><span style="display:block;font-size:.7rem;color:var(--gold);margin:.15rem 0 .3rem;">Starter · Medium · Premium</span><span style="display:block;margin-top:0.3rem">Captures visitor intent 24/7. Converts window-shoppers into warm leads.</span></div>
-            <div class="ai-cap"><strong>AI Chat Assistant</strong><span style="display:block;font-size:.7rem;color:var(--gold);margin:.15rem 0 .3rem;">Medium · Premium</span><span style="display:block;margin-top:0.3rem">Custom-trained on your brand. Books calls, qualifies leads, gets smarter over time.</span></div>
-            <div class="ai-cap"><strong>AI Smart Search</strong><span style="display:block;font-size:.7rem;color:var(--gold);margin:.15rem 0 .3rem;">Medium · Premium</span><span style="display:block;margin-top:0.3rem">Semantic, context-aware search. Visitors find exactly what they need — by intent, not keywords.</span></div>
-            <div class="ai-cap"><strong>AI Content Tools</strong><span style="display:block;font-size:.7rem;color:var(--gold);margin:.15rem 0 .3rem;">Medium · Premium</span><span style="display:block;margin-top:0.3rem">Write, rewrite, and generate SEO copy directly inside your CMS dashboard.</span></div>
-            <div class="ai-cap"><strong>Personalisation Engine</strong><span style="display:block;font-size:.7rem;color:var(--gold);margin:.15rem 0 .3rem;">Premium</span><span style="display:block;margin-top:0.3rem">Your site adapts in real time to each visitor — surfacing the right offer at the right moment.</span></div>
-            <div class="ai-cap"><strong>AI Analytics &amp; Insights</strong><span style="display:block;font-size:.7rem;color:var(--gold);margin:.15rem 0 .3rem;">Premium</span><span style="display:block;margin-top:0.3rem">Flags drop-off patterns and recommends fixes without you reading a single report.</span></div>
-          </div>
-
-          <!-- Add-Ons -->
-          <h4 style="font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:2rem 0 .8rem;border-bottom:1px solid rgba(255,200,0,.12);padding-bottom:.4rem;">Add-Ons</h4>
-          <div style="display:flex;flex-direction:column;gap:.5rem;">
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;"><span style="font-size:.85rem;color:rgba(255,255,255,.75);">E-commerce store</span><span style="font-size:.85rem;font-weight:700;color:var(--gold);">+₹12,000</span></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;"><span style="font-size:.85rem;color:rgba(255,255,255,.75);">Custom booking system</span><span style="font-size:.85rem;font-weight:700;color:var(--gold);">+₹8,000</span></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;"><span style="font-size:.85rem;color:rgba(255,255,255,.75);">Multilingual support</span><span style="font-size:.85rem;font-weight:700;color:var(--gold);">+₹6,000</span></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;"><span style="font-size:.85rem;color:rgba(255,255,255,.75);">SEO audit + 3-month strategy</span><span style="font-size:.85rem;font-weight:700;color:var(--gold);">+₹5,000</span></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;"><span style="font-size:.85rem;color:rgba(255,255,255,.75);">Monthly retainer (post-support)</span><span style="font-size:.85rem;font-weight:700;color:var(--gold);">₹3,500/mo</span></div>
-          </div>
-        </div>
-
-        <!-- 02 COMPARE -->
-        <div id="w-compare" class="w-content">
-          <h3 class="portal-h3">Feature Matrix</h3>
-          <p class="portal-lead">Every feature, every tier, laid out in full.</p>
-          <div style="overflow-x:auto;margin-bottom:2.5rem;">
-            <table class="compare-table">
-              <thead>
-                <tr style="border-bottom:1px solid rgba(255,255,255,.1);">
-                  <th style="padding:1rem;text-align:left;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);">Feature</th>
-                  <th style="padding:1rem;text-align:left;font-size:.78rem;font-weight:700;color:var(--gold);">Starter<br><span style="color:rgba(255,255,255,.35);font-weight:400;">₹15K / $180</span></th>
-                  <th style="padding:1rem;text-align:left;font-size:.78rem;font-weight:700;color:var(--gold);">Medium<br><span style="color:rgba(255,255,255,.35);font-weight:400;">₹25K / $300</span></th>
-                  <th style="padding:1rem;text-align:left;font-size:.78rem;font-weight:700;color:var(--gold);">Premium<br><span style="color:rgba(255,255,255,.35);font-weight:400;">₹49K+ / $590+</span></th>
-                </tr>
-              </thead>
-              <tbody style="color:rgba(255,255,255,.55);">
-                <tr><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:rgba(255,255,255,.85);">Pages</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);">5</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);">12</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);">Unlimited</td></tr>
-                <tr><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:rgba(255,255,255,.85);">Custom UI/UX Design</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.2);">—</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td></tr>
-                <tr><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:rgba(255,255,255,.85);">CMS / Admin Panel</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.2);">—</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--gold);font-weight:600;">✓ Custom</td></tr>
-                <tr><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:rgba(255,255,255,.85);">Full-Stack App</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.2);">—</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.2);">—</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td></tr>
-                <tr><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:rgba(255,255,255,.85);">E-Commerce</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.2);">—</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);">Add-on</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--gold);font-weight:600;">✓ Included</td></tr>
-                <tr><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:rgba(255,255,255,.85);">Motion UI (2026)</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.2);">—</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--gold);font-weight:600;">✓ Full</td></tr>
-                <tr><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:rgba(255,255,255,.85);">Revision Rounds</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);">2</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);">3</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);">Unlimited (During Dev)</td></tr>
-                <tr><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:rgba(255,255,255,.85);">Post-Launch Support</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);">1 month</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);">3 months</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);">6 months</td></tr>
-                <tr><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:rgba(255,255,255,.85);">Delivery</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);">2–3 wks</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);">4–6 wks</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);">8–14 wks</td></tr>
-                <tr style="background:rgba(255,200,0,.025);"><td colspan="4" style="padding:.6rem 1rem;font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(255,200,0,.1);">◆ AI Features — Standard in Every Build</td></tr>
-                <tr style="background:rgba(255,200,0,.025);"><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:var(--gold);">◆ AI Smart Enquiry Bot</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td></tr>
-                <tr style="background:rgba(255,200,0,.025);"><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:var(--gold);">◆ AI Chat Assistant</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.2);">—</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--gold);font-weight:600;">✓ Advanced</td></tr>
-                <tr style="background:rgba(255,200,0,.025);"><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:var(--gold);">◆ AI Smart Search</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.2);">—</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td></tr>
-                <tr style="background:rgba(255,200,0,.025);"><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:var(--gold);">◆ AI Content Tools</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.2);">—</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td></tr>
-                <tr style="background:rgba(255,200,0,.025);"><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);font-weight:600;color:var(--gold);">◆ Personalisation Engine</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.2);">—</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.2);">—</td><td style="padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:#4ade80;font-weight:700;">✓</td></tr>
-                <tr style="background:rgba(255,200,0,.025);"><td style="padding:.8rem 1rem;font-weight:600;color:var(--gold);">◆ AI Analytics &amp; Insights</td><td style="padding:.8rem 1rem;color:rgba(255,255,255,.2);">—</td><td style="padding:.8rem 1rem;color:rgba(255,255,255,.2);">—</td><td style="padding:.8rem 1rem;color:#4ade80;font-weight:700;">✓</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Who It's For -->
-          <h4 style="font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 1rem;border-bottom:1px solid rgba(255,200,0,.12);padding-bottom:.4rem;">Who It's For</h4>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
-            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:1.3rem 1.5rem;"><span style="font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.3rem;">Starter</span><span style="font-size:1.3rem;font-weight:800;letter-spacing:-.04em;color:#fff;display:block;margin-bottom:.6rem;">₹15,000 / $180</span><p style="font-size:.82rem;color:var(--text-secondary);line-height:1.6;">Freelancers, personal brands, and small businesses that need a clean, professional presence fast. Now your site speaks for you even when you're offline.</p></div>
-            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:1.3rem 1.5rem;"><span style="font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.3rem;">Medium</span><span style="font-size:1.3rem;font-weight:800;letter-spacing:-.04em;color:#fff;display:block;margin-bottom:.6rem;">₹25,000 / $300</span><p style="font-size:.82rem;color:var(--text-secondary);line-height:1.6;">Growing businesses and studios that need a site working hard for them. Full AI chat, smart search, a CMS you own, and a design that competes at a high level.</p></div>
-            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:1.3rem 1.5rem;"><span style="font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.3rem;">Premium</span><span style="font-size:1.3rem;font-weight:800;letter-spacing:-.04em;color:#fff;display:block;margin-bottom:.6rem;">₹49,000+ / $590+</span><p style="font-size:.82rem;color:var(--text-secondary);line-height:1.6;">Brands that want to dominate their category. The complete AI suite, complex products, large audiences, custom workflows, and serious engineering — all in one build.</p></div>
-          </div>
-        </div>
-
-
-
-        <!-- 04 INVOICE -->
-        <div id="w-invoice" class="w-content">
-          <h3 class="portal-h3">Interactive Invoice Planner</h3>
-          <p class="portal-lead">Calculate your custom package with add-ons and preview the estimate breakdown including GST.</p>
-          <div class="responsive-grid-2" style="gap:3rem;text-align:left;">
-            <div>
-              <div style="margin-bottom:1.5rem;">
-                <label style="color:var(--gold);font-weight:700;display:block;margin-bottom:.6rem;text-transform:uppercase;font-size:.78rem;letter-spacing:.12em;">Base Package</label>
-                <select id="invoice-pkg-select" onchange="recalcInvoice()" style="width:100%;background:#0f0f0f;border:1px solid rgba(255,255,255,.12);color:#fff;padding:.85rem 1rem;border-radius:8px;outline:none;font-family:var(--font);font-size:.88rem;cursor:pointer;">
-                  <option value="15000">Starter Website Dev (₹15,000 / $180)</option>
-                  <option value="25000" selected>Medium Website Dev (₹25,000 / $300)</option>
-                  <option value="49000">Premium Website Dev (₹49,000+ / $590+)</option>
-                </select>
-              </div>
-              <div>
-                <label style="color:var(--gold);font-weight:700;display:block;margin-bottom:.6rem;text-transform:uppercase;font-size:.78rem;letter-spacing:.12em;">Add-Ons</label>
-                <div style="display:flex;flex-direction:column;gap:.5rem;">
-                  <label style="display:flex;align-items:center;gap:.8rem;color:#fff;cursor:pointer;padding:.7rem 1rem;border-radius:8px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02);font-size:.84rem;"><input type="checkbox" class="invoice-addon" value="12000" onchange="recalcInvoice()" style="accent-color:var(--gold);"> E-commerce store (+₹12,000 / $145)</label>
-                  <label style="display:flex;align-items:center;gap:.8rem;color:#fff;cursor:pointer;padding:.7rem 1rem;border-radius:8px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02);font-size:.84rem;"><input type="checkbox" class="invoice-addon" value="8000" onchange="recalcInvoice()" style="accent-color:var(--gold);"> Custom booking system (+₹8,000 / $95)</label>
-                  <label style="display:flex;align-items:center;gap:.8rem;color:#fff;cursor:pointer;padding:.7rem 1rem;border-radius:8px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02);font-size:.84rem;"><input type="checkbox" class="invoice-addon" value="6000" onchange="recalcInvoice()" style="accent-color:var(--gold);"> Multilingual support (+₹6,000 / $70)</label>
-                  <label style="display:flex;align-items:center;gap:.8rem;color:#fff;cursor:pointer;padding:.7rem 1rem;border-radius:8px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02);font-size:.84rem;"><input type="checkbox" class="invoice-addon" value="5000" onchange="recalcInvoice()" style="accent-color:var(--gold);"> SEO audit + strategy (+₹5,000 / $60)</label>
-                  <label style="display:flex;align-items:center;gap:.8rem;color:#fff;cursor:pointer;padding:.7rem 1rem;border-radius:8px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02);font-size:.84rem;"><input type="checkbox" class="invoice-addon" value="3500" onchange="recalcInvoice()" style="accent-color:var(--gold);"> Monthly retainer (+₹3,500/mo / $42/mo)</label>
-                </div>
-              </div>
-            </div>
-            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);padding:2rem;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;">
-              <div>
-                <h4 style="color:#fff;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.8rem;margin-bottom:1.2rem;font-size:1rem;">Invoice Summary</h4>
-                <div style="display:flex;justify-content:space-between;margin-bottom:.7rem;color:rgba(255,255,255,.55);font-size:.85rem;"><span>Base Package</span><span id="invoice-base-val">₹25,000</span></div>
-                <div style="display:flex;justify-content:space-between;margin-bottom:.7rem;color:rgba(255,255,255,.55);font-size:.85rem;"><span>Add-ons Total</span><span id="invoice-addons-val">₹0</span></div>
-                <div style="display:flex;justify-content:space-between;margin-bottom:.7rem;color:rgba(255,255,255,.55);font-size:.85rem;"><span>GST (18%)</span><span id="invoice-gst-val">₹4,500</span></div>
-              </div>
-              <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:1rem;margin-top:1.5rem;display:flex;justify-content:space-between;align-items:baseline;">
-                <span style="font-weight:700;color:#fff;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;">Total (incl. GST)</span>
-                <span id="invoice-total" style="font-size:2rem;font-weight:900;color:var(--gold);letter-spacing:-.04em;">₹29,500</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-
-        <!-- 06 PROJECT GUIDE -->
-        <div id="w-guide" class="w-content">
-          <h3 class="portal-h3">Project Guide</h3>
-          <p class="portal-lead">Your complete reference for your new website — how to manage it, how the AI features work, how to keep it secure, and how to get the most from it long-term.</p>
-          <div style="display:flex;flex-direction:column;gap:1.8rem;">
-            <div>
-              <h4 style="font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;border-bottom:1px solid rgba(255,200,0,.12);padding-bottom:.4rem;">Managing Your Site</h4>
-              <div style="display:flex;flex-direction:column;gap:.45rem;">
-                <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;font-size:.84rem;color:rgba(255,255,255,.7);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.5rem;flex-shrink:0;display:block;"></span>Edit all page text, images, and layouts</div>
-                <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;font-size:.84rem;color:rgba(255,255,255,.7);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.5rem;flex-shrink:0;display:block;"></span>Publish blog posts, case studies, or portfolio entries</div>
-                <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;font-size:.84rem;color:rgba(255,255,255,.7);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.5rem;flex-shrink:0;display:block;"></span>View and export form submissions and enquiries</div>
-                <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;font-size:.84rem;color:rgba(255,255,255,.7);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.5rem;flex-shrink:0;display:block;"></span>Monitor traffic and AI chat activity from the dashboard</div>
-              </div>
-            </div>
-            <div>
-              <h4 style="font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;border-bottom:1px solid rgba(255,200,0,.12);padding-bottom:.4rem;">AI Features</h4>
-              <div style="display:flex;flex-direction:column;gap:.45rem;">
-                <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;font-size:.84rem;color:rgba(255,255,255,.7);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.5rem;flex-shrink:0;display:block;"></span><span><strong style="color:#fff;">Smart Enquiry Bot</strong> — Active from day one on all packages. Captures leads and routes messages. Review all conversations from your dashboard.</span></div>
-                <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;font-size:.84rem;color:rgba(255,255,255,.7);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.5rem;flex-shrink:0;display:block;"></span><span><strong style="color:#fff;">AI Chat Assistant</strong> — Managed from your admin panel. Update the knowledge base, edit responses, set flows, and review all conversation logs.</span></div>
-                <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;font-size:.84rem;color:rgba(255,255,255,.7);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.5rem;flex-shrink:0;display:block;"></span><span><strong style="color:#fff;">Content Tools</strong> — Built into your CMS editor. Generate SEO titles, meta descriptions, and page copy without leaving the dashboard.</span></div>
-              </div>
-            </div>
-            <div>
-              <h4 style="font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;border-bottom:1px solid rgba(255,200,0,.12);padding-bottom:.4rem;">Security &amp; Performance</h4>
-              <div style="display:flex;flex-direction:column;gap:.45rem;">
-                <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;font-size:.84rem;color:rgba(255,255,255,.7);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.5rem;flex-shrink:0;display:block;"></span>SSL certificate installed and auto-renewing · Rate limiting and bot protection active by default</div>
-                <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;font-size:.84rem;color:rgba(255,255,255,.7);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.5rem;flex-shrink:0;display:block;"></span>Target load time under 2 seconds · Core Web Vitals tuned to green · CDN configured globally</div>
-                <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px;font-size:.84rem;color:rgba(255,255,255,.7);"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:.5rem;flex-shrink:0;display:block;"></span>Daily automated backups stored for 30 days · Monthly retainer available after support ends — ₹3,500/mo</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /portal-card -->
+  <!-- ════════ CTA ════════ -->
+  <div class="cta-section fade-in-up">
+    <span class="eyebrow">Not Sure Which Plan?</span>
+    <h2>Let's Talk.<br>First Call is Free.</h2>
+    <p>We'll recommend the right package for your goals and budget.</p>
+    <div class="cta-btns">
+      <a href="contact.html" class="btn btn-glow">Book Strategy Call</a>
+      <a href="portfolio.html" class="btn">See Our Work</a>
     </div>
-  </section>
+  </div>
 
-    <!-- The Promise -->
-    <div style="margin-top: 4rem;"></div>
-    <!-- The Promise -->
-    <div style="padding: 3rem; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); border-radius: 12px; text-align: center; margin-bottom: 2rem;">
-      <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase;">The Promise</h3>
-      <p style="color: var(--text-secondary); line-height: 1.8; max-width: 700px; margin: 0 auto;">You get a site you're proud to send people to. One that looks sharp, loads fast, converts visitors into clients, and puts you ahead of every competitor still running a template from five years ago. Every site now ships with intelligence inside — not as an extra, as a given. That's not a hope — it's the standard every Chinar Frames build is held to.</p>
-    </div>
-
-    <!-- Premium FAQ Section -->
-    <div class="glass-card fade-in-up"
-      style="max-width: 800px; margin: 6rem auto 2rem; padding: 3rem; border-color: rgba(255, 255, 255, 0.08); background: rgba(10, 10, 10, 0.65); backdrop-filter: blur(12px); border-radius: 16px;">
-      <h3
-        style="font-size: 2rem; margin-bottom: 2rem; font-family: var(--font); color: #fff; text-align: center; letter-spacing: -0.5px;">
-        Frequently Asked Questions</h3>
-
-      <div style="display: flex; flex-direction: column; gap: 1.2rem; text-align: left;">
-
-        <details
-          style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 1.2rem; cursor: pointer; transition: all 0.3s;"
-          ontoggle="this.style.borderColor = this.open ? 'var(--gold-muted)' : 'rgba(255,255,255,0.06)'">
-          <summary
-            style="font-weight: 700; color: #fff; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; outline: none;">
-            <span>Are travel and logistics costs included in the packages?</span>
-            <span style="color: var(--gold); font-size: 1.2rem;">+</span>
-          </summary>
-          <p style="color: var(--text-secondary); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.6;">
-            Logistics, permits, and travel within Srinagar and main Kashmir destinations (Gulmarg, Pahalgam, Sonamarg)
-            are fully covered within our production retainers. Shoot locations outside of Kashmir or requiring complex
-            logistical overlays will be scoped and billed transparently upfront.
-          </p>
-        </details>
-
-        <details
-          style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 1.2rem; cursor: pointer; transition: all 0.3s;"
-          ontoggle="this.style.borderColor = this.open ? 'var(--gold-muted)' : 'rgba(255,255,255,0.06)'">
-          <summary
-            style="font-weight: 700; color: #fff; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; outline: none;">
-            <span>What is your client revision and review process?</span>
-            <span style="color: var(--gold); font-size: 1.2rem;">+</span>
-          </summary>
-          <p style="color: var(--text-secondary); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.6;">
-            We operate through a unified **Client Workspace Portal**. We share all content strategy roadmaps and raw
-            cuts directly in your portal. Standard retainers include 2 complete rounds of visual revisions (Starter: 1,
-            Growth: 2, Premium: 5) submitted directly via the portal feedback checklists within 3 business days of cut
-            delivery.
-          </p>
-        </details>
-
-        <details
-          style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 1.2rem; cursor: pointer; transition: all 0.3s;"
-          ontoggle="this.style.borderColor = this.open ? 'var(--gold-muted)' : 'rgba(255,255,255,0.06)'">
-          <summary
-            style="font-weight: 700; color: #fff; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; outline: none;">
-            <span>Do we need to pay anything immediately upon booking a plan?</span>
-            <span style="color: var(--gold); font-size: 1.2rem;">+</span>
-          </summary>
-          <p style="color: var(--text-secondary); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.6;">
-            No. The "Book Plan" CTA is a non-binding reservation inquiry. We'll set up a 20-minute strategy discovery
-            call to align on script grids, dates, and lookbooks. A 50% production advance is due once a tailored
-            proposal/contract is locked and signed by both parties, with the remaining balance due upon delivery of
-            final graded files.
-          </p>
-        </details>
-
-        <details
-          style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 1.2rem; cursor: pointer; transition: all 0.3s;"
-          ontoggle="this.style.borderColor = this.open ? 'var(--gold-muted)' : 'rgba(255,255,255,0.06)'">
-          <summary
-            style="font-weight: 700; color: #fff; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; outline: none;">
-            <span>What is the standard production turnaround time?</span>
-            <span style="color: var(--gold); font-size: 1.2rem;">+</span>
-          </summary>
-          <p style="color: var(--text-secondary); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.6;">
-            Standard digital assets and reel post-production cuts are delivered within 3–5 business days. Advanced
-            commercial shoots and custom hospitality campaigns are delivered within 10–14 days. Priority 24-hour rush
-            delivery is available on request for high-pace social retainers.
-          </p>
-        </details>
-
-        <details
-          style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 1.2rem; cursor: pointer; transition: all 0.3s;"
-          ontoggle="this.style.borderColor = this.open ? 'var(--gold-muted)' : 'rgba(255,255,255,0.06)'">
-          <summary
-            style="font-weight: 700; color: #fff; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; outline: none;">
-            <span>What are the boundaries for "Unlimited Revisions"?</span>
-            <span style="color: var(--gold); font-size: 1.2rem;">+</span>
-          </summary>
-          <p style="color: var(--text-secondary); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.6;">
-            We offer unlimited revisions on premium tiers strictly within a defined 14-day review window after the initial delivery, and revisions must remain within the original project scope. Any new features, layout expansions, or brand identity shifts requested outside the initial agreed-upon scope will be quoted separately as out-of-scope add-ons.
-          </p>
-        </details>
-
-        <details
-          style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 1.2rem; cursor: pointer; transition: all 0.3s;"
-          ontoggle="this.style.borderColor = this.open ? 'var(--gold-muted)' : 'rgba(255,255,255,0.06)'">
-          <summary
-            style="font-weight: 700; color: #fff; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; outline: none;">
-            <span>What happens if my project is paused or delayed?</span>
-            <span style="color: var(--gold); font-size: 1.2rem;">+</span>
-          </summary>
-          <p style="color: var(--text-secondary); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.6;">
-            If a client becomes unresponsive or unable to provide required assets/feedback for 30+ consecutive days, the project is officially marked as "Paused" to protect our studio schedule. To resume development after a pause, a 15% restart fee (based on total project value) will apply, and timeline reintegration will be subject to our current studio availability.
-          </p>
-        </details>
-
-      </div>
-    </div>
-
-    <div style="text-align: center; margin-top: 5rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 3rem;">
-      <h3 style="font-size: 1.5rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem;">
-        WE DON'T JUST CREATE CONTENT. <span style="color: var(--gold);">WE CREATE ATTENTION.</span>
-      </h3>
-      <div style="color: var(--text-secondary); font-size: 0.9rem; letter-spacing: 1px;">
-        Srinagar, Kashmir &nbsp;&bull;&nbsp; CHINAR FRAMES
-      </div>
-    </div>
-
+  <!-- ════════ FOOTER ════════ -->
   <footer>
-    <div class="container text-center" style="padding: 4rem 1rem;">
-      <div class="social-links" style="margin-bottom: 2rem; display: flex; justify-content: center; gap: 1.5rem; align-items: center;">
-        <a href="https://instagram.com/chinar.frames" target="_blank" style="color: var(--text-primary); font-size: 1.5rem; transition: color 0.3s ease;">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+    <div class="footer-inner">
+      <div class="footer-brand">chinar frames</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="portfolio.html">Work</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://instagram.com/chinar.frames" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         </a>
-        <a href="https://youtube.com/c/chinarframes" target="_blank" style="color: var(--text-primary); font-size: 1.5rem; transition: color 0.3s ease;">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+        <a href="https://youtube.com/c/chinarframes" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
         </a>
-        <a href="https://g.page/r/CZ1r9hk7td0oEBI/review" target="_blank" style="color: var(--text-primary); transition: color 0.3s ease; display: inline-flex; align-items: center;" aria-label="Google Review">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.24 10.285V13.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.866-3.577-7.866-8s3.536-8 7.866-8c2.46 0 4.105 1.025 5.047 1.926l2.427-2.334C17.955 2.192 15.34 1 12.24 1 5.92 1 1 5.92 1 12s4.92 11 11.24 11c6.6 0 11-4.65 11-11.2 0-.756-.08-1.333-.177-1.815H12.24z"/></svg>
+        <a href="https://g.page/r/CZ1r9hk7td0oEBI/review" target="_blank" rel="noopener" aria-label="Google Review">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.24 10.285V13.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.866-3.577-7.866-8s3.536-8 7.866-8c2.46 0 4.105 1.025 5.047 1.926l2.427-2.334C17.955 2.192 15.34 1 12.24 1 5.92 1 1 5.92 1 12s4.92 11 11.24 11c6.6 0 11-4.65 11-11.2 0-.756-.08-1.333-.177-1.815H12.24z"/></svg>
         </a>
       </div>
-      <p style="color: var(--text-muted);">&copy; <span class="copyright-year">2026</span> Chinar Frames. The New Cinema.</p>
+      <p class="footer-copy">&copy; <span class="copyright-year">2026</span> Chinar Frames. Srinagar, Kashmir.</p>
     </div>
   </footer>
 
-  <script>
-    /* ── Tab Switcher ── */
-    function switchWTab(tabId, btn) {
-      document.querySelectorAll('.w-content').forEach(function(c) { c.classList.remove('active'); });
-      document.querySelectorAll('.w-tab').forEach(function(t) { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
-      document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected','true');
-    }
-
-    /* ── Invoice Calculator ── */
-    function recalcInvoice() {
-      var base = parseInt(document.getElementById('invoice-pkg-select').value);
-      var addons = 0;
-      document.querySelectorAll('.invoice-addon').forEach(function(cb) {
-        if (cb.checked) addons += parseInt(cb.value);
-      });
-      var gst = Math.round((base + addons) * 0.18);
-      var total = base + addons + gst;
-      var rate = 83; // Approx INR to USD
-
-      document.getElementById('invoice-base-val').textContent   = '₹' + base.toLocaleString('en-IN') + ' / $' + Math.round(base/rate);
-      document.getElementById('invoice-addons-val').textContent = '₹' + addons.toLocaleString('en-IN') + ' / $' + Math.round(addons/rate);
-      document.getElementById('invoice-gst-val').textContent    = '₹' + gst.toLocaleString('en-IN') + ' / $' + Math.round(gst/rate);
-      document.getElementById('invoice-total').textContent      = '₹' + total.toLocaleString('en-IN') + ' / $' + Math.round(total/rate);
-    }
-
-</script>
-
   <script type="module" src="/src/main.ts"></script>
-</body>
+  <script>
+    // Mobile nav
+    const toggle = document.getElementById('mobile-toggle');
+    const nav    = document.getElementById('main-nav');
+    toggle.addEventListener('click', () => nav.classList.toggle('mobile-open'));
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) nav.classList.remove('mobile-open');
+    });
 
+    // Tab system
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Invoice calculator
+    function recalcInvoice() {
+      const pkg  = parseInt(document.getElementById('invoice-pkg').value) || 0;
+      const addons = [...document.querySelectorAll('.invoice-addon:checked')].map(c => parseInt(c.value));
+      const subtotal = pkg + addons.reduce((s, v) => s + v, 0);
+      const gst   = Math.round(subtotal * 0.18);
+      const total = subtotal + gst;
+
+      const select = document.getElementById('invoice-pkg');
+      const pkgLabel = select.options[select.selectedIndex].text.split(' (')[0];
+
+      let lines = `<div class="invoice-line"><span>${pkgLabel}</span><span style="color:var(--white);font-weight:600;">₹${pkg.toLocaleString('en-IN')}</span></div>`;
+      document.querySelectorAll('.invoice-addon:checked').forEach(c => {
+        const lbl = c.closest('label').textContent.trim();
+        lines += `<div class="invoice-line"><span>${lbl.split(' (')[0]}</span><span style="color:var(--white);font-weight:600;">₹${parseInt(c.value).toLocaleString('en-IN')}</span></div>`;
+      });
+      lines += `<div class="invoice-line"><span>GST (18%)</span><span style="color:var(--text-muted);">₹${gst.toLocaleString('en-IN')}</span></div>`;
+
+      document.getElementById('invoice-lines').innerHTML = lines;
+      document.getElementById('invoice-total').textContent = '₹' + total.toLocaleString('en-IN');
+    }
+    recalcInvoice();
+
+    // Handle responsive invoice grid
+    function fixInvoiceGrid() {
+      const grid = document.querySelector('#tab-invoice > div[style*="grid-template-columns"]');
+      if (grid) {
+        grid.style.gridTemplateColumns = window.innerWidth < 640 ? '1fr' : '1fr 1fr';
+      }
+    }
+    window.addEventListener('resize', fixInvoiceGrid);
+    fixInvoiceGrid();
+  </script>
+</body>
 </html>

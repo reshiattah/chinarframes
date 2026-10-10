@@ -1,18 +1,28 @@
 {
   "redirects": [
     {
+      "source": "/services(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/shop(.*)",
-      "destination": "/services.html",
+      "destination": "/pricing.html",
       "permanent": true
     },
     {
       "source": "/bundle(.*)",
-      "destination": "/services.html",
+      "destination": "/pricing.html",
       "permanent": true
     },
     {
       "source": "/freebies(.*)",
-      "destination": "/services.html",
+      "destination": "/pricing.html",
       "permanent": true
     }
   ],
