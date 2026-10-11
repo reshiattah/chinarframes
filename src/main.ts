@@ -29,12 +29,14 @@ setTimeout(async () => {
   }
 }, 3000);
 
-// ─── Navigation Active State & Scroll Handling ───
+// ─── Navigation Active State & Three-Dots Menu Handling ───
 function initNavigation() {
-  const pillNav = document.querySelector('.pill-nav') as HTMLElement | null;
+  const toggleBtn = document.getElementById('nav-toggle') as HTMLButtonElement | null;
+  const navDropdown = document.getElementById('main-nav') as HTMLElement | null;
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
 
-  document.querySelectorAll('.pill-nav a').forEach((link) => {
+  // Mark active page link
+  document.querySelectorAll('.nav-dropdown a.nav-link, .pill-nav a').forEach((link) => {
     const href = link.getAttribute('href')?.split('/').pop();
     if (href === currentPath || (currentPath === '' && href === 'index.html')) {
       link.classList.add('active');
@@ -43,25 +45,40 @@ function initNavigation() {
     }
   });
 
-  let ticking = false;
-  const onScroll = () => {
-    if (!ticking) {
-      requestAnimationFrame(() => {
-        if (pillNav) {
-          if (window.scrollY > 60) {
-            pillNav.classList.add('scrolled');
-          } else {
-            pillNav.classList.remove('scrolled');
-          }
-        }
-        ticking = false;
-      });
-      ticking = true;
-    }
-  };
+  if (toggleBtn && navDropdown) {
+    const toggleMenu = (open?: boolean) => {
+      const isOpen = open !== undefined ? open : !navDropdown.classList.contains('open');
+      navDropdown.classList.toggle('open', isOpen);
+      toggleBtn.classList.toggle('active', isOpen);
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    };
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMenu();
+    });
+
+    // Close on click outside
+    document.addEventListener('click', (e) => {
+      if (!navDropdown.contains(e.target as Node) && !toggleBtn.contains(e.target as Node)) {
+        toggleMenu(false);
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        toggleMenu(false);
+      }
+    });
+
+    // Close when clicking any link inside dropdown
+    navDropdown.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        toggleMenu(false);
+      });
+    });
+  }
 }
 
 // ─── Showreel Custom Video Player ───

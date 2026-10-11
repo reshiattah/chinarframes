@@ -67,15 +67,30 @@
 </head>
 
 <body>
-  <!-- Mobile Nav Toggle -->
-  <button class="nav-mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">Menu</button>
+  <!-- Floating Three-Dots Menu Trigger -->
+  <button class="dots-menu-btn" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+    <span class="dots-icon" aria-hidden="true">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </span>
+  </button>
 
-  <!-- Navigation -->
-  <nav class="pill-nav" id="main-nav" role="navigation" aria-label="Main navigation">
-    <a href="index.html" class="active">Home</a>
-    <a href="portfolio.html">Work</a>
-    <a href="pricing.html">Pricing</a>
-    <a href="contact.html">Contact</a>
+  <!-- Navigation Dropdown -->
+  <nav class="nav-dropdown" id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-dropdown-header">
+      <span class="nav-dropdown-title">Navigation</span>
+      <span class="nav-dropdown-tag">Chinar Frames</span>
+    </div>
+    <div class="nav-dropdown-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="portfolio.html" class="nav-link">Work</a>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-dropdown-footer">
+      <a href="contact.html">Book Strategy Call ↗</a>
+    </div>
   </nav>
 
   <!-- ════════════ HERO ════════════ -->
@@ -396,18 +411,6 @@
   </footer>
 
   <script type="module" src="/src/main.ts"></script>
-  <script>
-    // Mobile nav
-    const toggle = document.getElementById('mobile-toggle');
-    const nav    = document.getElementById('main-nav');
-    toggle.addEventListener('click', () => {
-      nav.classList.toggle('mobile-open');
-    });
-    document.addEventListener('click', (e) => {
-      if (!nav.contains(e.target) && !toggle.contains(e.target)) {
-        nav.classList.remove('mobile-open');
-      }
-    });
-  </script>
+
 </body>
 </html>
