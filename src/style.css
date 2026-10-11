@@ -233,6 +233,34 @@ section { position: relative; z-index: 10; }
   text-transform: uppercase;
 }
 
+/* ─── Trust & Verified Badges ─── */
+.verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .35rem .95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 200, 0, 0.06);
+  border: 1px solid rgba(255, 200, 0, 0.28);
+  color: var(--gold);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 15px rgba(255, 200, 0, 0.06);
+  transition: all .25s var(--ease-out);
+}
+.verified-pill:hover {
+  background: rgba(255, 200, 0, 0.12);
+  border-color: var(--gold);
+  box-shadow: 0 0 25px rgba(255, 200, 0, 0.2);
+}
+.verified-pill svg {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
 /* ─── Page Hero (Sub-pages) ─── */
 .page-hero {
   padding-top: clamp(8rem, 18svh, 14rem);
