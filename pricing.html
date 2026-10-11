@@ -54,6 +54,25 @@
       margin-bottom: 2rem;
     }
 
+    .delivery-spec-box {
+      background: rgba(255, 200, 0, 0.04);
+      border: 1px dashed rgba(255, 200, 0, 0.28);
+      border-radius: var(--radius-sm);
+      padding: .75rem .9rem;
+      margin: 1.1rem 0;
+      font-size: .78rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .delivery-spec-box strong {
+      color: var(--gold);
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      display: block;
+      margin-bottom: .25rem;
+    }
+
     /* Compare table */
     .compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 2.5rem; border-radius: var(--card-radius); border: 1px solid var(--border); }
     .compare-table { width: 100%; border-collapse: collapse; }
@@ -255,222 +274,152 @@
   <!-- ════════ CONTENT TABS ════════ -->
   <section class="container" style="padding: 0 0 6rem;" aria-label="Pricing">
     <div class="tab-bar" role="tablist">
-      <button class="tab-btn active" role="tab" data-tab="tab-content">Cinematic Content</button>
+      <button class="tab-btn active" role="tab" data-tab="tab-production">Cinematic Production</button>
       <button class="tab-btn" role="tab" data-tab="tab-web">SEO Websites</button>
+      <button class="tab-btn" role="tab" data-tab="tab-retainers">Monthly Retainers</button>
       <button class="tab-btn" role="tab" data-tab="tab-compare">Feature Comparison</button>
       <button class="tab-btn" role="tab" data-tab="tab-invoice">Invoice Calculator</button>
     </div>
 
-    <!-- ── CONTENT & SOCIAL ── -->
-    <div id="tab-content" class="tab-panel active">
+    <!-- ── 1. CINEMATIC PRODUCTION ── -->
+    <div id="tab-production" class="tab-panel active">
+      <div style="text-align:center; margin-bottom:2.5rem;">
+        <span class="eyebrow">On-Location Kashmir &amp; Studio Post</span>
+        <h2 style="font-size:clamp(1.6rem,3.5vw,2.4rem); margin-bottom:.6rem;">Commercial Video Production</h2>
+        <p style="color:var(--text-secondary); max-width:540px; margin:0 auto; font-size:.9rem;">Engineered for hospitality, luxury tourism, and brands who need high-impact visual credibility.</p>
+      </div>
 
-      <!-- Cinematic Production -->
-      <p class="pricing-section-title">Cinematic Production</p>
-      <div class="pricing-grid" style="margin-bottom:4rem;">
-        <div class="pricing-card">
-          <div class="pricing-tier">Production</div>
+      <div class="pricing-grid">
+        <!-- Cinematic Shoot -->
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Best for Hotels &amp; Resorts</div>
+          <div class="pricing-tier">Full Production</div>
           <div class="pricing-name">Cinematic Commercial Shoot</div>
-          <div class="pricing-desc">Full-day on-location shoot in Srinagar, Gulmarg, Pahalgam, or Dal Lake.</div>
+          <div class="pricing-desc">Full-day on-location production in Srinagar, Gulmarg, Pahalgam, or Dal Lake.</div>
           <div class="pricing-price">₹35,000 <span>/ project</span></div>
+          
+          <div class="delivery-spec-box">
+            <strong>Delivery Specifications</strong>
+            4K Master ProRes &amp; H.265 · 7–10 Business Days · 2 Revision Rounds · Full RAW Footage Archive Included
+          </div>
+
           <div class="pricing-divider"></div>
           <ul class="pricing-features">
-            <li>4K Ultra HD Commercial Production</li>
+            <li>DCI 4K Ultra HD Commercial Production</li>
             <li>Full Creative Direction &amp; Storyboarding</li>
-            <li>Drone &amp; Stabilized Gimbal Capture</li>
-            <li>Cinema-grade Color Science</li>
-            <li>On-Location: Srinagar, Dal Lake, Gulmarg</li>
+            <li>Aerial Drone &amp; Stabilized 3-Axis Gimbal Capture</li>
+            <li>Hollywood-Grade Rec.709 Color Science</li>
+            <li>On-Location: Srinagar, Dal Lake, Gulmarg, Pahalgam</li>
           </ul>
           <a href="contact.html" class="btn btn-glow" style="width:100%; justify-content:center;">Book Production</a>
         </div>
+
+        <!-- Reel Production -->
         <div class="pricing-card">
+          <div class="pricing-badge" style="background:rgba(255,255,255,.08); color:var(--white);">High Retention</div>
           <div class="pricing-tier">Post-Production</div>
           <div class="pricing-name">High-End Reel Production</div>
-          <div class="pricing-desc">Premium editing and color grading for your existing footage or brand content.</div>
+          <div class="pricing-desc">Premium editing, sound engineering, and color grading for your brand footage.</div>
           <div class="pricing-price">₹4,200 <span>/ reel</span></div>
+          
+          <div class="delivery-spec-box">
+            <strong>Delivery Specifications</strong>
+            4K 9:16 Vertical Master · 48–72 Hour Turnaround · 2 Revision Rounds Included
+          </div>
+
           <div class="pricing-divider"></div>
           <ul class="pricing-features">
-            <li>Hollywood-Grade Color Science</li>
-            <li>Bespoke Sound Design &amp; Foley</li>
-            <li>High-Retention Pacing (Meta / TikTok / YouTube)</li>
+            <li>Hollywood-Grade Color Science &amp; Balance</li>
+            <li>Bespoke Sound Design, Sub-bass &amp; Foley</li>
+            <li>High-Retention Dynamic Pacing (Meta / Shorts / TikTok)</li>
             <li>Mastered 4K MP4 &amp; ProRes Delivery</li>
           </ul>
           <a href="contact.html" class="btn btn-glow" style="width:100%; justify-content:center;">Book Edit</a>
         </div>
       </div>
-
-      <!-- Social Management -->
-      <p class="pricing-section-title">Social Media &amp; Content Management</p>
-      <div class="pricing-grid">
-        <div class="pricing-card">
-          <div class="pricing-tier">Starter</div>
-          <div class="pricing-name">Starter Plan</div>
-          <div class="pricing-desc">Perfect for early-stage brands building a presence.</div>
-          <div class="pricing-price">₹12,000 <span>/ month</span></div>
-          <div class="pricing-divider"></div>
-          <ul class="pricing-features">
-            <li>4 Cinematic Posts &amp; 6 Reels / mo</li>
-            <li>Instagram Optimisation</li>
-            <li>Content Planning &amp; Calendar</li>
-            <li>1 Round of Revisions / deliverable</li>
-            <li>Monthly Performance Summary</li>
-          </ul>
-          <a href="contact.html" class="btn" style="width:100%; justify-content:center;">Get Started</a>
-        </div>
-        <div class="pricing-card featured">
-          <div class="pricing-badge">Most Popular</div>
-          <div class="pricing-tier">Growth</div>
-          <div class="pricing-name">Growth Plan</div>
-          <div class="pricing-desc">Full management for brands ready to scale and dominate their niche.</div>
-          <div class="pricing-price">₹24,000 <span>/ month</span></div>
-          <div class="pricing-divider"></div>
-          <ul class="pricing-features">
-            <li>8 Cinematic Posts &amp; 12 Reels / mo</li>
-            <li>Full Social Media Management</li>
-            <li>Captions, Scheduling &amp; Engagement</li>
-            <li>Content Strategy Planning</li>
-            <li>2 Rounds of Revisions / deliverable</li>
-            <li>Monthly Analytics Report</li>
-          </ul>
-          <a href="contact.html" class="btn btn-glow" style="width:100%; justify-content:center;">Get Started</a>
-        </div>
-        <div class="pricing-card">
-          <div class="pricing-tier">Premium</div>
-          <div class="pricing-name">Premium Plan</div>
-          <div class="pricing-desc">Total brand transformation for established businesses.</div>
-          <div class="pricing-price">₹40,000+ <span>/ month</span></div>
-          <div class="pricing-divider"></div>
-          <ul class="pricing-features">
-            <li>12 Cinematic Posts &amp; 20 Reels / mo</li>
-            <li>Full Brand Identity Integration</li>
-            <li>Custom Strategy + Trend Analysis</li>
-            <li>5 Revision Rounds</li>
-            <li>Priority Production &amp; Delivery</li>
-            <li>Monthly Strategy Call with Team</li>
-          </ul>
-          <a href="contact.html" class="btn" style="width:100%; justify-content:center;">Get Started</a>
-        </div>
-      </div>
     </div>
 
-    <!-- ── WEBSITE DEVELOPMENT ── -->
+    <!-- ── 2. SEO WEBSITES ── -->
     <div id="tab-web" class="tab-panel">
       <div style="text-align:center; margin-bottom:3rem; padding: 1.5rem; background:rgba(255,200,0,.04); border:1px solid rgba(255,200,0,.18); border-radius:var(--card-radius);">
-        <span class="eyebrow" style="margin-bottom:.5rem;">2026 Edition</span>
-        <h2 style="font-size:clamp(1.6rem,3.5vw,2.5rem); margin-bottom:.8rem;">Every Website.<br><span class="text-gold">AI Built In.</span></h2>
-        <p style="color:var(--text-secondary); max-width:520px; margin:0 auto; font-size:.9rem; line-height:1.7;">Starting today, every package ships with AI woven into the core — not as an upgrade, not as an add-on.</p>
-        <div style="display:flex; justify-content:center; gap:.8rem; flex-wrap:wrap; margin-top:1.5rem;">
-          <div style="background:rgba(0,0,0,.4); border:1px solid rgba(255,200,0,.2); border-radius:8px; padding:.5rem 1rem; text-align:center;">
-            <span style="font-size:.6rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); display:block;">AI Inside</span>
-            <span style="font-size:.85rem; font-weight:800;">Standard</span>
-          </div>
-          <div style="background:rgba(0,0,0,.4); border:1px solid rgba(255,200,0,.2); border-radius:8px; padding:.5rem 1rem; text-align:center;">
-            <span style="font-size:.6rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); display:block;">Extra Cost</span>
-            <span style="font-size:.85rem; font-weight:800;">Zero</span>
-          </div>
-        </div>
+        <span class="eyebrow" style="margin-bottom:.5rem;">Fast · Clean · Rankable</span>
+        <h2 style="font-size:clamp(1.6rem,3.5vw,2.5rem); margin-bottom:.8rem;">SEO Websites Built to Rank &amp;<br><span class="text-gold">Convert Direct Visitors.</span></h2>
+        <p style="color:var(--text-secondary); max-width:580px; margin:0 auto; font-size:.9rem; line-height:1.7;">Clean code, 95+ Google PageSpeed score guarantee, schema markup, and smart 24/7 lead capture built into every tier.</p>
       </div>
 
       <div class="pricing-grid">
         <!-- Starter Web -->
         <div class="pricing-card">
-          <div class="ai-badge">✦ AI Inside</div>
+          <div class="pricing-badge" style="background:rgba(255,255,255,.08); color:var(--white);">Fast Turnaround</div>
           <div class="pricing-tier">Starter</div>
           <div class="pricing-name">Starter Website</div>
-          <div class="pricing-desc">Freelancers, personal brands, and small businesses that need a fast, clean presence.</div>
+          <div class="pricing-desc">For boutique stays, local brands, and professionals needing a high-speed presence.</div>
           <div class="pricing-price">₹15,000 <span>/ $180</span></div>
-          <div style="font-size:.75rem; color:var(--text-muted); margin-bottom:1rem;">2–3 weeks delivery</div>
+          
+          <div class="delivery-spec-box">
+            <strong>Delivery Specifications</strong>
+            2–3 Weeks Delivery · 95+ PageSpeed · 2 Revision Rounds · 1 Month Support
+          </div>
+
           <div class="pricing-divider"></div>
           <ul class="pricing-features">
-            <li>Up to 5 pages</li>
-            <li>Responsive modern design</li>
-            <li>Contact form + basic SEO</li>
-            <li>1 month support · 2 revision rounds</li>
-            <li style="color:var(--gold);">◆ AI Smart Enquiry Bot</li>
-            <li style="color:var(--gold);">◆ AI-generated meta &amp; SEO tags</li>
+            <li>Up to 5 Custom Pages</li>
+            <li>Mobile-First Responsive Design</li>
+            <li>Local SEO Metadata &amp; Structured Schema</li>
+            <li>Contact Form &amp; WhatsApp Integration</li>
+            <li style="color:var(--gold);">✦ Smart 24/7 Lead Capture Assistant</li>
           </ul>
           <a href="contact.html" class="btn" style="width:100%; justify-content:center;">Get Started</a>
         </div>
 
         <!-- Medium Web -->
         <div class="pricing-card featured">
-          <div class="pricing-badge">Popular</div>
-          <div class="ai-badge">✦ AI Inside</div>
-          <div class="pricing-tier">Medium</div>
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-tier">Growth</div>
           <div class="pricing-name">Medium Website</div>
-          <div class="pricing-desc">Growing businesses that need a site working hard for them round the clock.</div>
+          <div class="pricing-desc">Growing resorts, hotels, and brands that need booking funnels working round the clock.</div>
           <div class="pricing-price">₹25,000 <span>/ $300</span></div>
-          <div style="font-size:.75rem; color:var(--text-muted); margin-bottom:1rem;">4–6 weeks delivery</div>
+          
+          <div class="delivery-spec-box">
+            <strong>Delivery Specifications</strong>
+            3–4 Weeks Delivery · 98+ PageSpeed · 3 Revision Rounds · 3 Months Support
+          </div>
+
           <div class="pricing-divider"></div>
           <ul class="pricing-features">
-            <li>Up to 12 pages</li>
-            <li>Custom UI/UX design</li>
-            <li>CMS + admin panel</li>
-            <li>Blog or portfolio · On-page SEO</li>
-            <li>3 months support · 3 revision rounds</li>
-            <li style="color:var(--gold);">◆ AI Chat Assistant (brand-trained)</li>
-            <li style="color:var(--gold);">◆ AI Smart Search</li>
-            <li style="color:var(--gold);">◆ AI Content Tools in CMS</li>
+            <li>Up to 12 Custom Pages</li>
+            <li>Bespoke Motion UI &amp; Brand Styling</li>
+            <li>CMS + Content Management Admin Panel</li>
+            <li>Full On-Page &amp; Technical SEO Optimization</li>
+            <li>Direct Booking / Reservation Form Integration</li>
+            <li style="color:var(--gold);">✦ Brand-Trained AI Chat &amp; Lead Qualification</li>
           </ul>
           <a href="contact.html" class="btn btn-glow" style="width:100%; justify-content:center;">Get Started</a>
         </div>
 
         <!-- Premium Web -->
         <div class="pricing-card">
-          <div class="ai-badge">✦ Full AI Suite</div>
-          <div class="pricing-tier">Premium</div>
-          <div class="pricing-name">Premium Website</div>
-          <div class="pricing-desc">Brands that want to dominate their category with serious engineering.</div>
+          <div class="pricing-badge" style="background:rgba(255,200,0,.15); color:var(--gold);">Enterprise</div>
+          <div class="pricing-tier">Full Scale</div>
+          <div class="pricing-name">Premium Website &amp; App</div>
+          <div class="pricing-desc">Hotels, e-commerce, and global brands requiring custom engineering and maximum speed.</div>
           <div class="pricing-price">₹49,000+ <span>/ $590+</span></div>
-          <div style="font-size:.75rem; color:var(--text-muted); margin-bottom:1rem;">8–14 weeks delivery</div>
+          
+          <div class="delivery-spec-box">
+            <strong>Delivery Specifications</strong>
+            6–8 Weeks Delivery · Custom Architecture · Unlimited Revisions (Dev) · 6 Months Support
+          </div>
+
           <div class="pricing-divider"></div>
           <ul class="pricing-features">
-            <li>Unlimited pages</li>
-            <li>Full-stack web app · Custom dashboard</li>
-            <li>API development · 2026 motion UI</li>
-            <li>E-commerce ready · 6 months support</li>
-            <li>Unlimited revisions (during dev)</li>
-            <li style="color:var(--gold);">◆ Full AI Suite — all features</li>
-            <li style="color:var(--gold);">◆ Personalisation Engine</li>
-            <li style="color:var(--gold);">◆ AI Analytics &amp; Insights</li>
+            <li>Unlimited Pages &amp; Dynamic Routes</li>
+            <li>Full-Stack Web App / Headless Architecture</li>
+            <li>E-Commerce / Payment Gateway &amp; Currency Switcher</li>
+            <li>Advanced SEO Strategy &amp; Schema Graph</li>
+            <li>Custom Client Portal &amp; Analytics Dashboard</li>
+            <li style="color:var(--gold);">✦ Full AI Intelligence Suite &amp; Intent Search</li>
           </ul>
           <a href="contact.html" class="btn" style="width:100%; justify-content:center;">Get Started</a>
-        </div>
-      </div>
-
-      <!-- AI Features -->
-      <div style="margin-top:3rem;">
-        <p class="pricing-section-title">AI Features — What's Inside</p>
-        <div class="ai-feature-grid">
-          <div class="ai-feature-card">
-            <strong>Smart Enquiry Bot</strong>
-            <span>Starter · Medium · Premium</span>
-            <p>Captures visitor intent 24/7. Converts window-shoppers into warm leads.</p>
-          </div>
-          <div class="ai-feature-card">
-            <strong>AI Chat Assistant</strong>
-            <span>Medium · Premium</span>
-            <p>Custom-trained on your brand. Books calls, qualifies leads, gets smarter over time.</p>
-          </div>
-          <div class="ai-feature-card">
-            <strong>AI Smart Search</strong>
-            <span>Medium · Premium</span>
-            <p>Semantic, context-aware search. Visitors find exactly what they need — by intent.</p>
-          </div>
-          <div class="ai-feature-card">
-            <strong>AI Content Tools</strong>
-            <span>Medium · Premium</span>
-            <p>Write, rewrite, and generate SEO copy directly inside your CMS dashboard.</p>
-          </div>
-          <div class="ai-feature-card">
-            <strong>Personalisation Engine</strong>
-            <span>Premium only</span>
-            <p>Your site adapts in real time to each visitor — surfacing the right offer at the right moment.</p>
-          </div>
-          <div class="ai-feature-card">
-            <strong>AI Analytics &amp; Insights</strong>
-            <span>Premium only</span>
-            <p>Flags drop-off patterns and recommends fixes without you reading a single report.</p>
-          </div>
         </div>
       </div>
 
@@ -482,6 +431,68 @@
         <div class="addon-row"><span>Multilingual support</span><span class="addon-price">+₹6,000 / $72</span></div>
         <div class="addon-row"><span>SEO audit + 3-month strategy</span><span class="addon-price">+₹5,000 / $60</span></div>
         <div class="addon-row"><span>Monthly maintenance retainer</span><span class="addon-price">₹3,500 / mo</span></div>
+      </div>
+    </div>
+
+    <!-- ── 3. MONTHLY RETAINERS ── -->
+    <div id="tab-retainers" class="tab-panel">
+      <div style="text-align:center; margin-bottom:2.5rem;">
+        <span class="eyebrow">Consistent Growth &amp; Content Engine</span>
+        <h2 style="font-size:clamp(1.6rem,3.5vw,2.4rem); margin-bottom:.6rem;">Monthly Management Retainers</h2>
+        <p style="color:var(--text-secondary); max-width:540px; margin:0 auto; font-size:.9rem;">Full-service creative direction, content shoots, editing, and algorithmic growth.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-name">Starter Retainer</div>
+          <div class="pricing-desc">Perfect for early-stage brands building a strong online footprint.</div>
+          <div class="pricing-price">₹12,000 <span>/ month</span></div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>4 Cinematic Posts &amp; 6 Reels / mo</li>
+            <li>Instagram Profile Optimisation</li>
+            <li>Content Planning &amp; Editorial Calendar</li>
+            <li>1 Round of Revisions / deliverable</li>
+            <li>Monthly Performance &amp; Metric Summary</li>
+          </ul>
+          <a href="contact.html" class="btn" style="width:100%; justify-content:center;">Get Started</a>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-tier">Growth</div>
+          <div class="pricing-name">Growth Retainer</div>
+          <div class="pricing-desc">Full management for brands ready to scale and dominate their niche.</div>
+          <div class="pricing-price">₹24,000 <span>/ month</span></div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>8 Cinematic Posts &amp; 12 Reels / mo</li>
+            <li>Full Social Media Management &amp; Captions</li>
+            <li>Community Engagement &amp; Active Scheduling</li>
+            <li>Content Strategy &amp; Trend Hijacking</li>
+            <li>2 Rounds of Revisions / deliverable</li>
+            <li>Comprehensive Monthly Analytics Report</li>
+          </ul>
+          <a href="contact.html" class="btn btn-glow" style="width:100%; justify-content:center;">Get Started</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-tier">Premium</div>
+          <div class="pricing-name">Dominance Retainer</div>
+          <div class="pricing-desc">Total brand transformation for established hotels and enterprises.</div>
+          <div class="pricing-price">₹40,000+ <span>/ month</span></div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>12 Cinematic Posts &amp; 20 Reels / mo</li>
+            <li>Full Brand Identity Integration &amp; Visual System</li>
+            <li>Custom High-Production Shoots Included</li>
+            <li>5 Revision Rounds</li>
+            <li>Priority Same-Week Turnaround</li>
+            <li>Bi-Weekly Strategy Calls with Creative Director</li>
+          </ul>
+          <a href="contact.html" class="btn" style="width:100%; justify-content:center;">Get Started</a>
+        </div>
       </div>
     </div>
 
@@ -600,6 +611,15 @@
       <p class="footer-copy">&copy; <span class="copyright-year">2026</span> Chinar Frames. Srinagar, Kashmir. &nbsp;·&nbsp; <span style="color:var(--gold);">Govt. of India MSME: UDYAM-JK-21-0104817</span></p>
     </div>
   </footer>
+
+  <!-- Floating Mobile Quick Action Bar -->
+  <div class="mobile-quick-bar" role="region" aria-label="Quick Actions">
+    <a href="contact.html" class="btn-quick-call">Book Strategy Call</a>
+    <a href="https://wa.me/917006604612?text=Hey!%20I%20would%20like%20to%20discuss%20a%20package%20with%20Chinar%20Frames." target="_blank" rel="noopener" class="btn-quick-wa" aria-label="WhatsApp">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.029 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.052 0C5.495 0 .16 5.333.158 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.332 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
 
   <script type="module" src="/src/main.ts"></script>
   <script>
