@@ -572,14 +572,26 @@ function initQuickQuoteModal() {
           const card = overlay.querySelector('.qq-card');
           if (card) {
             card.innerHTML = `
-              <button class="qq-close" onclick="document.getElementById('qq-overlay').classList.remove('open')">&times;</button>
-              <div style="text-align:center; padding:2rem 0;">
-                <div style="width:56px;height:56px;border-radius:50%;background:rgba(74,222,128,.15);border:2px solid #4ade80;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:1.6rem;color:#4ade80;">✓</div>
-                <h3 style="font-size:1.4rem;margin-bottom:.5rem;">Quote Request Sent!</h3>
+              <button class="qq-close" id="qq-close-success" aria-label="Close quick quote">&times;</button>
+              <div style="text-align:center; padding:1.5rem 0;">
+                <div style="width:52px;height:52px;border-radius:50%;background:rgba(74,222,128,.15);border:2px solid #4ade80;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:1.5rem;color:#4ade80;">✓</div>
+                <div class="qq-badge" style="margin-bottom:.8rem;">Estimate Request Received</div>
+                <h3 style="font-size:1.35rem;margin-bottom:.5rem;">We're on it!</h3>
                 <p style="color:var(--text-secondary);font-size:.88rem;line-height:1.6;margin-bottom:1.5rem;">We'll send your ballpark estimate via WhatsApp or email within 1 hour.</p>
-                <a href="https://wa.me/917006604612?text=Hey!%20I%20just%20submitted%20a%20quick%20quote%20request%20on%20your%20website." target="_blank" rel="noopener" class="calendar-btn">Chat on WhatsApp →</a>
+                <div style="display:flex;flex-direction:column;gap:.75rem;max-width:320px;margin:0 auto;">
+                  <a href="https://wa.me/917006604612?text=Hey!%20I%20just%20submitted%20a%2060-second%20quote%20request%20on%20your%20website.%20Can%20we%20connect%3F" target="_blank" rel="noopener" class="calendar-btn" style="width:100%;justify-content:center;">
+                    Chat Directly on WhatsApp →
+                  </a>
+                  <a href="https://calendly.com" target="_blank" rel="noopener" class="btn" style="width:100%;justify-content:center;font-size:.82rem;">
+                    Schedule Free Strategy Call ↗
+                  </a>
+                </div>
               </div>
             `;
+            const closeSuccessBtn = document.getElementById('qq-close-success');
+            if (closeSuccessBtn) {
+              closeSuccessBtn.addEventListener('click', closeModal);
+            }
           }
         } else {
           alert('Submission failed. Please try again.');
@@ -603,20 +615,53 @@ function initQuickQuoteModal() {
 function initPackagePrefill() {
   const params = new URLSearchParams(window.location.search);
   const packageParam = params.get('package');
+  const budgetParam = params.get('budget');
   const messageParam = params.get('message');
 
-  if (!packageParam) return;
+  if (!packageParam && !budgetParam && !messageParam) return;
 
   // Pre-select the service dropdown
-  const serviceSelect = document.getElementById('service') as HTMLSelectElement | null;
-  if (serviceSelect) {
-    const options = Array.from(serviceSelect.options);
-    const match = options.find(opt =>
-      opt.value.toLowerCase() === packageParam.toLowerCase() ||
-      opt.value.toLowerCase().includes(packageParam.toLowerCase())
-    );
-    if (match) {
-      serviceSelect.value = match.value;
+  if (packageParam) {
+    const serviceSelect = document.getElementById('service') as HTMLSelectElement | null;
+    if (serviceSelect) {
+      const options = Array.from(serviceSelect.options);
+      const match = options.find(opt =>
+        opt.value.toLowerCase() === packageParam.toLowerCase() ||
+        opt.value.toLowerCase().includes(packageParam.toLowerCase()) ||
+        packageParam.toLowerCase().includes(opt.value.toLowerCase())
+      );
+      if (match) {
+        serviceSelect.value = match.value;
+      }
+    }
+  }
+
+  // Pre-select budget dropdown
+  if (budgetParam) {
+    const budgetSelect = document.getElementById('budget') as HTMLSelectElement | null;
+    if (budgetSelect) {
+      const clean = (s: string) => s.replace(/[\s\u2013\u2014\-+/,$₹]/g, '').toLowerCase();
+      const budgetClean = clean(budgetParam);
+      const options = Array.from(budgetSelect.options);
+
+      let match = options.find(opt => opt.value.toLowerCase() === budgetParam.toLowerCase());
+      if (!match) {
+        match = options.find(opt => clean(opt.value) === budgetClean);
+      }
+      if (!match) {
+        // Fallback matching by budget range bracket
+        match = options.find(opt => {
+          const optClean = clean(opt.value);
+          if (budgetClean.includes('under') && optClean.includes('under')) return true;
+          if ((budgetClean.includes('35k') || budgetClean.includes('40k')) && optClean.includes('40k')) return true;
+          if (budgetClean.includes('80k+') && optClean.includes('80k+')) return true;
+          if (budgetClean.includes('15k') && optClean.includes('15k') && optClean.includes('40k')) return true;
+          return false;
+        });
+      }
+      if (match) {
+        budgetSelect.value = match.value;
+      }
     }
   }
 
@@ -632,46 +677,36 @@ function initPackagePrefill() {
   const notice = document.getElementById('prefill-notice');
   const noticeText = document.getElementById('prefill-text');
   if (notice && noticeText) {
-    noticeText.textContent = `Package pre-selected: ${packageParam.replace(/\+/g, ' ')}`;
+    const parts: string[] = [];
+    if (packageParam) parts.push(packageParam.replace(/\+/g, ' '));
+    if (budgetParam) parts.push(budgetParam.replace(/\+/g, ' '));
+    noticeText.textContent = `Pre-selected: ${parts.join(' · ')}`;
     notice.style.display = 'block';
   }
 }
 
 // ─── Floating WhatsApp & Client Portal Footer Link ───
 function initFloatingWidgets() {
+  // If an element with .wa-float or #wa-widget already exists on the page, don't duplicate it
+  if (document.querySelector('.wa-float, #wa-widget')) return;
+
+  // Don't show on admin pages
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  if (currentPage === 'contact.html' && !document.getElementById('wa-widget')) {
-    const wa = document.createElement('a');
-    wa.id = 'wa-widget';
-    wa.href = 'https://wa.me/917006604612?text=Hey!%20I%20would%20like%20to%20discuss%20a%20project%20with%20Chinar%20Frames.';
-    wa.target = '_blank';
-    wa.rel = 'noopener';
-    wa.setAttribute('aria-label', 'Chat on WhatsApp');
-    wa.innerHTML = `
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.029 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.052 0C5.495 0 .16 5.333.158 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.332 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-      </svg>
-    `;
-    wa.style.cssText = `
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #25D366;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
-      z-index: 9999;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    `;
-    wa.addEventListener('mouseenter', () => wa.style.transform = 'scale(1.08)');
-    wa.addEventListener('mouseleave', () => wa.style.transform = 'scale(1)');
-    document.body.appendChild(wa);
-  }
+  if (currentPage.includes('admin')) return;
+
+  const wa = document.createElement('a');
+  wa.id = 'wa-widget';
+  wa.className = 'wa-float';
+  wa.href = 'https://wa.me/917006604612?text=Hey!%20I%20would%20like%20to%20discuss%20a%20project%20with%20Chinar%20Frames.';
+  wa.target = '_blank';
+  wa.rel = 'noopener';
+  wa.setAttribute('aria-label', 'Chat on WhatsApp');
+  wa.innerHTML = `
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.029 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.052 0C5.495 0 .16 5.333.158 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.332 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  `;
+  document.body.appendChild(wa);
 }
 
 // ─── Scroll Reveal Animations ───
