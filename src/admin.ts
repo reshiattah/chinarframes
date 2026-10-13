@@ -25,9 +25,12 @@ interface Booking {
     id: string;
     name: string;
     email: string;
-    brand: string;
+    brand?: string;
     service: string;
     budget: string;
+    location?: string;
+    contact?: string;
+    source?: string;
     message: string;
     status: 'pending' | 'accepted' | 'rejected';
     timestamp: string;
@@ -893,6 +896,54 @@ function renderOrders() {
     }
 };
 
+function exportOrdersToCSV() {
+    if (!orders.length) {
+        toast("No orders available to export", true);
+        return;
+    }
+
+    const filter = ($('#order-status-filter') as HTMLSelectElement)?.value || 'all';
+    const dataToExport = orders.filter(o => filter === 'all' || o.status === filter);
+
+    if (!dataToExport.length) {
+        toast(`No orders found with status "${filter}"`, true);
+        return;
+    }
+
+    const headers = ["Date", "Order ID", "Customer Email", "UPI UTR", "Amount (INR)", "Status", "Purchased Items"];
+    const rows = dataToExport.map(o => {
+        let dateStr = o.timestamp || '';
+        try { dateStr = new Date(o.timestamp).toLocaleString('en-IN'); } catch { }
+        const items = (o.items || []).map(i => `${i.name || i.id || 'Product'} (x${i.quantity || 1})`).join('; ');
+        return [
+            dateStr,
+            o.id || '',
+            o.email || '',
+            o.utr || '',
+            o.amount || 0,
+            o.status || 'pending',
+            items
+        ];
+    });
+
+    const csvContent = [
+        headers.map(h => `"${h}"`).join(","),
+        ...rows.map(row => row.map(val => `"${String(val).replace(/"/g, '""')}"`).join(","))
+    ].join("\r\n");
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const today = new Date().toISOString().slice(0, 10);
+    link.setAttribute("href", url);
+    link.setAttribute("download", `chinar-frames-orders-${filter}-${today}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    toast(`Exported ${dataToExport.length} orders to CSV`);
+}
+
 function initOrders() {
     $('#order-status-filter')?.addEventListener('change', () => {
         renderOrders();
@@ -900,6 +951,10 @@ function initOrders() {
 
     $('#refresh-orders-btn')?.addEventListener('click', () => {
         fetchOrders();
+    });
+
+    $('#export-orders-btn')?.addEventListener('click', () => {
+        exportOrdersToCSV();
     });
 }
 
@@ -982,8 +1037,10 @@ function renderBookings() {
         if (b.status === 'accepted') statusClass = 'badge-active';
         else if (b.status === 'pending') statusClass = 'badge-category';
 
-        const customBrief = encodeURIComponent(`Hi ${b.name}, John here from Chinar Frames. We received your strategy inquiry for the ${b.service} package. We reviewed your creative brief and brand ${b.brand} and love the direction! Let's lock in our 20-min strategy call.`);
-        const waLink = `https://wa.me/917006604612?text=${customBrief}`;
+        const customBrief = encodeURIComponent(`Hi ${b.name || 'there'}, John here from Chinar Frames. We received your project inquiry for ${b.service}. We reviewed your brief and would love to connect for a quick strategy call!`);
+        const cleanPhone = (b.contact || '').replace(/[^0-9]/g, '');
+        const waTarget = cleanPhone.length >= 10 ? cleanPhone : '917006604612';
+        const waLink = `https://wa.me/${waTarget}?text=${customBrief}`;
 
         const showAccept = b.status !== 'accepted';
         const showReject = b.status !== 'rejected';
@@ -993,7 +1050,8 @@ function renderBookings() {
                 <div class="order-card-header">
                     <div class="order-date-id">
                         <span class="order-date">${dateStr}</span>
-                        <span class="order-id-label" style="color: #3498db;">BOOKING ID: ${b.id}</span>
+                        <span class="order-id-label" style="color: #3498db;">LEAD ID: ${b.id}</span>
+                        ${b.source ? `<span style="font-size:0.72rem; padding:0.15rem 0.6rem; border-radius:12px; background:rgba(212,175,55,0.15); color:var(--gold); font-weight:600; margin-left:0.4rem;">${b.source}</span>` : ''}
                     </div>
                     <span class="item-badge ${statusClass}">${b.status}</span>
                 </div>
@@ -1008,13 +1066,26 @@ function renderBookings() {
                             <span class="order-info-value">${b.email || 'N/A'}</span>
                             ${b.email ? `<button class="copy-inline-btn" onclick="navigator.clipboard.writeText('${b.email}'); alert('Email Copied!')"><span class="material-symbols-rounded" style="font-size:0.9rem">content_copy</span> copy</button>` : ''}
                         </div>
+                        ${b.contact ? `
+                        <div class="order-info-row">
+                            <span class="order-info-label">Phone / WhatsApp</span>
+                            <span class="order-info-value" style="font-weight:700; color:#4ade80;">${b.contact}</span>
+                            <button class="copy-inline-btn" onclick="navigator.clipboard.writeText('${b.contact}'); alert('Contact Copied!')"><span class="material-symbols-rounded" style="font-size:0.9rem">content_copy</span> copy</button>
+                        </div>
+                        ` : ''}
+                        ${b.location ? `
+                        <div class="order-info-row">
+                            <span class="order-info-label">Location</span>
+                            <span class="order-info-value">${b.location}</span>
+                        </div>
+                        ` : ''}
                         <div class="order-info-row">
                             <span class="order-info-label">Brand / IG</span>
                             <span class="order-info-value" style="font-weight:700; color:var(--gold);">${b.brand || 'N/A'}</span>
                             ${b.brand ? `<button class="copy-inline-btn" onclick="navigator.clipboard.writeText('${b.brand}'); alert('Brand Handle Copied!')"><span class="material-symbols-rounded" style="font-size:0.9rem">content_copy</span> copy</button>` : ''}
                         </div>
                         <div style="margin-top:0.4rem">
-                            <span class="order-info-label" style="display:block; margin-bottom:0.2rem">Creative Brief</span>
+                            <span class="order-info-label" style="display:block; margin-bottom:0.2rem">Creative Brief / Requirements</span>
                             <div class="order-items-box" style="color:#ccc; font-size:0.85rem; line-height:1.4;">
                                 ${b.message || 'No requirements provided.'}
                             </div>
@@ -1022,7 +1093,7 @@ function renderBookings() {
                     </div>
                     <div class="order-actions-col">
                         <div class="order-amount-display" style="color: #3498db;">${b.budget || 'Custom'}</div>
-                        <span style="font-size:0.75rem; color:var(--muted); margin-bottom:0.5rem; display:block;">Selected Service: <strong>${b.service}</strong></span>
+                        <span style="font-size:0.75rem; color:var(--muted); margin-bottom:0.5rem; display:block;">Service: <strong>${b.service}</strong></span>
                         <div class="order-card-buttons">
                             ${showAccept ? `<button class="btn-admin-primary" onclick="window._adminUpdateBookingStatus('${b.id}', 'accepted')" style="background:var(--green); color:#000;">Accept</button>` : ''}
                             ${showReject ? `<button class="btn-admin-secondary" onclick="window._adminUpdateBookingStatus('${b.id}', 'rejected')" style="color:var(--red); border-color:rgba(231,76,60,0.3); background:var(--red-dim);">Reject</button>` : ''}
@@ -1064,6 +1135,60 @@ function renderBookings() {
     }
 };
 
+function exportBookingsToCSV() {
+    if (!bookings.length) {
+        toast("No bookings/leads available to export", true);
+        return;
+    }
+
+    const filter = ($('#booking-status-filter') as HTMLSelectElement)?.value || 'all';
+    const dataToExport = bookings.filter(b => filter === 'all' || b.status === filter);
+
+    if (!dataToExport.length) {
+        toast(`No leads found matching filter "${filter}"`, true);
+        return;
+    }
+
+    const headers = ["Date", "Lead ID", "Name", "Email", "Phone / Contact", "Location", "Brand / IG", "Service", "Budget", "Source", "Status", "Message / Brief"];
+    
+    const rows = dataToExport.map(b => {
+        let dateStr = b.timestamp || '';
+        try { dateStr = new Date(b.timestamp).toLocaleString('en-IN'); } catch { }
+
+        return [
+            dateStr,
+            b.id || '',
+            b.name || '',
+            b.email || '',
+            b.contact || '',
+            b.location || '',
+            b.brand || '',
+            b.service || '',
+            b.budget || '',
+            b.source || 'Website',
+            b.status || 'pending',
+            (b.message || '').replace(/"/g, '""').replace(/[\r\n]+/g, ' ')
+        ];
+    });
+
+    const csvContent = [
+        headers.map(h => `"${h}"`).join(","),
+        ...rows.map(row => row.map(val => `"${String(val).replace(/"/g, '""')}"`).join(","))
+    ].join("\r\n");
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const today = new Date().toISOString().slice(0, 10);
+    link.setAttribute("href", url);
+    link.setAttribute("download", `chinar-frames-leads-${filter}-${today}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    toast(`Exported ${dataToExport.length} leads to CSV`);
+}
+
 function initBookings() {
     $('#booking-status-filter')?.addEventListener('change', () => {
         renderBookings();
@@ -1071,6 +1196,10 @@ function initBookings() {
 
     $('#refresh-bookings-btn')?.addEventListener('click', () => {
         fetchBookings();
+    });
+
+    $('#export-bookings-btn')?.addEventListener('click', () => {
+        exportBookingsToCSV();
     });
 }
 

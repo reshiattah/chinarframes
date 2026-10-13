@@ -447,6 +447,25 @@ export function openServiceBookingModal(packageName: string, price: number) {
         body: w3fData
       });
 
+      // Dual-sync: Record booking to Firestore database for Admin Panel
+      try {
+        const { db } = await import('./firebase');
+        const { collection, addDoc } = await import('firebase/firestore');
+        await addDoc(collection(db, 'service_bookings'), {
+          name,
+          email,
+          brand,
+          service: packageName,
+          budget: `₹${price.toLocaleString('en-IN')}`,
+          message,
+          source: 'Service Booking Modal',
+          status: 'pending',
+          timestamp: new Date().toISOString()
+        });
+      } catch (fbErr) {
+        console.warn('Firestore service booking sync skipped:', fbErr);
+      }
+
       close();
       openUPIModal(price, `Retainer: ${packageName}`);
     } catch {
@@ -485,6 +504,25 @@ function initContactForm() {
         headers: { 'Accept': 'application/json' },
         body: formData
       });
+
+      // Dual-sync: Record lead to Firestore database for Admin Panel
+      try {
+        const { db } = await import('./firebase');
+        const { collection, addDoc } = await import('firebase/firestore');
+        await addDoc(collection(db, 'service_bookings'), {
+          name: (formData.get('name') as string) || '',
+          email: (formData.get('email') as string) || '',
+          service: (formData.get('service') as string) || '',
+          budget: (formData.get('budget') as string) || '',
+          location: (formData.get('location') as string) || '',
+          message: (formData.get('message') as string) || '',
+          source: 'Website Contact Form',
+          status: 'pending',
+          timestamp: new Date().toISOString()
+        });
+      } catch (fbErr) {
+        console.warn('Firestore contact lead sync skipped:', fbErr);
+      }
 
       const data = await response.json();
       if (response.ok && data.success) {
@@ -565,6 +603,28 @@ function initQuickQuoteModal() {
           headers: { 'Accept': 'application/json' },
           body: formData
         });
+
+        // Dual-sync: Record quick quote lead to Firestore database for Admin Panel
+        try {
+          const { db } = await import('./firebase');
+          const { collection, addDoc } = await import('firebase/firestore');
+          const contactVal = (formData.get('contact') as string) || '';
+          const isEmail = contactVal.includes('@');
+          await addDoc(collection(db, 'service_bookings'), {
+            name: isEmail ? contactVal.split('@')[0] : 'Quick Quote Lead',
+            email: isEmail ? contactVal : '',
+            contact: contactVal,
+            service: (formData.get('project_type') as string) || 'Quick Quote',
+            budget: (formData.get('budget_range') as string) || '',
+            location: (formData.get('location') as string) || '',
+            message: `60-Second Quick Quote Request. Preferred contact: ${contactVal}`,
+            source: '60s Quick Quote Modal',
+            status: 'pending',
+            timestamp: new Date().toISOString()
+          });
+        } catch (fbErr) {
+          console.warn('Firestore quick quote sync skipped:', fbErr);
+        }
 
         const data = await response.json();
         if (response.ok && data.success) {

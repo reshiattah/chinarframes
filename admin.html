@@ -418,13 +418,17 @@
                 <section id="sec-orders" class="admin-section">
                     <div class="section-header">
                         <h2>Customer Orders</h2>
-                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
                             <select id="order-status-filter" style="padding: 0.6rem 1rem; border-radius: var(--radius-sm); background: var(--admin-surface-2); border: 1px solid var(--admin-border); color: #fff; font-family: var(--font); font-size: 0.85rem; cursor: pointer; outline: none;">
                                 <option value="all">All Statuses</option>
                                 <option value="pending">Pending</option>
                                 <option value="completed">Completed</option>
                                 <option value="rejected">Rejected</option>
                             </select>
+                            <button class="btn-admin-secondary" id="export-orders-btn" style="padding: 0.6rem 1rem; display: inline-flex; align-items: center; gap: 0.4rem; height: 38px; background: rgba(74, 222, 128, 0.12); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.35);">
+                                <span class="material-symbols-rounded" style="font-size: 1.1rem;">download</span>
+                                Export Orders (CSV)
+                            </button>
                             <button class="btn-admin-secondary" id="refresh-orders-btn" style="padding: 0.6rem 1rem; display: inline-flex; align-items: center; gap: 0.3rem; height: 38px;">
                                 <span class="material-symbols-rounded" style="font-size: 1.1rem;">refresh</span>
                                 Refresh
@@ -441,13 +445,17 @@
                 <section id="sec-bookings" class="admin-section">
                     <div class="section-header">
                         <h2>Service Bookings</h2>
-                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
                             <select id="booking-status-filter" style="padding: 0.6rem 1rem; border-radius: var(--radius-sm); background: var(--admin-surface-2); border: 1px solid var(--admin-border); color: #fff; font-family: var(--font); font-size: 0.85rem; cursor: pointer; outline: none;">
                                 <option value="all">All Statuses</option>
                                 <option value="pending">Pending</option>
                                 <option value="accepted">Accepted</option>
                                 <option value="rejected">Rejected</option>
                             </select>
+                            <button class="btn-admin-secondary" id="export-bookings-btn" style="padding: 0.6rem 1rem; display: inline-flex; align-items: center; gap: 0.4rem; height: 38px; background: rgba(74, 222, 128, 0.12); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.35);">
+                                <span class="material-symbols-rounded" style="font-size: 1.1rem;">download</span>
+                                Export Leads (CSV)
+                            </button>
                             <button class="btn-admin-secondary" id="refresh-bookings-btn" style="padding: 0.6rem 1rem; display: inline-flex; align-items: center; gap: 0.3rem; height: 38px;">
                                 <span class="material-symbols-rounded" style="font-size: 1.1rem;">refresh</span>
                                 Refresh
