@@ -1,13 +1,11 @@
 import './style.css';
 import './modal.css';
 
-// ─── Deferred Third-Party Tracking ───
+// ─── Optional Analytics ───
 setTimeout(async () => {
   try {
-    const { inject } = await import('@vercel/analytics');
-    const { injectSpeedInsights } = await import('@vercel/speed-insights');
-    inject();
-    injectSpeedInsights();
+    const analytics = await import('@vercel/analytics').catch(() => null);
+    if (analytics && analytics.inject) analytics.inject();
   } catch {
     // Non-critical
   }
