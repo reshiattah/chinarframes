@@ -1171,3 +1171,482 @@ footer {
 /* ─── Section-Dark ─── */
 .section-dark { background: var(--surface-2); }
 .section-dark-mid { background: var(--surface); }
+
+/* ─── Floating WhatsApp Widget (Desktop + All Pages) ─── */
+.wa-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 900;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+  cursor: pointer;
+  transition: transform .25s var(--ease-out), box-shadow .25s;
+  text-decoration: none;
+}
+.wa-float:hover {
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 8px 32px rgba(37, 211, 102, 0.6);
+}
+.wa-float svg { color: #fff; }
+@media (max-width: 768px) {
+  .wa-float { bottom: 5.5rem; right: 1.2rem; width: 48px; height: 48px; }
+}
+
+/* ─── Quick Quote Modal ─── */
+.qq-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s var(--ease-out), visibility .3s;
+}
+.qq-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+.qq-card {
+  background: rgba(12, 12, 12, 0.96);
+  border: 1px solid var(--border-gold);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  padding: 2.5rem;
+  position: relative;
+  transform: translateY(20px) scale(0.97);
+  transition: transform .35s var(--ease-cinematic);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 200, 0, 0.08);
+}
+.qq-overlay.open .qq-card {
+  transform: translateY(0) scale(1);
+}
+.qq-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.2rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color .2s;
+  line-height: 1;
+}
+.qq-close:hover { color: var(--gold); }
+.qq-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(255, 200, 0, 0.08);
+  border: 1px solid rgba(255, 200, 0, 0.2);
+  border-radius: 4px;
+  padding: .25rem .65rem;
+  margin-bottom: 1rem;
+}
+.qq-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  margin-bottom: .4rem;
+}
+.qq-sub {
+  font-size: .88rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.8rem;
+  line-height: 1.5;
+}
+.qq-form-group {
+  margin-bottom: 1.1rem;
+}
+.qq-form-group label {
+  display: block;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: .4rem;
+}
+.qq-form-group select,
+.qq-form-group input {
+  width: 100%;
+  padding: .85rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: .88rem;
+  outline: none;
+  transition: border-color .25s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.qq-form-group select option { background: #111; color: #fff; }
+.qq-form-group select:focus,
+.qq-form-group input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.08);
+}
+
+/* ─── Post-Submit Success Panel ─── */
+.submit-success {
+  text-align: center;
+  padding: 2rem 0;
+  animation: fadeUp .5s var(--ease-out) both;
+}
+.submit-success .success-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(74, 222, 128, 0.15);
+  border: 2px solid #4ade80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+  font-size: 1.6rem;
+  color: #4ade80;
+}
+.submit-success h3 {
+  font-size: 1.4rem;
+  margin-bottom: .5rem;
+}
+.submit-success p {
+  color: var(--text-secondary);
+  font-size: .88rem;
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+.submit-success .next-steps {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.2rem;
+  margin: 1.2rem 0;
+  text-align: left;
+}
+.submit-success .next-steps h4 {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .8rem;
+}
+.submit-success .next-steps li {
+  font-size: .82rem;
+  color: var(--text-secondary);
+  padding: .3rem 0;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.submit-success .next-steps li::before {
+  content: '→';
+  color: var(--gold);
+  font-weight: 700;
+}
+.calendar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .85rem 2rem;
+  background: var(--gold);
+  color: #000;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: .82rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .3s var(--ease-out);
+  box-shadow: 0 0 25px var(--gold-glow);
+}
+.calendar-btn:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.25);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Seasonal Urgency Banner ─── */
+.seasonal-banner {
+  background: linear-gradient(135deg, rgba(255, 200, 0, 0.06) 0%, rgba(255, 200, 0, 0.02) 100%);
+  border: 1px solid rgba(255, 200, 0, 0.2);
+  border-radius: var(--card-radius);
+  padding: 1.2rem 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem auto;
+  max-width: var(--max-w);
+  animation: subtlePulse 4s ease-in-out infinite;
+}
+.seasonal-banner .seasonal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  flex-shrink: 0;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+.seasonal-banner .seasonal-text {
+  font-size: .82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.seasonal-banner .seasonal-text strong {
+  color: var(--gold);
+}
+@keyframes subtlePulse {
+  0%, 100% { border-color: rgba(255, 200, 0, 0.2); }
+  50%      { border-color: rgba(255, 200, 0, 0.4); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .6; transform: scale(1.3); }
+}
+@media (max-width: 640px) {
+  .seasonal-banner { margin: 1.5rem 1.2rem; padding: 1rem 1.2rem; }
+}
+
+/* ─── Recent Results Showcase ─── */
+.results-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+.result-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 1.5rem;
+  transition: border-color .3s, box-shadow .3s;
+}
+.result-card:hover {
+  border-color: var(--border-gold);
+  box-shadow: 0 0 25px rgba(255, 200, 0, 0.05);
+}
+.result-card .result-tag {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .5rem;
+  display: block;
+}
+.result-card .result-metric {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  margin-bottom: .3rem;
+}
+.result-card .result-desc {
+  font-size: .8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: .8rem;
+}
+.result-card .result-client {
+  font-size: .72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ─── Insights / Blog Teaser ─── */
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+.insight-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 1.8rem;
+  transition: border-color .3s, transform .3s;
+  text-decoration: none;
+  display: block;
+}
+.insight-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-3px);
+}
+.insight-card .insight-tag {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .6rem;
+  display: block;
+}
+.insight-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: .5rem;
+  color: var(--white);
+}
+.insight-card p {
+  font-size: .82rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: .8rem;
+}
+.insight-card .read-more {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ─── Logistics Advantage Highlights ─── */
+.logistics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.logistics-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .8rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-sm);
+}
+.logistics-item .logistics-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: rgba(255, 200, 0, 0.08);
+  border: 1px solid rgba(255, 200, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 1rem;
+}
+.logistics-item h5 {
+  font-size: .82rem;
+  font-weight: 700;
+  margin-bottom: .15rem;
+  color: var(--white);
+}
+.logistics-item p {
+  font-size: .74rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ─── Test Reel Low-Commitment CTA ─── */
+.test-reel-banner {
+  background: linear-gradient(135deg, rgba(255, 200, 0, 0.04), rgba(255, 200, 0, 0.01));
+  border: 1px solid rgba(255, 200, 0, 0.22);
+  border-radius: var(--card-radius);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 2.5rem;
+}
+.test-reel-banner .test-reel-text h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: .3rem;
+}
+.test-reel-banner .test-reel-text p {
+  font-size: .82rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.test-reel-banner .test-reel-price {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* ─── Quick Quote Trigger (Hero) ─── */
+.qq-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .85rem 2rem;
+  border: 1px solid rgba(255, 200, 0, 0.3);
+  color: var(--gold);
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  border-radius: var(--radius-pill);
+  transition: all .4s var(--ease-cinematic);
+  cursor: pointer;
+  background: rgba(255, 200, 0, 0.06);
+  white-space: nowrap;
+}
+.qq-trigger-btn:hover {
+  background: rgba(255, 200, 0, 0.12);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(255, 200, 0, 0.15);
+}
+
+/* ─── Free Audit Offer ─── */
+.audit-offer {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .8rem 1.2rem;
+  background: rgba(74, 222, 128, 0.04);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: var(--radius-sm);
+  margin-top: 1rem;
+  font-size: .8rem;
+  color: var(--text-secondary);
+}
+.audit-offer strong {
+  color: #4ade80;
+}

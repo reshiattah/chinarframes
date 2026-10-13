@@ -462,11 +462,13 @@ function initContactForm() {
   const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
   if (!contactForm) return;
 
+  const formContainer = document.getElementById('form-container');
+  const successPanel = document.getElementById('success-panel');
+
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const btn = contactForm.querySelector('button[type="submit"]') as HTMLButtonElement | null;
-    const status = document.getElementById('form-status');
     const originalText = btn ? btn.innerText : 'Submit Application';
 
     if (btn) {
@@ -486,32 +488,153 @@ function initContactForm() {
 
       const data = await response.json();
       if (response.ok && data.success) {
-        if (status) {
-          status.textContent = 'Thank you! Your message has been sent. We reply within one business day.';
-          status.style.display = 'block';
-          status.style.color = 'var(--gold)';
+        // Hide the form card, show the success panel
+        if (formContainer) formContainer.style.display = 'none';
+        if (successPanel) {
+          successPanel.style.display = 'block';
+          successPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
         contactForm.reset();
       } else {
-        if (status) {
-          status.textContent = 'Submission failed: ' + (data.message || 'Please try again.');
-          status.style.display = 'block';
-          status.style.color = '#ff4444';
+        alert('Submission failed: ' + (data.message || 'Please try again.'));
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = originalText;
         }
       }
     } catch {
-      if (status) {
-        status.textContent = 'Network error. Please try again.';
-        status.style.display = 'block';
-        status.style.color = '#ff4444';
-      }
-    } finally {
+      alert('Network error. Please check your connection and try again.');
       if (btn) {
         btn.disabled = false;
         btn.innerText = originalText;
       }
     }
   });
+}
+
+// ─── Quick Quote Modal (index.html) ───
+function initQuickQuoteModal() {
+  const overlay = document.getElementById('qq-overlay');
+  const closeBtn = document.getElementById('qq-close');
+  const form = document.getElementById('quick-quote-form') as HTMLFormElement | null;
+  if (!overlay) return;
+
+  const openModal = () => overlay.classList.add('open');
+  const closeModal = () => overlay.classList.remove('open');
+
+  // Close button
+  closeBtn?.addEventListener('click', closeModal);
+
+  // Close on backdrop click
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeModal();
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+  });
+
+  // Allow any trigger button on the page to open the modal
+  document.querySelectorAll('.qq-trigger-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal();
+    });
+  });
+
+  // Form submission via Web3Forms
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('qq-submit') as HTMLButtonElement | null;
+      const originalText = submitBtn ? submitBtn.innerText : 'Get My Estimate →';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerText = 'Sending...';
+      }
+
+      try {
+        const formData = new FormData(form);
+        // Check honeypot
+        if (formData.get('website')) return;
+
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: formData
+        });
+
+        const data = await response.json();
+        if (response.ok && data.success) {
+          // Replace form content with success message
+          const card = overlay.querySelector('.qq-card');
+          if (card) {
+            card.innerHTML = `
+              <button class="qq-close" onclick="document.getElementById('qq-overlay').classList.remove('open')">&times;</button>
+              <div style="text-align:center; padding:2rem 0;">
+                <div style="width:56px;height:56px;border-radius:50%;background:rgba(74,222,128,.15);border:2px solid #4ade80;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:1.6rem;color:#4ade80;">✓</div>
+                <h3 style="font-size:1.4rem;margin-bottom:.5rem;">Quote Request Sent!</h3>
+                <p style="color:var(--text-secondary);font-size:.88rem;line-height:1.6;margin-bottom:1.5rem;">We'll send your ballpark estimate via WhatsApp or email within 1 hour.</p>
+                <a href="https://wa.me/917006604612?text=Hey!%20I%20just%20submitted%20a%20quick%20quote%20request%20on%20your%20website." target="_blank" rel="noopener" class="calendar-btn">Chat on WhatsApp →</a>
+              </div>
+            `;
+          }
+        } else {
+          alert('Submission failed. Please try again.');
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerText = originalText;
+          }
+        }
+      } catch {
+        alert('Network error. Please try again.');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerText = originalText;
+        }
+      }
+    });
+  }
+}
+
+// ─── Package Prefill from Pricing Page ───
+function initPackagePrefill() {
+  const params = new URLSearchParams(window.location.search);
+  const packageParam = params.get('package');
+  const messageParam = params.get('message');
+
+  if (!packageParam) return;
+
+  // Pre-select the service dropdown
+  const serviceSelect = document.getElementById('service') as HTMLSelectElement | null;
+  if (serviceSelect) {
+    const options = Array.from(serviceSelect.options);
+    const match = options.find(opt =>
+      opt.value.toLowerCase() === packageParam.toLowerCase() ||
+      opt.value.toLowerCase().includes(packageParam.toLowerCase())
+    );
+    if (match) {
+      serviceSelect.value = match.value;
+    }
+  }
+
+  // Pre-fill message field if provided (e.g. test reel request)
+  if (messageParam) {
+    const messageField = document.getElementById('message') as HTMLTextAreaElement | null;
+    if (messageField) {
+      messageField.value = messageParam;
+    }
+  }
+
+  // Show the prefill notice banner
+  const notice = document.getElementById('prefill-notice');
+  const noticeText = document.getElementById('prefill-text');
+  if (notice && noticeText) {
+    noticeText.textContent = `Package pre-selected: ${packageParam.replace(/\+/g, ' ')}`;
+    notice.style.display = 'block';
+  }
 }
 
 // ─── Floating WhatsApp & Client Portal Footer Link ───
@@ -586,6 +709,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initBeforeAfterSlider();
   initPortfolioFilters();
   initContactForm();
+  initQuickQuoteModal();
+  initPackagePrefill();
   initFloatingWidgets();
   initScrollReveals();
 

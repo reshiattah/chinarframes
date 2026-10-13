@@ -113,6 +113,10 @@
 
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; margin-top:2.2rem; position:relative; z-index:200;">
         <a href="contact.html" class="btn btn-glow">Book Strategy Call</a>
+        <button class="qq-trigger-btn" id="open-quick-quote" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Get a Quote in 60s
+        </button>
         <a href="#showreel" class="btn" onclick="document.getElementById('showreel').scrollIntoView({behavior:'smooth'}); return false;">
           Watch Showreel
           <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -120,6 +124,15 @@
       </div>
     </div>
   </section>
+
+  <!-- ════════════ SEASONAL AVAILABILITY ════════════ -->
+  <div class="seasonal-banner" style="padding-left:clamp(1.2rem,5vw,2.5rem); padding-right:clamp(1.2rem,5vw,2.5rem);">
+    <span class="seasonal-dot"></span>
+    <span class="seasonal-text">
+      <strong>Autumn Chinar Season 2026</strong> — Peak cinematic light from September through November. Limited slots available for on-location hotel &amp; resort shoots.
+      <a href="contact.html" style="color:var(--gold); text-decoration:underline; font-weight:600; margin-left:.4rem;">Reserve early →</a>
+    </span>
+  </div>
 
   <!-- ════════════ TRUSTED BY ════════════ -->
   <section style="padding:2rem 0 2rem;" aria-label="Trusted Brands">
@@ -136,6 +149,39 @@
           <a href="portfolio.html?filter=cinematic" class="brand-name" title="View Tourism Work">WANGNOO</a>
           <a href="portfolio.html?filter=digital" class="brand-name" title="View Stays Work">WULAR STAYS</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ RECENT RESULTS ════════════ -->
+  <section style="padding:2rem 0 4rem; border-top:1px solid var(--border);" aria-label="Recent Results">
+    <div class="container fade-in-up">
+      <div style="text-align:center; margin-bottom:2rem;">
+        <span class="eyebrow">Latest Impact</span>
+        <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Results That Speak</h2>
+      </div>
+      <div class="results-strip">
+        <div class="result-card">
+          <span class="result-tag">Hospitality · Cinematic</span>
+          <div class="result-metric">+45% Direct Bookings</div>
+          <p class="result-desc">Full property video tour eliminated OTA reliance for a luxury Srinagar resort. 3× ROI within the first quarter.</p>
+          <span class="result-client">Taj Vivanta Kashmir</span>
+        </div>
+        <div class="result-card">
+          <span class="result-tag">Fashion · Viral Reel</span>
+          <div class="result-metric">1.2M+ Organic Views</div>
+          <p class="result-desc">Downtown Srinagar streetwear edit with 92% retention. Zero paid spend — pure organic virality.</p>
+          <span class="result-client">Nike · Streetwear Campaign</span>
+        </div>
+        <div class="result-card">
+          <span class="result-tag">E-Commerce · Web</span>
+          <div class="result-metric">+180% Sales Lift</div>
+          <p class="result-desc">Multi-currency Shopify storefront with sub-second loads. International revenue surpassed local retail.</p>
+          <span class="result-client">Kashmir Loom Heritage</span>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:2rem;">
+        <a href="portfolio.html" class="btn">View All Case Studies <span>→</span></a>
       </div>
     </div>
   </section>
@@ -285,7 +331,39 @@
             experts, we build Kashmiri brands that stand out internationally.
           </p>
 
-          <div class="testimonial">
+          <!-- Logistics Advantage -->
+          <div class="logistics-grid">
+            <div class="logistics-item">
+              <div class="logistics-icon">📋</div>
+              <div>
+                <h5>Permit Access</h5>
+                <p>Local shoot permits, restricted area clearances &amp; government liaisons handled.</p>
+              </div>
+            </div>
+            <div class="logistics-item">
+              <div class="logistics-icon">🎬</div>
+              <div>
+                <h5>Local Crew</h5>
+                <p>Native production team with 6+ years of on-ground Kashmir experience.</p>
+              </div>
+            </div>
+            <div class="logistics-item">
+              <div class="logistics-icon">🌦️</div>
+              <div>
+                <h5>Weather Intel</h5>
+                <p>Precise seasonal planning for golden hour, snow, and autumn Chinar light.</p>
+              </div>
+            </div>
+            <div class="logistics-item">
+              <div class="logistics-icon">🚤</div>
+              <div>
+                <h5>Dal Lake Access</h5>
+                <p>Exclusive houseboat &amp; shikara shoots with pre-arranged logistics.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial" style="margin-top:2rem;">
             <blockquote>"Chinar Frames ne hamare hotel ki digital presence bilkul badal di. Unke content aur website ki wajah se hamare direct bookings mein bahut izafa hua."</blockquote>
             <div class="testimonial-author">
               <div class="testimonial-avatar">F</div>
@@ -365,6 +443,36 @@
     </div>
   </section>
 
+  <!-- ════════════ INSIGHTS / BLOG TEASER ════════════ -->
+  <section style="padding:4rem 0 6rem; border-top:1px solid var(--border);" aria-label="Insights">
+    <div class="container fade-in-up">
+      <div style="text-align:center; margin-bottom:3rem;">
+        <span class="eyebrow">Insights</span>
+        <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);">From Our Journal</h2>
+      </div>
+      <div class="insights-grid">
+        <div class="insight-card">
+          <span class="insight-tag">Hospitality · SEO</span>
+          <h4>How Cinematic Content Increases Direct Hotel Bookings in Kashmir</h4>
+          <p>Why properties investing in high-quality video see 30–50% increases in direct reservations and reduced OTA dependency.</p>
+          <span class="read-more" style="font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gold);">Read Insight →</span>
+        </div>
+        <div class="insight-card">
+          <span class="insight-tag">Strategy · Reels</span>
+          <h4>The 60-Second Reel Formula That Got 1.2M Views (Zero Ad Spend)</h4>
+          <p>Our three-act hook framework that drives 85%+ retention on Instagram and YouTube Shorts for tourism brands.</p>
+          <span class="read-more" style="font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gold);">Read Insight →</span>
+        </div>
+        <div class="insight-card">
+          <span class="insight-tag">Web · Conversion</span>
+          <h4>Why Your Hotel Website Loses Bookings (And How to Fix It)</h4>
+          <p>Sub-second load times, smart booking flows, and AI-driven enquiry capture that converts lookers into guests.</p>
+          <span class="read-more" style="font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gold);">Read Insight →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ════════════ CTA ════════════ -->
   <div class="cta-section fade-in-up">
     <span class="eyebrow">Ready to Start?</span>
@@ -372,7 +480,16 @@
     <p>First strategy call is free. No pitch decks. No commitment.</p>
     <div class="cta-btns">
       <a href="contact.html" class="btn btn-glow">Book Strategy Call</a>
+      <button class="qq-trigger-btn" type="button">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Quick Quote
+      </button>
       <a href="portfolio.html" class="btn">Explore Work</a>
+    </div>
+
+    <div class="audit-offer" style="max-width:520px; margin:1.5rem auto 0;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+      <span><strong>Free Audit:</strong> Book a strategy call and receive a complimentary 10-minute audit of your current Instagram/website.</span>
     </div>
   </div>
 
@@ -401,6 +518,11 @@
     </div>
   </footer>
 
+  <!-- Floating WhatsApp Widget (All Pages, Desktop + Mobile) -->
+  <a href="https://wa.me/917006604612?text=Hey!%20I%20would%20like%20to%20discuss%20a%20project%20with%20Chinar%20Frames." target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp" id="wa-float-widget">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.029 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.052 0C5.495 0 .16 5.333.158 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.332 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
   <!-- Floating Mobile Quick Action Bar -->
   <div class="mobile-quick-bar" role="region" aria-label="Quick Actions">
     <a href="contact.html" class="btn-quick-call">Book Strategy Call</a>
@@ -408,6 +530,61 @@
       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.029 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.052 0C5.495 0 .16 5.333.158 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.332 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       WhatsApp
     </a>
+  </div>
+
+  <!-- ════════════ QUICK QUOTE MODAL ════════════ -->
+  <div class="qq-overlay" id="qq-overlay">
+    <div class="qq-card">
+      <button class="qq-close" id="qq-close" aria-label="Close quick quote">&times;</button>
+      <div class="qq-badge">⚡ 60-Second Estimate</div>
+      <h3 class="qq-title">Get a Rough Quote</h3>
+      <p class="qq-sub">Tell us what you need. We'll send a ballpark estimate via WhatsApp or email within an hour.</p>
+
+      <form id="quick-quote-form">
+        <input type="hidden" name="access_key" value="933ad90f-33ae-483f-94ea-6c9225ea638f">
+        <input type="hidden" name="subject" value="⚡ Quick Quote Request">
+        <input type="text" name="website" style="display:none;" tabindex="-1" autocomplete="off">
+
+        <div class="qq-form-group">
+          <label for="qq-type">Project Type</label>
+          <select id="qq-type" name="project_type" required>
+            <option value="" disabled selected>What do you need?</option>
+            <option value="Cinematic Commercial Shoot">Cinematic Commercial Shoot</option>
+            <option value="Reel Production & Editing">Reel Production &amp; Editing</option>
+            <option value="SEO Website Development">SEO Website Development</option>
+            <option value="Monthly Social Media Retainer">Monthly Social Media Retainer</option>
+            <option value="Full Content + Website Package">Full Content + Website Package</option>
+            <option value="Not sure yet">Not sure — need guidance</option>
+          </select>
+        </div>
+
+        <div class="qq-form-group">
+          <label for="qq-budget">Budget Range</label>
+          <select id="qq-budget" name="budget_range" required>
+            <option value="" disabled selected>Approximate budget</option>
+            <option value="Under ₹15k / $200">Under ₹15k / $200</option>
+            <option value="₹15k - ₹35k / $200-$400">₹15k – ₹35k / $200 – $400</option>
+            <option value="₹35k - ₹80k / $400-$1000">₹35k – ₹80k / $400 – $1000</option>
+            <option value="₹80k+ / $1000+">₹80k+ / $1000+</option>
+          </select>
+        </div>
+
+        <div class="qq-form-group">
+          <label for="qq-location">Your Location</label>
+          <input type="text" id="qq-location" name="location" required placeholder="e.g. Srinagar, India or Dubai, UAE">
+        </div>
+
+        <div class="qq-form-group">
+          <label for="qq-contact">WhatsApp / Email</label>
+          <input type="text" id="qq-contact" name="contact" required placeholder="Your phone number or email">
+        </div>
+
+        <button type="submit" class="btn btn-glow" id="qq-submit" style="width:100%; justify-content:center; border-radius:8px; margin-top:.5rem;">
+          Get My Estimate →
+        </button>
+        <p style="text-align:center; margin-top:.8rem; font-size:.72rem; color:var(--text-muted); letter-spacing:.06em; text-transform:uppercase;">No spam · Reply within 1 hour</p>
+      </form>
+    </div>
   </div>
 
   <script type="module" src="/src/main.ts"></script>
