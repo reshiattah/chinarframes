@@ -42,11 +42,20 @@
             <h2>Admin Panel</h2>
             <p class="login-sub">chinar frames management</p>
             <form id="login-form">
-                <input type="email" id="login-email" placeholder="Admin email" required autocomplete="email" style="margin-bottom: 1rem; width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff;" />
-                <input type="password" id="login-password" placeholder="Enter password" required autocomplete="current-password" />
+                <input type="text" id="login-email" placeholder="Admin email or username (optional)" autocomplete="username" style="margin-bottom: 1rem; width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff;" />
+                <input type="password" id="login-password" placeholder="Enter password (default: admin123)" required autocomplete="current-password" />
                 <button type="submit" class="btn-admin-primary">Login</button>
                 <p id="login-error" class="login-error"></p>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <button type="button" id="btn-forgot-password" style="background:none; border:none; color:var(--gold, #FFC800); cursor:pointer; font-size:0.82rem; text-decoration:underline;">Forgot password? Reset here</button>
+                </div>
             </form>
+
+            <div id="reset-password-box" style="display:none; margin-top:1.2rem; padding-top:1.2rem; border-top:1px solid #333; text-align:left;">
+                <p style="font-size:0.82rem; color:#bbb; margin-bottom:0.6rem;">Set a new master password:</p>
+                <input type="password" id="reset-new-password" placeholder="Enter new password (min 4 chars)" style="margin-bottom:0.75rem; width:100%; padding:0.75rem; border-radius:8px; border:1px solid #444; background:#222; color:#fff;" />
+                <button type="button" id="btn-confirm-reset" class="btn-admin-primary" style="background:var(--gold, #FFC800); color:#000; font-weight:700;">Save &amp; Log In Now</button>
+            </div>
         </div>
     </div>
 

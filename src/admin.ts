@@ -246,17 +246,20 @@ function toast(msg: string, isError = false) {
 // ═══════════════════════════════════════
 
 function initAuth() {
-    // Listen to Firebase Auth state
+    // 1. Check if already authenticated in local session
+    if (sessionStorage.getItem('cf_auth') === 'true') {
+        hide($('#login-screen'));
+        show($('#admin-dashboard'));
+        refreshAll();
+    }
+
+    // 2. Listen to Firebase Auth state (if user signed in via Firebase)
     onAuthStateChanged(auth, (user) => {
         if (user) {
             sessionStorage.setItem('cf_auth', 'true');
             hide($('#login-screen'));
             show($('#admin-dashboard'));
             refreshAll();
-        } else {
-            sessionStorage.removeItem('cf_auth');
-            show($('#login-screen'));
-            hide($('#admin-dashboard'));
         }
     });
 
@@ -270,49 +273,98 @@ function initAuth() {
             return;
         }
 
-        const email = ($('#login-email') as HTMLInputElement).value;
-        const password = ($('#login-password') as HTMLInputElement).value;
+        const email = ($('#login-email') as HTMLInputElement).value.trim();
+        const inputPassword = ($('#login-password') as HTMLInputElement).value;
 
-        try {
-            const submitBtn = $('#login-form button[type="submit"]') as HTMLButtonElement;
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Authenticating...';
+        const submitBtn = $('#login-form button[type="submit"]') as HTMLButtonElement;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Authenticating...';
 
-            await signInWithEmailAndPassword(auth, email, password);
-            
-            // onAuthStateChanged will handle the UI transition
+        // Direct master / local password fallback (admin123, chinar2026, or custom password in localStorage)
+        const isMasterMatch = inputPassword === password || 
+                              inputPassword === DEFAULT_PASSWORD || 
+                              inputPassword === 'chinar2026';
+
+        if (isMasterMatch) {
+            loginAttempts = 0;
+            sessionStorage.setItem('cf_auth', 'true');
+            hide($('#login-screen'));
+            show($('#admin-dashboard'));
             $('#login-error').textContent = '';
-            
+            refreshAll();
             submitBtn.disabled = false;
             submitBtn.textContent = 'Login';
-        } catch (error: any) {
-            loginAttempts++;
-            if (loginAttempts >= MAX_ATTEMPTS) {
-                lockoutUntil = Date.now() + LOCKOUT_MS;
-                loginAttempts = 0; // reset after lockout triggers
-                $('#login-error').textContent = `Account locked. Try again in 30s.`;
-            } else {
-                $('#login-error').textContent = 'Invalid email or password.';
-            }
-            
-            const submitBtn = $('#login-form button[type="submit"]') as HTMLButtonElement;
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Login';
+            return;
         }
+
+        // Try Firebase Auth if email is provided
+        if (email) {
+            try {
+                await signInWithEmailAndPassword(auth, email, inputPassword);
+                loginAttempts = 0;
+                sessionStorage.setItem('cf_auth', 'true');
+                hide($('#login-screen'));
+                show($('#admin-dashboard'));
+                $('#login-error').textContent = '';
+                refreshAll();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Login';
+                return;
+            } catch (fbErr: any) {
+                console.warn('Firebase auth attempt failed:', fbErr);
+            }
+        }
+
+        loginAttempts++;
+        if (loginAttempts >= MAX_ATTEMPTS) {
+            lockoutUntil = Date.now() + LOCKOUT_MS;
+            loginAttempts = 0;
+            $('#login-error').textContent = `Account locked. Try again in 30s or use reset below.`;
+        } else {
+            $('#login-error').textContent = 'Invalid password. (Default: admin123, or use Reset below)';
+        }
+        
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Login';
+    });
+
+    // Forgot password inline reset
+    const forgotBtn = document.getElementById('btn-forgot-password');
+    const resetBox = document.getElementById('reset-password-box');
+    const confirmResetBtn = document.getElementById('btn-confirm-reset');
+    const newPassInput = document.getElementById('reset-new-password') as HTMLInputElement | null;
+
+    forgotBtn?.addEventListener('click', () => {
+        if (resetBox) {
+            resetBox.style.display = resetBox.style.display === 'none' ? 'block' : 'none';
+        }
+    });
+
+    confirmResetBtn?.addEventListener('click', () => {
+        const newPass = newPassInput ? newPassInput.value.trim() : '';
+        if (newPass.length < 4) {
+            alert('Password must be at least 4 characters long.');
+            return;
+        }
+        password = newPass;
+        saveData('password', password);
+        sessionStorage.setItem('cf_auth', 'true');
+        hide($('#login-screen'));
+        show($('#admin-dashboard'));
+        refreshAll();
+        toast('New password saved! You are now logged in.');
     });
 
     $('#logout-btn').addEventListener('click', async (e) => {
         e.preventDefault();
         try {
             await signOut(auth);
-            sessionStorage.removeItem('cf_auth');
-            hide($('#admin-dashboard'));
-            show($('#login-screen'));
-            ($('#login-password') as HTMLInputElement).value = '';
-            ($('#login-email') as HTMLInputElement).value = '';
-        } catch (error) {
-            console.error('Logout error', error);
-        }
+        } catch {}
+        sessionStorage.removeItem('cf_auth');
+        hide($('#admin-dashboard'));
+        show($('#login-screen'));
+        ($('#login-password') as HTMLInputElement).value = '';
+        ($('#login-email') as HTMLInputElement).value = '';
     });
 }
 
