@@ -35,8 +35,11 @@
     "@context": "https://schema.org",
     "@type": "CreativeAgency",
     "name": "Chinar Frames",
+    "image": "https://chinarframes.vercel.app/og-image.png",
+    "logo": "https://chinarframes.vercel.app/favicon.svg",
     "description": "Cinematic creative digital agency and production house based in Srinagar, Kashmir.",
     "url": "https://chinarframes.vercel.app",
+    "telephone": "+917006604612",
     "foundingDate": "2020",
     "address": {
       "@type": "PostalAddress",
@@ -64,6 +67,7 @@
     "description": "Showcasing luxury hospitality, fashion campaigns, and tourism cinematic commercial production shot across Kashmir.",
     "thumbnailUrl": "https://chinarframes.vercel.app/images/cinematic-shoot.webp",
     "uploadDate": "2026-01-15T08:00:00+05:30",
+    "duration": "PT16S",
     "contentUrl": "https://chinarframes.vercel.app/videos/showreel.mp4",
     "embedUrl": "https://chinarframes.vercel.app/#showreel"
   }
@@ -101,7 +105,7 @@
 
   <!-- ════════════ HERO ════════════ -->
   <section class="hero-fullscreen" id="hero">
-    <video class="hero-video-bg" autoplay loop muted playsinline poster="/images/cinematic-shoot.webp">
+    <video class="hero-video-bg" id="hero-video" loop muted playsinline preload="none" poster="/images/cinematic-shoot.webp">
       <source src="/videos/showreel.mp4" type="video/mp4">
     </video>
     <div class="hero-overlay"></div>
@@ -123,28 +127,38 @@
         </span>
       </div>
 
-      <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; margin-top:2.2rem; position:relative; z-index:200;">
+      <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap; margin-top:2.2rem; position:relative; z-index:200;">
         <a href="contact.html" class="btn btn-glow">Book Strategy Call</a>
+        <a href="#showreel" class="btn btn-play-hero" id="hero-play-showreel">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Play Showreel
+        </a>
+        <a href="https://wa.me/917006604612?text=Hey!%20I'd%20like%20to%20start%20with%20a%20Test%20Reel%20(₹4,200).%20Can%20we%20get%20started%3F" target="_blank" rel="noopener" class="btn" style="border:1px solid var(--border-gold); background:rgba(255,200,0,0.06); color:var(--gold);">
+          ⚡ Test Reel · ₹4,200
+        </a>
         <button class="qq-trigger-btn" id="open-quick-quote" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          Get a Quote in 60s
+          Get Quote in 60s
         </button>
-        <a href="#showreel" class="btn" onclick="document.getElementById('showreel').scrollIntoView({behavior:'smooth'}); return false;">
-          Watch Showreel
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        </a>
       </div>
     </div>
   </section>
 
-  <!-- ════════════ SEASONAL AVAILABILITY ════════════ -->
-  <div class="seasonal-banner" style="padding-left:clamp(1.2rem,5vw,2.5rem); padding-right:clamp(1.2rem,5vw,2.5rem);">
-    <span class="seasonal-dot"></span>
-    <span class="seasonal-text">
-      <strong>Autumn Chinar Season 2026</strong> — Peak cinematic light from September through November. Limited slots available for on-location hotel &amp; resort shoots.
-      <a href="contact.html" style="color:var(--gold); text-decoration:underline; font-weight:600; margin-left:.4rem;">Reserve early →</a>
-    </span>
-  </div>
+  <!-- ════════════ SEASONAL AVAILABILITY: AUTUMN SCARCITY OFFER ════════════ -->
+  <aside class="seasonal-banner" aria-label="Limited Seasonal Offer" style="padding-left:clamp(1.2rem,5vw,2rem); padding-right:clamp(1.2rem,5vw,2rem);">
+    <div style="display:flex; align-items:center; gap:0.65rem; flex-shrink:0;">
+      <span class="seasonal-dot" style="background:#f97316;"></span>
+      <span style="font-size:0.7rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; background:rgba(249,115,22,0.15); border:1px solid rgba(249,115,22,0.4); color:#fb923c; padding:0.25rem 0.65rem; border-radius:999px; white-space:nowrap;">Only 3 Slots Left</span>
+    </div>
+    <div class="seasonal-text" style="flex:1;">
+      <strong>Last Chinar light windows of 2026</strong> — Peak colour through mid-November. Only 3–4 on-location hotel/resort slots left. Book by 15 Nov and lock priority scheduling + free bonus reel.
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-shrink:0; flex-wrap:wrap;">
+      <a href="https://wa.me/917006604612?text=Hey!%20I%20want%20to%20lock%20one%20of%20the%20last%20Autumn%20Chinar%20slots%20before%20Nov%2015%20with%20priority%20scheduling." target="_blank" rel="noopener" class="btn btn-glow" style="padding:0.5rem 1.1rem; font-size:0.8rem; white-space:nowrap;">
+        Lock Autumn Slot →
+      </a>
+    </div>
+  </aside>
 
   <!-- ════════════ TRUSTED BY ════════════ -->
   <section style="padding:2rem 0 2rem;" aria-label="Trusted Brands">
@@ -174,35 +188,61 @@
       </div>
       <div class="results-strip">
         <div class="result-card">
-          <video class="result-video-preview" autoplay loop muted playsinline preload="metadata" poster="/images/taj-vivanta.webp">
+          <video class="result-video-preview" loop muted playsinline preload="none" poster="/images/taj-vivanta.webp">
             <source src="/videos/preview-taj.mp4" type="video/mp4">
           </video>
           <span class="result-tag">Hospitality · Cinematic Tour</span>
           <div class="result-metric">+45% Direct Bookings</div>
           <p class="result-desc">Full property film eliminated OTA fee reliance for a luxury Srinagar resort. 3× direct booking ROI in Q1.</p>
-          <span class="result-client">Taj Vivanta Kashmir</span>
+          <div class="result-card-footer" style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; padding-top:0.8rem; border-top:1px solid rgba(255,255,255,0.08);">
+            <span class="result-client">Taj Vivanta Kashmir</span>
+            <a href="contact.html?package=Cinematic+Commercial+Shoot&budget=₹35k+-+₹80k+/+$400-$1000&message=I'd+like+to+discuss+a+hospitality+cinematic+tour+similar+to+the+Taj+Vivanta+case+study." class="result-btn-link" style="font-size:0.75rem; font-weight:700; color:var(--gold); text-decoration:none; display:inline-flex; align-items:center; gap:0.25rem;">
+              Book Similar <span>→</span>
+            </a>
+          </div>
         </div>
         <div class="result-card">
-          <video class="result-video-preview" autoplay loop muted playsinline preload="metadata" poster="/images/nike-streetwear.webp">
+          <video class="result-video-preview" loop muted playsinline preload="none" poster="/images/nike-streetwear.webp">
             <source src="/videos/preview-nike.mp4" type="video/mp4">
           </video>
           <span class="result-tag">Fashion · High Retention Reel</span>
           <div class="result-metric">1.2M+ Organic Views</div>
           <p class="result-desc">Downtown Srinagar streetwear visual with 92% retention rate. Pure organic algorithm velocity.</p>
-          <span class="result-client">Nike · Streetwear Campaign</span>
+          <div class="result-card-footer" style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; padding-top:0.8rem; border-top:1px solid rgba(255,255,255,0.08);">
+            <span class="result-client">Nike · Streetwear Campaign</span>
+            <a href="contact.html?package=High-Retention+Viral+Reels&budget=₹15k+-+₹35k+/+$200-$400&message=I'd+like+to+discuss+a+high-retention+viral+reels+campaign+similar+to+the+Nike+streetwear+project." class="result-btn-link" style="font-size:0.75rem; font-weight:700; color:var(--gold); text-decoration:none; display:inline-flex; align-items:center; gap:0.25rem;">
+              Book Similar <span>→</span>
+            </a>
+          </div>
         </div>
         <div class="result-card">
-          <video class="result-video-preview" autoplay loop muted playsinline preload="metadata" poster="/images/kashmir-loom.webp">
+          <video class="result-video-preview" loop muted playsinline preload="none" poster="/images/kashmir-loom.webp">
             <source src="/videos/preview-loom.mp4" type="video/mp4">
           </video>
           <span class="result-tag">Heritage · Visual Commerce</span>
           <div class="result-metric">+180% Sales Lift</div>
           <p class="result-desc">Artisan macro storytelling paired with a sub-second web storefront. International orders doubled.</p>
-          <span class="result-client">Kashmir Loom Heritage</span>
+          <div class="result-card-footer" style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; padding-top:0.8rem; border-top:1px solid rgba(255,255,255,0.08);">
+            <span class="result-client">Kashmir Loom Heritage</span>
+            <a href="contact.html?package=SEO+Website+Development&budget=₹35k+-+₹80k+/+$400-$1000&message=I'd+like+to+discuss+an+e-commerce+and+heritage+storytelling+build+similar+to+Kashmir+Loom." class="result-btn-link" style="font-size:0.75rem; font-weight:700; color:var(--gold); text-decoration:none; display:inline-flex; align-items:center; gap:0.25rem;">
+              Book Similar <span>→</span>
+            </a>
+          </div>
         </div>
       </div>
-      <div style="text-align:center; margin-top:2rem;">
-        <a href="portfolio.html" class="btn">View All Case Studies <span>→</span></a>
+
+      <!-- Verified Social Proof Callout -->
+      <div style="margin-top:2rem; background:rgba(255,200,0,0.03); border:1px solid rgba(255,200,0,0.15); border-radius:var(--card-radius); padding:1.2rem 1.6rem; display:flex; align-items:center; justify-content:space-between; gap:1.2rem; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:1rem;">
+          <div class="testimonial-avatar" style="width:38px; height:38px; font-size:0.85rem; flex-shrink:0;">F</div>
+          <div>
+            <p style="margin:0; font-size:0.86rem; font-style:italic; color:var(--white);">"Chinar Frames ne hamare hotel ki digital presence bilkul badal di. Direct bookings mein bahut izafa hua."</p>
+            <p style="margin:0.2rem 0 0; font-size:0.75rem; color:var(--gold); font-weight:600;">Farooq Ahmed <span style="color:var(--text-muted); font-weight:400;">· Owner, Wular Houseboats, Srinagar (+65% direct reservations)</span></p>
+          </div>
+        </div>
+        <div style="display:flex; gap:0.6rem; align-items:center;">
+          <a href="portfolio.html" class="btn" style="font-size:0.78rem; padding:0.45rem 1rem; white-space:nowrap;">View All Case Studies →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -251,6 +291,29 @@
             </div>
             <span id="duration-time">0:00</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ LOW-FRICTION ENTRY: TEST REEL ════════════ -->
+  <section class="container fade-in-up" style="padding:0 0 5rem;" aria-label="Test Reel Offer">
+    <div class="test-reel-banner" style="margin-top:0;">
+      <div class="test-reel-text" style="max-width:580px;">
+        <span class="eyebrow" style="color:var(--gold); font-size:0.65rem; margin-bottom:0.3rem;">Low-Risk Entry Point</span>
+        <h3 style="font-size:1.25rem; font-weight:700; color:var(--white); margin-bottom:0.3rem;">Not sure yet? Start with a Test Reel.</h3>
+        <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6;">
+          See our color science, pacing, and 48–72 hr turnaround first-hand. Zero risk — credit the ₹4,200 toward a full shoot if you like the result.
+        </p>
+      </div>
+      <div style="display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap;">
+        <div style="text-align:right;">
+          <span class="test-reel-price">₹4,200</span>
+          <span style="display:block; font-size:0.68rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">48–72 hrs delivery</span>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <a href="contact.html?package=High-End+Reel+Production&budget=Under+₹15k+/+$200&message=I'd+like+to+start+with+a+single+test+reel+at+₹4,200+(48-72+hrs+turnaround)." class="btn btn-glow" style="white-space:nowrap;">Book Test Reel</a>
+          <a href="https://wa.me/917006604612?text=Hey!%20I'd%20like%20to%20start%20with%20a%20Test%20Reel%20(₹4,200).%20Can%20we%20get%20started%3F" target="_blank" rel="noopener" class="btn" style="white-space:nowrap; border:1px solid rgba(255,255,255,0.15);">WhatsApp →</a>
         </div>
       </div>
     </div>
@@ -557,54 +620,75 @@
   <div class="qq-overlay" id="qq-overlay">
     <div class="qq-card">
       <button class="qq-close" id="qq-close" aria-label="Close quick quote">&times;</button>
-      <div class="qq-badge">⚡ 60-Second Estimate</div>
-      <h3 class="qq-title">Get a Rough Quote</h3>
-      <p class="qq-sub">Tell us what you need. We'll send a ballpark estimate via WhatsApp or email within an hour.</p>
+      
+      <div id="qq-form-container">
+        <div class="qq-badge">⚡ 60-Second Estimate</div>
+        <h3 class="qq-title">Get a Rough Quote</h3>
+        <p class="qq-sub">Tell us what you need. We'll send a ballpark estimate via WhatsApp or email within an hour.</p>
 
-      <form id="quick-quote-form">
-        <input type="hidden" name="access_key" value="933ad90f-33ae-483f-94ea-6c9225ea638f">
-        <input type="hidden" name="subject" value="⚡ Quick Quote Request">
-        <input type="text" name="website" style="display:none;" tabindex="-1" autocomplete="off">
+        <form id="quick-quote-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="933ad90f-33ae-483f-94ea-6c9225ea638f">
+          <input type="hidden" name="subject" value="⚡ Quick Quote Request — Chinar Frames">
+          <input type="hidden" name="from_name" value="Chinar Frames Web Lead">
+          <input type="text" name="website" style="display:none;" tabindex="-1" autocomplete="off">
 
-        <div class="qq-form-group">
-          <label for="qq-type">Project Type</label>
-          <select id="qq-type" name="project_type" required>
-            <option value="" disabled selected>What do you need?</option>
-            <option value="Cinematic Commercial Shoot">Cinematic Commercial Shoot</option>
-            <option value="Reel Production & Editing">Reel Production &amp; Editing</option>
-            <option value="SEO Website Development">SEO Website Development</option>
-            <option value="Monthly Social Media Retainer">Monthly Social Media Retainer</option>
-            <option value="Full Content + Website Package">Full Content + Website Package</option>
-            <option value="Not sure yet">Not sure — need guidance</option>
-          </select>
+          <div class="qq-form-group">
+            <label for="qq-type">Project Type</label>
+            <select id="qq-type" name="project_type" required>
+              <option value="" disabled selected>What do you need?</option>
+              <option value="Cinematic Commercial Shoot">Cinematic Commercial Shoot</option>
+              <option value="Reel Production & Editing">Reel Production &amp; Editing</option>
+              <option value="SEO Website Development">SEO Website Development</option>
+              <option value="Monthly Social Media Retainer">Monthly Social Media Retainer</option>
+              <option value="Full Content + Website Package">Full Content + Website Package</option>
+              <option value="Not sure yet">Not sure — need guidance</option>
+            </select>
+          </div>
+
+          <div class="qq-form-group">
+            <label for="qq-budget">Budget Range</label>
+            <select id="qq-budget" name="budget_range" required>
+              <option value="" disabled selected>Approximate budget</option>
+              <option value="Under ₹15k / $200">Under ₹15k / $200</option>
+              <option value="₹15k - ₹35k / $200-$400">₹15k – ₹35k / $200 – $400</option>
+              <option value="₹35k - ₹80k / $400-$1000">₹35k – ₹80k / $400 – $1000</option>
+              <option value="₹80k+ / $1000+">₹80k+ / $1000+</option>
+            </select>
+          </div>
+
+          <div class="qq-form-group">
+            <label for="qq-location">Your Location</label>
+            <input type="text" id="qq-location" name="location" required placeholder="e.g. Srinagar, India or Dubai, UAE">
+          </div>
+
+          <div class="qq-form-group">
+            <label for="qq-contact">WhatsApp / Email</label>
+            <input type="text" id="qq-contact" name="contact" required placeholder="Your phone number or email">
+          </div>
+
+          <button type="submit" class="btn btn-glow" id="qq-submit" style="width:100%; justify-content:center; border-radius:8px; margin-top:.5rem;">
+            Get My Estimate →
+          </button>
+          <p style="text-align:center; margin-top:.8rem; font-size:.72rem; color:var(--text-muted); letter-spacing:.06em; text-transform:uppercase;">No spam · Reply within 1 hour</p>
+        </form>
+      </div>
+
+      <!-- Quick Quote Dedicated Success State -->
+      <div id="qq-success-container" style="display:none; text-align:center; padding:1.5rem 0;">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(74,222,128,.15);border:2px solid #4ade80;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:1.5rem;color:#4ade80;">✓</div>
+        <div class="qq-badge" style="margin-bottom:.8rem;">Estimate Request Received</div>
+        <h3 style="font-size:1.35rem;margin-bottom:.5rem;">We're On It!</h3>
+        <p style="color:var(--text-secondary);font-size:.88rem;line-height:1.6;margin-bottom:1.5rem;">We've received your request and will send your ballpark estimate via WhatsApp or email within 1 hour.</p>
+        <div style="display:flex;flex-direction:column;gap:.75rem;max-width:320px;margin:0 auto;">
+          <a href="https://wa.me/917006604612?text=Hey!%20I%20just%20submitted%20a%2060-second%20quote%20request%20on%20your%20website.%20Can%20we%20connect%3F" target="_blank" rel="noopener" class="calendar-btn" style="width:100%;justify-content:center;">
+            Chat Directly on WhatsApp →
+          </a>
+          <a href="contact.html" class="btn" style="width:100%;justify-content:center;font-size:.82rem;">
+            Book Free Strategy Call ↗
+          </a>
         </div>
+      </div>
 
-        <div class="qq-form-group">
-          <label for="qq-budget">Budget Range</label>
-          <select id="qq-budget" name="budget_range" required>
-            <option value="" disabled selected>Approximate budget</option>
-            <option value="Under ₹15k / $200">Under ₹15k / $200</option>
-            <option value="₹15k - ₹35k / $200-$400">₹15k – ₹35k / $200 – $400</option>
-            <option value="₹35k - ₹80k / $400-$1000">₹35k – ₹80k / $400 – $1000</option>
-            <option value="₹80k+ / $1000+">₹80k+ / $1000+</option>
-          </select>
-        </div>
-
-        <div class="qq-form-group">
-          <label for="qq-location">Your Location</label>
-          <input type="text" id="qq-location" name="location" required placeholder="e.g. Srinagar, India or Dubai, UAE">
-        </div>
-
-        <div class="qq-form-group">
-          <label for="qq-contact">WhatsApp / Email</label>
-          <input type="text" id="qq-contact" name="contact" required placeholder="Your phone number or email">
-        </div>
-
-        <button type="submit" class="btn btn-glow" id="qq-submit" style="width:100%; justify-content:center; border-radius:8px; margin-top:.5rem;">
-          Get My Estimate →
-        </button>
-        <p style="text-align:center; margin-top:.8rem; font-size:.72rem; color:var(--text-muted); letter-spacing:.06em; text-transform:uppercase;">No spam · Reply within 1 hour</p>
-      </form>
     </div>
   </div>
 

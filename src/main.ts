@@ -1,15 +1,8 @@
 import './style.css';
 import './modal.css';
 
-// ─── Optional Analytics ───
-setTimeout(async () => {
-  try {
-    const analytics = await import('@vercel/analytics').catch(() => null);
-    if (analytics && analytics.inject) analytics.inject();
-  } catch {
-    // Non-critical
-  }
-
+// ─── Analytics (Google Analytics) ───
+setTimeout(() => {
   if (!document.querySelector('script[src*="G-B5EM6TB37V"]')) {
     const gaScript = document.createElement('script');
     gaScript.async = true;
@@ -225,6 +218,63 @@ function initVideoPlayer() {
       { threshold: 0.4 }
     );
     videoObserver.observe(video);
+  }
+}
+
+// ─── Video Performance & Viewport Observers ───
+function initPerformanceVideos() {
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  const heroSection = document.getElementById('hero');
+  const heroVideo = document.getElementById('hero-video') as HTMLVideoElement | null;
+
+  // On desktop: Hero video only autoplays when visible in viewport
+  if (heroVideo && heroSection && !isMobile) {
+    if ('IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            heroVideo.play().catch(() => {});
+          } else {
+            heroVideo.pause();
+          }
+        });
+      }, { threshold: 0.15 });
+      heroObserver.observe(heroSection);
+    } else {
+      heroVideo.play().catch(() => {});
+    }
+  }
+
+  // Preview clips: Only play when scrolled into view, pause when out
+  const previewVideos = document.querySelectorAll<HTMLVideoElement>('.result-video-preview');
+  if (previewVideos.length > 0 && 'IntersectionObserver' in window) {
+    const previewObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const vid = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    previewVideos.forEach((vid) => previewObserver.observe(vid));
+  }
+
+  // Hero "Play Showreel" CTA: Smooth scroll & start playback
+  const playShowreelBtn = document.getElementById('hero-play-showreel');
+  const showreelVideo = document.getElementById('showreel-video') as HTMLVideoElement | null;
+  if (playShowreelBtn && showreelVideo) {
+    playShowreelBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const showreelSec = document.getElementById('showreel');
+      if (showreelSec) {
+        showreelSec.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          showreelVideo.play().catch(() => {});
+        }, 500);
+      }
+    });
   }
 }
 
@@ -553,10 +603,21 @@ function initQuickQuoteModal() {
   const overlay = document.getElementById('qq-overlay');
   const closeBtn = document.getElementById('qq-close');
   const form = document.getElementById('quick-quote-form') as HTMLFormElement | null;
+  const formContainer = document.getElementById('qq-form-container');
+  const successContainer = document.getElementById('qq-success-container');
   if (!overlay) return;
 
-  const openModal = () => overlay.classList.add('open');
-  const closeModal = () => overlay.classList.remove('open');
+  const openModal = () => {
+    overlay.classList.add('open');
+    if (formContainer && successContainer) {
+      formContainer.style.display = 'block';
+      successContainer.style.display = 'none';
+    }
+  };
+
+  const closeModal = () => {
+    overlay.classList.remove('open');
+  };
 
   // Close button
   closeBtn?.addEventListener('click', closeModal);
@@ -596,6 +657,8 @@ function initQuickQuoteModal() {
         // Check honeypot
         if (formData.get('website')) return;
 
+        formData.set('access_key', '933ad90f-33ae-483f-94ea-6c9225ea638f');
+
         const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
@@ -626,40 +689,17 @@ function initQuickQuoteModal() {
 
         const data = await response.json();
         if (response.ok && data.success) {
-          // Replace form content with success message
-          const card = overlay.querySelector('.qq-card');
-          if (card) {
-            card.innerHTML = `
-              <button class="qq-close" id="qq-close-success" aria-label="Close quick quote">&times;</button>
-              <div style="text-align:center; padding:1.5rem 0;">
-                <div style="width:52px;height:52px;border-radius:50%;background:rgba(74,222,128,.15);border:2px solid #4ade80;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:1.5rem;color:#4ade80;">✓</div>
-                <div class="qq-badge" style="margin-bottom:.8rem;">Estimate Request Received</div>
-                <h3 style="font-size:1.35rem;margin-bottom:.5rem;">We're on it!</h3>
-                <p style="color:var(--text-secondary);font-size:.88rem;line-height:1.6;margin-bottom:1.5rem;">We'll send your ballpark estimate via WhatsApp or email within 1 hour.</p>
-                <div style="display:flex;flex-direction:column;gap:.75rem;max-width:320px;margin:0 auto;">
-                  <a href="https://wa.me/917006604612?text=Hey!%20I%20just%20submitted%20a%2060-second%20quote%20request%20on%20your%20website.%20Can%20we%20connect%3F" target="_blank" rel="noopener" class="calendar-btn" style="width:100%;justify-content:center;">
-                    Chat Directly on WhatsApp →
-                  </a>
-                  <a href="https://calendly.com" target="_blank" rel="noopener" class="btn" style="width:100%;justify-content:center;font-size:.82rem;">
-                    Schedule Free Strategy Call ↗
-                  </a>
-                </div>
-              </div>
-            `;
-            const closeSuccessBtn = document.getElementById('qq-close-success');
-            if (closeSuccessBtn) {
-              closeSuccessBtn.addEventListener('click', closeModal);
-            }
+          if (formContainer && successContainer) {
+            formContainer.style.display = 'none';
+            successContainer.style.display = 'block';
           }
+          form.reset();
         } else {
-          alert('Submission failed. Please try again.');
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerText = originalText;
-          }
+          alert('Submission failed: ' + (data.message || 'Please try again.'));
         }
       } catch {
-        alert('Network error. Please try again.');
+        alert('Network error. Please check your connection and try again.');
+      } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.innerText = originalText;
@@ -799,6 +839,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initNavigation();
   initVideoPlayer();
+  initPerformanceVideos();
   initBeforeAfterSlider();
   initPortfolioFilters();
   initContactForm();
