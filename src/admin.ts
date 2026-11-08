@@ -1,7 +1,7 @@
 import './admin.css';
 import { db } from './firebase';
 import { collection, getDocs, doc, updateDoc, deleteDoc, query, orderBy } from 'firebase/firestore';
-import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'firebase/auth';
+import { signOut } from 'firebase/auth';
 import { auth } from './firebase';
 
 // ════════════════════════════════════════════
@@ -174,7 +174,8 @@ const DEFAULT_SETTINGS: SiteSettings = {
     footer: '© 2026 Chinar Frames. The New Cinema.',
 };
 
-const DEFAULT_PASSWORD = 'admin123';
+const ADMIN_USERNAME = 'adminatcf';
+const ADMIN_PASSWORD = '331633';
 
 // ─── Security Helpers ───
 
@@ -222,7 +223,7 @@ let portfolio: PortfolioItem[] = loadData('portfolio', DEFAULT_PORTFOLIO);
 let pages: PageConfig[] = loadData('pages', DEFAULT_PAGES);
 let contact: ContactInfo = loadData('contact', DEFAULT_CONTACT);
 let settings: SiteSettings = loadData('settings', DEFAULT_SETTINGS);
-let password: string = loadData('password', DEFAULT_PASSWORD);
+let password: string = loadData('password', ADMIN_PASSWORD);
 let orders: Order[] = [];
 let bookings: Booking[] = [];
 
@@ -253,17 +254,7 @@ function initAuth() {
         refreshAll();
     }
 
-    // 2. Listen to Firebase Auth state (if user signed in via Firebase)
-    onAuthStateChanged(auth, (user) => {
-        if (user) {
-            sessionStorage.setItem('cf_auth', 'true');
-            hide($('#login-screen'));
-            show($('#admin-dashboard'));
-            refreshAll();
-        }
-    });
-
-    $('#login-form').addEventListener('submit', async (e) => {
+    $('#login-form').addEventListener('submit', (e) => {
         e.preventDefault();
 
         // Rate limiting
@@ -273,19 +264,16 @@ function initAuth() {
             return;
         }
 
-        const email = ($('#login-email') as HTMLInputElement).value.trim();
+        const username = ($('#login-email') as HTMLInputElement).value.trim();
         const inputPassword = ($('#login-password') as HTMLInputElement).value;
 
         const submitBtn = $('#login-form button[type="submit"]') as HTMLButtonElement;
         submitBtn.disabled = true;
         submitBtn.textContent = 'Authenticating...';
 
-        // Direct master / local password fallback (admin123, chinar2026, or custom password in localStorage)
-        const isMasterMatch = inputPassword === password || 
-                              inputPassword === DEFAULT_PASSWORD || 
-                              inputPassword === 'chinar2026';
+        const isValid = username.toLowerCase() === ADMIN_USERNAME.toLowerCase() && inputPassword === ADMIN_PASSWORD;
 
-        if (isMasterMatch) {
+        if (isValid) {
             loginAttempts = 0;
             sessionStorage.setItem('cf_auth', 'true');
             hide($('#login-screen'));
@@ -294,71 +282,27 @@ function initAuth() {
             refreshAll();
             submitBtn.disabled = false;
             submitBtn.textContent = 'Login';
+            ($('#login-password') as HTMLInputElement).value = '';
             return;
-        }
-
-        // Try Firebase Auth if email is provided
-        if (email) {
-            try {
-                await signInWithEmailAndPassword(auth, email, inputPassword);
-                loginAttempts = 0;
-                sessionStorage.setItem('cf_auth', 'true');
-                hide($('#login-screen'));
-                show($('#admin-dashboard'));
-                $('#login-error').textContent = '';
-                refreshAll();
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Login';
-                return;
-            } catch (fbErr: any) {
-                console.warn('Firebase auth attempt failed:', fbErr);
-            }
         }
 
         loginAttempts++;
         if (loginAttempts >= MAX_ATTEMPTS) {
             lockoutUntil = Date.now() + LOCKOUT_MS;
             loginAttempts = 0;
-            $('#login-error').textContent = `Account locked. Try again in 30s or use reset below.`;
+            $('#login-error').textContent = `Account locked. Try again in 30s.`;
         } else {
-            $('#login-error').textContent = 'Invalid password. (Default: admin123, or use Reset below)';
+            $('#login-error').textContent = 'Invalid username or password.';
         }
         
         submitBtn.disabled = false;
         submitBtn.textContent = 'Login';
     });
 
-    // Forgot password inline reset
-    const forgotBtn = document.getElementById('btn-forgot-password');
-    const resetBox = document.getElementById('reset-password-box');
-    const confirmResetBtn = document.getElementById('btn-confirm-reset');
-    const newPassInput = document.getElementById('reset-new-password') as HTMLInputElement | null;
-
-    forgotBtn?.addEventListener('click', () => {
-        if (resetBox) {
-            resetBox.style.display = resetBox.style.display === 'none' ? 'block' : 'none';
-        }
-    });
-
-    confirmResetBtn?.addEventListener('click', () => {
-        const newPass = newPassInput ? newPassInput.value.trim() : '';
-        if (newPass.length < 4) {
-            alert('Password must be at least 4 characters long.');
-            return;
-        }
-        password = newPass;
-        saveData('password', password);
-        sessionStorage.setItem('cf_auth', 'true');
-        hide($('#login-screen'));
-        show($('#admin-dashboard'));
-        refreshAll();
-        toast('New password saved! You are now logged in.');
-    });
-
-    $('#logout-btn').addEventListener('click', async (e) => {
+    $('#logout-btn').addEventListener('click', (e) => {
         e.preventDefault();
         try {
-            await signOut(auth);
+            signOut(auth).catch(() => {});
         } catch {}
         sessionStorage.removeItem('cf_auth');
         hide($('#admin-dashboard'));
@@ -1333,7 +1277,7 @@ function initSettings() {
         pages = [...DEFAULT_PAGES];
         contact = { ...DEFAULT_CONTACT };
         settings = { ...DEFAULT_SETTINGS };
-        password = DEFAULT_PASSWORD;
+        password = ADMIN_PASSWORD;
 
         saveData('products', products);
         saveData('services', services);
