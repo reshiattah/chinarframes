@@ -1,4 +1,4 @@
-/*
+﻿/*
   Chinar Frames — The New Cinema
   Direction: Ultra-Minimal · Editorial · Gold-Only Accent
   2026 Rebuild
@@ -55,17 +55,21 @@ html {
 }
 
 body {
-  background: var(--black);
+  background-color: #070709;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(255, 200, 0, 0.15) 0%, transparent 65%),
+    radial-gradient(circle 500px at 10% 25%, rgba(249, 115, 22, 0.08) 0%, transparent 70%),
+    radial-gradient(circle 650px at 90% 45%, rgba(59, 130, 246, 0.07) 0%, transparent 70%),
+    radial-gradient(circle 550px at 15% 70%, rgba(255, 200, 0, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 50% at 85% 90%, rgba(249, 115, 22, 0.08) 0%, transparent 70%);
+  background-attachment: fixed;
+  background-size: cover;
   color: var(--white);
   font-family: var(--font);
   line-height: 1.6;
   overflow-x: hidden;
   width: 100%;
   min-height: 100svh;
-  /* Subtle cinematic grain overlay */
-  background-image:
-    radial-gradient(ellipse 60% 40% at 80% -10%, rgba(166,131,0,.07) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 60% at 20% 110%,  rgba(166,131,0,.04) 0%, transparent 60%);
 }
 
 a  { text-decoration: none; color: inherit; }
@@ -1853,4 +1857,76 @@ footer {
 .stat-cell:hover .stat-num {
   transform: scale(1.08);
   color: var(--gold);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   ATMOSPHERIC GLASSMORPHISM & TRANSLUCENT BLUR
+   ════════════════════════════════════════════════════ */
+
+/* Translucent Glass Cards with deep backdrop blur */
+.glass-card,
+.bento-card,
+.result-card,
+.pricing-card,
+.test-reel-banner,
+.insight-card,
+.step-item {
+  background: rgba(16, 16, 22, 0.6) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+}
+
+.glass-card:hover,
+.bento-card:hover,
+.result-card:hover,
+.pricing-card:hover,
+.test-reel-banner:hover,
+.insight-card:hover {
+  background: rgba(22, 22, 30, 0.72) !important;
+  border-color: rgba(255, 200, 0, 0.35) !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), 0 0 32px rgba(255, 200, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Sections that used dark surface: make them translucent with blur */
+section[style*="background:var(--surface)"],
+.section-dark-mid {
+  background: rgba(10, 10, 14, 0.5) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Seasonal banner & audit offer translucent blur */
+.seasonal-banner {
+  background: rgba(18, 18, 24, 0.75) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.audit-offer {
+  background: rgba(74, 222, 128, 0.06) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(74, 222, 128, 0.25) !important;
+}
+
+/* Nav dropdown translucent frosted glass */
+.nav-dropdown {
+  background: rgba(12, 12, 16, 0.85) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Quick Quote Modal glass */
+.qq-card {
+  background: rgba(14, 14, 20, 0.88) !important;
+  backdrop-filter: blur(32px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(200%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 200, 0, 0.1) !important;
 }
