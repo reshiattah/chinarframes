@@ -127,17 +127,9 @@
         </span>
       </div>
 
-      <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap; margin-top:2.2rem; position:relative; z-index:200;">
-        <a href="contact.html" class="btn btn-glow">Book Strategy Call</a>
-        <a href="#showreel" class="btn btn-play-hero" id="hero-play-showreel">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          Play Showreel
-        </a>
-        <a href="https://wa.me/917006604612?text=Hey!%20I'd%20like%20to%20start%20with%20a%20Test%20Reel%20(₹4,200).%20Can%20we%20get%20started%3F" target="_blank" rel="noopener" class="btn" style="border:1px solid var(--border-gold); background:rgba(255,200,0,0.06); color:var(--gold);">
-          ⚡ Test Reel · ₹4,200
-        </a>
+      <div class="hero-cta-group">
+        <a href="contact.html" class="btn btn-glow">Get Your Website</a>
         <button class="qq-trigger-btn" id="open-quick-quote" type="button">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           Get Quote in 60s
         </button>
       </div>
@@ -416,31 +408,39 @@
           <!-- Logistics Advantage -->
           <div class="logistics-grid">
             <div class="logistics-item">
-              <div class="logistics-icon">📋</div>
+              <div class="logistics-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              </div>
               <div>
                 <h5>Permit Access</h5>
                 <p>Local shoot permits, restricted area clearances &amp; government liaisons handled.</p>
               </div>
             </div>
             <div class="logistics-item">
-              <div class="logistics-icon">🎬</div>
+              <div class="logistics-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </div>
               <div>
                 <h5>Local Crew</h5>
                 <p>Native production team with 6+ years of on-ground Kashmir experience.</p>
               </div>
             </div>
             <div class="logistics-item">
-              <div class="logistics-icon">🌦️</div>
+              <div class="logistics-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
+              </div>
               <div>
-                <h5>Weather Intel</h5>
-                <p>Precise seasonal planning for golden hour, snow, and autumn Chinar light.</p>
+                <h5>Seasonal Timing</h5>
+                <p>Precise seasonal planning for golden hour, snow, and autumn light.</p>
               </div>
             </div>
             <div class="logistics-item">
-              <div class="logistics-icon">🚤</div>
+              <div class="logistics-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
               <div>
-                <h5>Dal Lake Access</h5>
-                <p>Exclusive houseboat &amp; shikara shoots with pre-arranged logistics.</p>
+                <h5>Local Access</h5>
+                <p>Exclusive houseboat, heritage &amp; artisan shoots with pre-arranged logistics.</p>
               </div>
             </div>
           </div>
@@ -620,13 +620,13 @@
       <button class="qq-close" id="qq-close" aria-label="Close quick quote">&times;</button>
       
       <div id="qq-form-container">
-        <div class="qq-badge">⚡ 60-Second Estimate</div>
+        <div class="qq-badge">60-Second Estimate</div>
         <h3 class="qq-title">Get a Rough Quote</h3>
         <p class="qq-sub">Tell us what you need. We'll send a ballpark estimate via WhatsApp or email within an hour.</p>
 
         <form id="quick-quote-form" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="933ad90f-33ae-483f-94ea-6c9225ea638f">
-          <input type="hidden" name="subject" value="⚡ Quick Quote Request — Chinar Frames">
+          <input type="hidden" name="subject" value="Quick Quote Request — Chinar Frames">
           <input type="hidden" name="from_name" value="Chinar Frames Web Lead">
           <input type="text" name="website" style="display:none;" tabindex="-1" autocomplete="off">
 
@@ -694,6 +694,7 @@
 
 </body>
 </html>
+
 
 
 

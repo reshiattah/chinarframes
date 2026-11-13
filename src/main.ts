@@ -1,4 +1,4 @@
-import './style.css';
+﻿import './style.css';
 import './modal.css';
 
 // ─── Analytics (Google Analytics) ───
@@ -830,6 +830,55 @@ function initScrollReveals() {
   }
 }
 
+// ─── Dynamic Number Counter Animation ───
+function initAnimatedCounters() {
+  const counterElements = document.querySelectorAll<HTMLElement>('.stat-num, .result-metric');
+  if (!counterElements.length) return;
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            obs.unobserve(el);
+
+            const rawText = el.textContent?.trim() || '';
+            const match = rawText.match(/^([+-]?)([\d.]+)([^\d.]*)$/);
+            if (!match) return;
+
+            const prefix = match[1] || '';
+            const targetVal = parseFloat(match[2]);
+            const suffix = match[3] || '';
+            const isDecimal = match[2].includes('.');
+            const duration = 1400;
+            const startTime = performance.now();
+
+            function update(currentTime: number) {
+              const elapsed = currentTime - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const easeOut = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+              const currentVal = targetVal * easeOut;
+
+              el.textContent = `${prefix}${isDecimal ? currentVal.toFixed(1) : Math.round(currentVal)}${suffix}`;
+
+              if (progress < 1) {
+                requestAnimationFrame(update);
+              } else {
+                el.textContent = rawText;
+              }
+            }
+
+            requestAnimationFrame(update);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    counterElements.forEach((el) => observer.observe(el));
+  }
+}
+
 // ─── Initialize On Page Load ───
 document.addEventListener('DOMContentLoaded', () => {
   // Update copyright year
@@ -847,6 +896,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPackagePrefill();
   initFloatingWidgets();
   initScrollReveals();
+  initAnimatedCounters();
 
   // Attach Book Service buttons on pricing/services pages
   document.querySelectorAll('.book-service-btn').forEach((btn) => {
@@ -858,3 +908,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
