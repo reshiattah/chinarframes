@@ -1679,3 +1679,81 @@ footer {
 .audit-offer strong {
   color: #4ade80;
 }
+/* ═══════════════════════════════════════════════════
+   PREMIUM VISUAL POLISH – Website-first rebrand
+   ════════════════════════════════════════════════════ */
+
+/* Gradient hero tagline — highlights key noun */
+.tagline {
+  background: linear-gradient(135deg, #fff 40%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.15;
+}
+
+/* Bento card: premium glow on hover */
+.bento-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 48px rgba(255, 200, 0, 0.12), 0 2px 12px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 200, 0, 0.3);
+}
+
+/* Pillar number: gold accent */
+.bento-num {
+  color: var(--gold);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+/* Pricing card hover glow */
+.pricing-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.pricing-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px rgba(255, 200, 0, 0.1);
+  border-color: rgba(255, 200, 0, 0.2);
+}
+.pricing-card.featured:hover {
+  box-shadow: 0 16px 56px rgba(255, 200, 0, 0.2);
+  border-color: rgba(255, 200, 0, 0.5);
+}
+
+/* Brand strip: more visible */
+.brand-name {
+  opacity: 0.65;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+.brand-name:hover {
+  opacity: 1;
+  color: var(--gold);
+}
+
+/* Hero overlay: subtle gradient depth */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+}
+
+/* Result card hover */
+.result-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.result-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.5);
+}
