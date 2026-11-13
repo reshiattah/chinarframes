@@ -55,15 +55,7 @@ html {
 }
 
 body {
-  background-color: #070709;
-  background-image:
-    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(255, 200, 0, 0.15) 0%, transparent 65%),
-    radial-gradient(circle 500px at 10% 25%, rgba(249, 115, 22, 0.08) 0%, transparent 70%),
-    radial-gradient(circle 650px at 90% 45%, rgba(59, 130, 246, 0.07) 0%, transparent 70%),
-    radial-gradient(circle 550px at 15% 70%, rgba(255, 200, 0, 0.08) 0%, transparent 65%),
-    radial-gradient(ellipse 80% 50% at 85% 90%, rgba(249, 115, 22, 0.08) 0%, transparent 70%);
-  background-attachment: fixed;
-  background-size: cover;
+  background: #08080a;
   color: var(--white);
   font-family: var(--font);
   line-height: 1.6;
@@ -1861,10 +1853,10 @@ footer {
 
 
 /* ═══════════════════════════════════════════════════
-   ATMOSPHERIC GLASSMORPHISM & TRANSLUCENT BLUR
+   CLEAN SEAMLESS GLASS & UNIFIED BACKGROUND
    ════════════════════════════════════════════════════ */
 
-/* Translucent Glass Cards with deep backdrop blur */
+/* Clean translucent frosted cards — completely seamless on dark background */
 .glass-card,
 .bento-card,
 .result-card,
@@ -1872,11 +1864,11 @@ footer {
 .test-reel-banner,
 .insight-card,
 .step-item {
-  background: rgba(16, 16, 22, 0.6) !important;
-  backdrop-filter: blur(24px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35) !important;
 }
 
 .glass-card:hover,
@@ -1885,48 +1877,39 @@ footer {
 .pricing-card:hover,
 .test-reel-banner:hover,
 .insight-card:hover {
-  background: rgba(22, 22, 30, 0.72) !important;
-  border-color: rgba(255, 200, 0, 0.35) !important;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), 0 0 32px rgba(255, 200, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border-color: rgba(255, 200, 0, 0.3) !important;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 200, 0, 0.08) !important;
 }
 
-/* Sections that used dark surface: make them translucent with blur */
-section[style*="background:var(--surface)"],
-.section-dark-mid {
-  background: rgba(10, 10, 14, 0.5) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+/* Remove all harsh section lines across page */
+section {
+  border-top: none !important;
+  border-bottom: none !important;
 }
 
-/* Seasonal banner & audit offer translucent blur */
+/* Seasonal banner: clean pill without harsh divider lines */
 .seasonal-banner {
-  background: rgba(18, 18, 24, 0.75) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-}
-
-.audit-offer {
-  background: rgba(74, 222, 128, 0.06) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  border: 1px solid rgba(74, 222, 128, 0.25) !important;
+  border: 1px solid rgba(255, 200, 0, 0.25) !important;
+  background: rgba(255, 200, 0, 0.03) !important;
+  border-radius: var(--card-radius) !important;
 }
 
 /* Nav dropdown translucent frosted glass */
 .nav-dropdown {
-  background: rgba(12, 12, 16, 0.85) !important;
-  backdrop-filter: blur(28px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(14, 14, 18, 0.92) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8) !important;
 }
 
-/* Quick Quote Modal glass */
+/* Quick Quote Modal */
 .qq-card {
-  background: rgba(14, 14, 20, 0.88) !important;
-  backdrop-filter: blur(32px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(200%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 200, 0, 0.1) !important;
+  background: rgba(14, 14, 18, 0.95) !important;
+  backdrop-filter: blur(28px) !important;
+  -webkit-backdrop-filter: blur(28px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85) !important;
 }
+
