@@ -118,11 +118,13 @@ function initVideoPlayer() {
     if (video.paused) {
       video.muted = false;
       video.play().catch(() => {});
+      videoWrapper.classList.add('is-playing');
       if (playIcon) playIcon.style.display = 'none';
       if (pauseIcon) pauseIcon.style.display = 'block';
       resetControlsTimeout();
     } else {
       video.pause();
+      videoWrapper.classList.remove('is-playing');
       if (playIcon) playIcon.style.display = 'block';
       if (pauseIcon) pauseIcon.style.display = 'none';
       showControls();
@@ -205,11 +207,13 @@ function initVideoPlayer() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             video.play().then(() => {
+              videoWrapper.classList.add('is-playing');
               if (playIcon) playIcon.style.display = 'none';
               if (pauseIcon) pauseIcon.style.display = 'block';
             }).catch(() => {});
           } else {
             video.pause();
+            videoWrapper.classList.remove('is-playing');
             if (playIcon) playIcon.style.display = 'block';
             if (pauseIcon) pauseIcon.style.display = 'none';
           }
@@ -830,10 +834,112 @@ function initScrollReveals() {
   }
 }
 
+// ─── Interactive Insights Modal ───
+function initInsightsModal() {
+  const insightCards = document.querySelectorAll<HTMLElement>('[data-insight]');
+  if (!insightCards.length) return;
+
+  const articles: Record<string, { tag: string; title: string; points: string[]; ctaText: string; ctaHref: string }> = {
+    'direct-bookings': {
+      tag: 'Hotels & Stays · Direct Bookings',
+      title: 'How Local Kashmir Hotels Cut 18–25% OTA Commissions',
+      points: [
+        'Guests who discover your property on Instagram or Google often search your hotel name before booking. If they only find third-party portals, you lose 18–25% of every room night.',
+        'A fast, mobile-first website with clear room photos, transparent rates, and instant WhatsApp inquiry buttons captures direct reservations in under 30 seconds.',
+        'Pairing Google Maps optimization with direct room inquiry forms typically lifts direct bookings by 35–65% within the first season.'
+      ],
+      ctaText: 'Build a Hotel Website',
+      ctaHref: 'contact.html?package=Website+for+Hotel+/+Houseboat+/+Resort'
+    },
+    'local-seo': {
+      tag: 'Local Shops · Google Maps SEO',
+      title: 'Why Instagram Alone Is Costing Kashmiri Brands Daily Sales',
+      points: [
+        'Instagram posts disappear from feeds in 48 hours and do not rank when tourists or Srinagar residents search Google for Pashmina, clinics, cafes, or stays.',
+        'A structured website linked to your Google Business Profile builds instant credibility and captures high-intent buyers actively searching right now.',
+        'Our websites load under 1 second even on slow Kashmir mobile networks and include direct WhatsApp order/inquiry buttons.'
+      ],
+      ctaText: 'Launch Your Business Website',
+      ctaHref: 'contact.html?package=Website+for+Local+Business+/+Shop'
+    },
+    'social-growth': {
+      tag: 'Social Media · Monthly Growth',
+      title: 'Turning Your Instagram Page Into a 24/7 Sales Channel',
+      points: [
+        'Most local business pages look like personal feeds — missing clear bio positioning, pricing/menu highlights, and a direct booking link.',
+        'Consistent weekly reels showcasing real products, rooms, or behind-the-scenes craft build trust before a customer ever messages you.',
+        'We handle page setup, content editing, captions, and DM-to-WhatsApp inquiry routing so leads never slip through the cracks.'
+      ],
+      ctaText: 'See Social Media Plans',
+      ctaHref: 'pricing.html'
+    }
+  };
+
+  insightCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const key = card.getAttribute('data-insight') || '';
+      const data = articles[key];
+      if (!data) return;
+
+      document.getElementById('insight-modal')?.remove();
+      const modal = document.createElement('div');
+      modal.id = 'insight-modal';
+      modal.className = 'qq-overlay open';
+      modal.innerHTML = `
+        <div class="qq-card" style="max-width:540px;">
+          <button class="qq-close" id="insight-close" aria-label="Close playbook">&times;</button>
+          <div class="qq-badge">${data.tag}</div>
+          <h3 class="qq-title" style="font-size:1.35rem; line-height:1.25; margin-bottom:1.2rem;">${data.title}</h3>
+          <ul style="display:flex; flex-direction:column; gap:0.85rem; margin-bottom:1.8rem; padding:0;">
+            ${data.points.map((pt) => `<li style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6; padding-left:1rem; border-left:2px solid var(--border-gold);">${pt}</li>`).join('')}
+          </ul>
+          <a href="${data.ctaHref}" class="btn btn-glow" style="width:100%; justify-content:center;">${data.ctaText} →</a>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      const close = () => modal.remove();
+      document.getElementById('insight-close')?.addEventListener('click', close);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) close();
+      });
+    });
+  });
+}
+
 // ─── Dynamic Number Counter Animation ───
 function initAnimatedCounters() {
   const counterElements = document.querySelectorAll<HTMLElement>('.stat-num, .result-metric');
   if (!counterElements.length) return;
+
+  const animateEl = (el: HTMLElement) => {
+    const rawText = el.textContent?.trim() || '';
+    const match = rawText.match(/^([+-]?)(\d+(?:\.\d+)?)(.*)$/);
+    if (!match) return;
+
+    const prefix = match[1] || '';
+    const targetVal = parseFloat(match[2]);
+    const suffix = match[3] || '';
+    const isDecimal = match[2].includes('.');
+    const duration = 1200;
+    const startTime = performance.now();
+
+    function update(currentTime: number) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easeOut = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const currentVal = targetVal * easeOut;
+
+      el.textContent = `${prefix}${isDecimal ? currentVal.toFixed(1) : Math.round(currentVal)}${suffix}`;
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        el.textContent = rawText;
+      }
+    }
+
+    requestAnimationFrame(update);
+  };
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -842,38 +948,11 @@ function initAnimatedCounters() {
           if (entry.isIntersecting) {
             const el = entry.target as HTMLElement;
             obs.unobserve(el);
-
-            const rawText = el.textContent?.trim() || '';
-            const match = rawText.match(/^([+-]?)([\d.]+)([^\d.]*)$/);
-            if (!match) return;
-
-            const prefix = match[1] || '';
-            const targetVal = parseFloat(match[2]);
-            const suffix = match[3] || '';
-            const isDecimal = match[2].includes('.');
-            const duration = 1400;
-            const startTime = performance.now();
-
-            function update(currentTime: number) {
-              const elapsed = currentTime - startTime;
-              const progress = Math.min(elapsed / duration, 1);
-              const easeOut = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-              const currentVal = targetVal * easeOut;
-
-              el.textContent = `${prefix}${isDecimal ? currentVal.toFixed(1) : Math.round(currentVal)}${suffix}`;
-
-              if (progress < 1) {
-                requestAnimationFrame(update);
-              } else {
-                el.textContent = rawText;
-              }
-            }
-
-            requestAnimationFrame(update);
+            animateEl(el);
           }
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
     counterElements.forEach((el) => observer.observe(el));
   }
@@ -896,6 +975,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPackagePrefill();
   initFloatingWidgets();
   initScrollReveals();
+  initInsightsModal();
   initAnimatedCounters();
 
   // Attach Book Service buttons on pricing/services pages

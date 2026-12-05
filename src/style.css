@@ -9,9 +9,9 @@
   --gold:          #FFC800;
   --gold-dim:      #A68300;
   --gold-glow:     rgba(255, 200, 0, 0.35);
-  --black:         #000000;
-  --surface:       #080808;
-  --surface-2:     #0d0d0d;
+  --black:         #08080a;
+  --surface:       #0a0a0d;
+  --surface-2:     #101015;
   --white:         #ffffff;
   --muted:         rgba(255,255,255,.65);
   --font:          'Outfit', sans-serif;
@@ -710,9 +710,9 @@ section { position: relative; z-index: 10; }
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 2rem 3rem;
-  opacity: .45;
-  padding: 1.5rem 0;
+  gap: 1.2rem 2.2rem;
+  opacity: .72;
+  padding: 1.2rem 0;
 }
 .brand-name {
   font-weight: 800;
@@ -1033,7 +1033,8 @@ section { position: relative; z-index: 10; }
   transition: opacity .3s;
   background: linear-gradient(to bottom, rgba(0,0,0,.4) 0%, transparent 30%, transparent 70%, rgba(0,0,0,.6) 100%);
 }
-.custom-video-wrapper:hover .video-overlay-controls { opacity: 1; }
+.custom-video-wrapper:hover .video-overlay-controls,
+.custom-video-wrapper:not(.is-playing) .video-overlay-controls { opacity: 1; }
 .controls-top    { display:flex; justify-content:space-between; align-items:center; }
 .controls-center { display:flex; justify-content:center; align-items:center; gap:1.5rem; }
 .controls-bottom { display:flex; align-items:center; gap:.8rem; font-size:.75rem; color:var(--muted); }
@@ -1401,18 +1402,26 @@ footer {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ─── Seasonal Urgency Banner ─── */
+/* ─── Availability Banner ─── */
 .seasonal-banner {
-  background: linear-gradient(135deg, rgba(255, 200, 0, 0.06) 0%, rgba(255, 200, 0, 0.02) 100%);
-  border: 1px solid rgba(255, 200, 0, 0.2);
+  background: rgba(255, 200, 0, 0.035);
+  border: 1px solid rgba(255, 200, 0, 0.22);
   border-radius: var(--card-radius);
-  padding: 1.2rem 1.8rem;
+  padding: 1.15rem 1.6rem;
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin: 2rem auto;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 1.4rem;
+  margin: 1.5rem auto 2rem;
   max-width: var(--max-w);
-  animation: subtlePulse 4s ease-in-out infinite;
+  width: calc(100% - 2.4rem);
+}
+.seasonal-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
 }
 .seasonal-banner .seasonal-dot {
   width: 8px;
@@ -1422,13 +1431,31 @@ footer {
   flex-shrink: 0;
   animation: pulse-dot 2s ease-in-out infinite;
 }
+.seasonal-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  color: #4ade80;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 .seasonal-banner .seasonal-text {
-  font-size: .82rem;
+  font-size: .84rem;
   color: var(--text-secondary);
   line-height: 1.5;
+  flex: 1 1 320px;
 }
 .seasonal-banner .seasonal-text strong {
   color: var(--gold);
+}
+.seasonal-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 @keyframes subtlePulse {
   0%, 100% { border-color: rgba(255, 200, 0, 0.2); }
@@ -1676,87 +1703,42 @@ footer {
   color: #4ade80;
 }
 /* ═══════════════════════════════════════════════════
-   PREMIUM VISUAL POLISH – Website-first rebrand
+   REFINED POLISH, RESPONSIVE PHONE/LAPTOP & GLASS
    ════════════════════════════════════════════════════ */
 
-/* Gradient hero tagline — highlights key noun */
 .tagline {
   background: linear-gradient(135deg, #fff 40%, var(--gold) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+  font-size: clamp(1.35rem, 3.2vw, 2.05rem);
   font-weight: 800;
   letter-spacing: -.03em;
-  line-height: 1.15;
+  line-height: 1.18;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-/* Bento card: premium glow on hover */
-.bento-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-.bento-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 48px rgba(255, 200, 0, 0.12), 0 2px 12px rgba(0, 0, 0, 0.4);
-  border-color: rgba(255, 200, 0, 0.3);
-}
-
-/* Pillar number: gold accent */
 .bento-num {
   color: var(--gold);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   margin-bottom: 0.5rem;
+  opacity: 0.85;
 }
 
-/* Pricing card hover glow */
-.pricing-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-.pricing-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 40px rgba(255, 200, 0, 0.1);
-  border-color: rgba(255, 200, 0, 0.2);
-}
-.pricing-card.featured:hover {
-  box-shadow: 0 16px 56px rgba(255, 200, 0, 0.2);
-  border-color: rgba(255, 200, 0, 0.5);
-}
-
-/* Brand strip: more visible */
-.brand-name {
-  opacity: 0.65;
-  transition: opacity 0.2s ease, color 0.2s ease;
-}
-.brand-name:hover {
-  opacity: 1;
-  color: var(--gold);
-}
-
-/* Hero overlay: subtle gradient depth */
 .hero-overlay {
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(0, 0, 0, 0.35) 50%,
-    rgba(0, 0, 0, 0.72) 100%
+    rgba(8, 8, 10, 0.52) 0%,
+    rgba(8, 8, 10, 0.4) 50%,
+    rgba(8, 8, 10, 0.88) 100%
   );
 }
 
-/* Result card hover */
-.result-card {
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-.result-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.5);
-}
-
-/* ═══════════════════════════════════════════════════
-   HERO BUTTONS & MOBILE RESPONSIVENESS REFINEMENT
-   ════════════════════════════════════════════════════ */
 .hero-cta-group {
   display: flex;
   justify-content: center;
@@ -1765,98 +1747,27 @@ footer {
   margin-top: 2rem;
   position: relative;
   z-index: 10;
+  flex-wrap: wrap;
 }
 
-@media (max-width: 768px) {
-  /* Prevent cluttering the phone viewport */
-  .hero-fullscreen {
-    padding: 5rem 1rem 2rem;
-    min-height: 90svh;
-  }
-  .logo-main {
-    font-size: clamp(2.4rem, 11vw, 3.8rem);
-  }
-  .tagline {
-    font-size: clamp(1.15rem, 5vw, 1.45rem);
-    line-height: 1.25;
-    margin: 0.8rem auto;
-    max-width: 320px;
-  }
-  .hero-sub {
-    font-size: 0.82rem;
-    margin-bottom: 0.8rem;
-  }
-  .hero-cta-group {
-    margin-top: 1.2rem;
-    gap: 0.6rem;
-    width: 100%;
-    max-width: 330px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .hero-cta-group .btn,
-  .hero-cta-group .qq-trigger-btn {
-    flex: 1;
-    padding: 0.75rem 0.8rem;
-    font-size: 0.82rem;
-    text-align: center;
-    justify-content: center;
-    white-space: nowrap;
-  }
-
-  /* Hide duplicate floating WhatsApp button when mobile bottom bar exists */
-  .wa-float {
-    display: none !important;
-  }
-
-  /* Clean sticky bottom bar on mobile */
-  .mobile-quick-bar {
-    bottom: 0.75rem;
-    left: 1rem;
-    right: 1rem;
-    width: auto;
-    max-width: 360px;
-    margin: 0 auto;
-    padding: 0.35rem;
-    background: rgba(12, 12, 14, 0.94);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 999px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
-    z-index: 999;
-  }
-  .mobile-quick-bar a {
-    border-radius: 999px;
-    padding: 0.6rem 0.9rem;
-    font-size: 0.8rem;
-  }
-
-  /* Make sure seasonal banner doesn't take too much space on mobile */
-  .seasonal-banner {
-    padding: 0.8rem 1rem !important;
-    font-size: 0.78rem;
-    gap: 0.5rem;
-  }
+.invoice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
 }
 
-/* Dynamic counter style */
 .stat-num, .result-metric {
   font-variant-numeric: tabular-nums;
-  display: inline-block;
-  transition: transform 0.2s ease;
+}
+.result-card .result-metric {
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  display: block;
 }
 .stat-cell:hover .stat-num {
-  transform: scale(1.08);
   color: var(--gold);
 }
 
-
-/* ═══════════════════════════════════════════════════
-   CLEAN SEAMLESS GLASS & UNIFIED BACKGROUND
-   ════════════════════════════════════════════════════ */
-
-/* Clean translucent frosted cards — completely seamless on dark background */
 .glass-card,
 .bento-card,
 .result-card,
@@ -1867,8 +1778,14 @@ footer {
   background: rgba(255, 255, 255, 0.03) !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.step-item {
+  padding: 1.6rem 1.4rem;
+  border-radius: var(--card-radius);
 }
 
 .glass-card:hover,
@@ -1877,25 +1794,22 @@ footer {
 .pricing-card:hover,
 .test-reel-banner:hover,
 .insight-card:hover {
+  transform: translateY(-3px);
   background: rgba(255, 255, 255, 0.055) !important;
-  border-color: rgba(255, 200, 0, 0.3) !important;
+  border-color: rgba(255, 200, 0, 0.32) !important;
   box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 200, 0, 0.08) !important;
 }
 
-/* Remove all harsh section lines across page */
-section {
+.pricing-card.featured {
+  border-color: rgba(255, 200, 0, 0.45) !important;
+}
+
+section,
+.cta-section {
   border-top: none !important;
   border-bottom: none !important;
 }
 
-/* Seasonal banner: clean pill without harsh divider lines */
-.seasonal-banner {
-  border: 1px solid rgba(255, 200, 0, 0.25) !important;
-  background: rgba(255, 200, 0, 0.03) !important;
-  border-radius: var(--card-radius) !important;
-}
-
-/* Nav dropdown translucent frosted glass */
 .nav-dropdown {
   background: rgba(14, 14, 18, 0.92) !important;
   backdrop-filter: blur(24px) !important;
@@ -1904,12 +1818,122 @@ section {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8) !important;
 }
 
-/* Quick Quote Modal */
 .qq-card {
   background: rgba(14, 14, 18, 0.95) !important;
   backdrop-filter: blur(28px) !important;
   -webkit-backdrop-filter: blur(28px) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85) !important;
+  max-height: 90svh;
+  overflow-y: auto;
 }
 
+@media (max-width: 768px) {
+  .hero-fullscreen {
+    padding: 5.5rem 1.1rem 2.5rem;
+    min-height: 86svh;
+  }
+  .logo-main {
+    font-size: clamp(2.4rem, 11vw, 3.6rem);
+  }
+  .tagline {
+    font-size: clamp(1.15rem, 4.8vw, 1.45rem);
+    line-height: 1.25;
+    margin: 0.75rem auto;
+    max-width: 340px;
+  }
+  .hero-sub {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+  }
+  .verified-pill {
+    font-size: 0.64rem;
+    padding: 0.35rem 0.8rem;
+    line-height: 1.4;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    max-width: 100%;
+  }
+  .hero-cta-group {
+    margin-top: 1.4rem;
+    gap: 0.65rem;
+    width: 100%;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+    flex-direction: column;
+  }
+  .hero-cta-group .btn,
+  .hero-cta-group .qq-trigger-btn {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-size: 0.8rem;
+    justify-content: center;
+  }
+
+  .seasonal-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 1rem auto 1.5rem;
+    padding: 1rem 1.15rem !important;
+    gap: 0.75rem;
+  }
+  .seasonal-banner .seasonal-text {
+    flex: none;
+    font-size: 0.8rem;
+  }
+  .seasonal-actions,
+  .seasonal-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bento-card,
+  .pricing-card,
+  .glass-card {
+    padding: 1.5rem 1.25rem !important;
+  }
+  .stat-cell {
+    padding: 1.35rem 1rem;
+  }
+  .invoice-grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+  .qq-card {
+    padding: 1.6rem 1.25rem !important;
+  }
+
+  .wa-float {
+    display: none !important;
+  }
+
+  footer {
+    padding-bottom: 6.5rem;
+  }
+
+  .mobile-quick-bar {
+    bottom: 0.75rem;
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    max-width: 360px;
+    margin: 0 auto;
+    padding: 0.35rem;
+    background: rgba(12, 12, 16, 0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+    z-index: 999;
+    transform: none;
+  }
+  .mobile-quick-bar a {
+    border-radius: 999px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.78rem;
+  }
+}
