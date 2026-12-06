@@ -229,6 +229,8 @@ function initVideoPlayer() {
 function initPerformanceVideos() {
   const heroVideo = document.getElementById('hero-video') as HTMLVideoElement | null;
   if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.playsInline = true;
     heroVideo.play().catch(() => {});
   }
 
