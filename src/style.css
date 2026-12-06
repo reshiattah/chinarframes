@@ -1779,6 +1779,38 @@ footer {
   color: var(--gold);
 }
 
+/* ─── Responsive Grid & Overflow Safety (All Screens 320px–4K) ─── */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.site-video-bg {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Prevent any grid from overflowing narrow screens */
+.results-strip,
+.insights-grid,
+.pricing-grid,
+.portfolio-grid,
+.logistics-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) !important;
+}
+
+/* Apple-style smooth GPU-composited scroll reveals */
+.fade-in-up {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
 .glass-card,
 .bento-card,
 .result-card,
@@ -1786,12 +1818,39 @@ footer {
 .test-reel-banner,
 .insight-card,
 .step-item {
-  background: rgba(255, 255, 255, 0.03) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
+  background: rgba(16, 16, 22, 0.72) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35) !important;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background 0.35s ease !important;
+}
+
+@media (max-width: 768px) {
+  /* 60fps mobile scroll: avoid heavy per-card backdrop blur over video */
+  .glass-card,
+  .bento-card,
+  .result-card,
+  .pricing-card,
+  .test-reel-banner,
+  .insight-card,
+  .step-item {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(14, 14, 20, 0.82) !important;
+  }
+  .container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .btn,
+  .qq-trigger-btn {
+    white-space: normal;
+    text-align: center;
+  }
+  .test-reel-banner {
+    padding: 1.25rem !important;
+  }
 }
 
 .step-item {
