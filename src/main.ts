@@ -231,7 +231,9 @@ function initPerformanceVideos() {
   if (heroVideo) {
     heroVideo.muted = true;
     heroVideo.playsInline = true;
-    heroVideo.play().catch(() => {});
+    requestAnimationFrame(() => {
+      heroVideo.play().catch(() => {});
+    });
   }
 
   // Preview clips: Only play when scrolled into view, pause when out
