@@ -227,26 +227,9 @@ function initVideoPlayer() {
 
 // ─── Video Performance & Viewport Observers ───
 function initPerformanceVideos() {
-  const isMobile = window.matchMedia('(max-width: 768px)').matches;
-  const heroSection = document.getElementById('hero');
   const heroVideo = document.getElementById('hero-video') as HTMLVideoElement | null;
-
-  // On desktop: Hero video only autoplays when visible in viewport
-  if (heroVideo && heroSection && !isMobile) {
-    if ('IntersectionObserver' in window) {
-      const heroObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            heroVideo.play().catch(() => {});
-          } else {
-            heroVideo.pause();
-          }
-        });
-      }, { threshold: 0.15 });
-      heroObserver.observe(heroSection);
-    } else {
-      heroVideo.play().catch(() => {});
-    }
+  if (heroVideo) {
+    heroVideo.play().catch(() => {});
   }
 
   // Preview clips: Only play when scrolled into view, pause when out
