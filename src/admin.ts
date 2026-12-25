@@ -191,6 +191,18 @@ function sanitizeInput(str: string): string {
     return div.innerHTML;
 }
 
+function escapeHtml(value: unknown): string {
+    return sanitizeInput(String(value ?? ''));
+}
+
+function jsString(value: unknown): string {
+    return String(value ?? '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/\r?\n/g, ' ')
+        .replace(/</g, '\\u003c');
+}
+
 // Login rate limiting
 let loginAttempts = 0;
 let lockoutUntil = 0;
@@ -271,7 +283,7 @@ function initAuth() {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Authenticating...';
 
-        const isValid = username.toLowerCase() === ADMIN_USERNAME.toLowerCase() && inputPassword === ADMIN_PASSWORD;
+        const isValid = username.toLowerCase() === ADMIN_USERNAME.toLowerCase() && inputPassword === password;
 
         if (isValid) {
             loginAttempts = 0;
@@ -1033,10 +1045,9 @@ function renderBookings() {
         if (b.status === 'accepted') statusClass = 'badge-active';
         else if (b.status === 'pending') statusClass = 'badge-category';
 
-        const customBrief = encodeURIComponent(`Hi ${b.name || 'there'}, John here from Chinar Frames. We received your project inquiry for ${b.service}. We reviewed your brief and would love to connect for a quick strategy call!`);
+        const customBrief = encodeURIComponent(`Hi ${b.name || 'there'}, this is Chinar Frames. We received your project inquiry for ${b.service}. We reviewed your brief and would love to connect for a quick strategy call.`);
         const cleanPhone = (b.contact || '').replace(/[^0-9]/g, '');
-        const waTarget = cleanPhone.length >= 10 ? cleanPhone : '917006604612';
-        const waLink = `https://wa.me/${waTarget}?text=${customBrief}`;
+        const waLink = cleanPhone.length >= 10 ? `https://wa.me/${cleanPhone}?text=${customBrief}` : '';
 
         const showAccept = b.status !== 'accepted';
         const showReject = b.status !== 'rejected';
@@ -1045,56 +1056,55 @@ function renderBookings() {
             <div class="order-card ${b.status === 'rejected' ? 'disabled' : ''}">
                 <div class="order-card-header">
                     <div class="order-date-id">
-                        <span class="order-date">${dateStr}</span>
-                        <span class="order-id-label" style="color: #3498db;">LEAD ID: ${b.id}</span>
-                        ${b.source ? `<span style="font-size:0.72rem; padding:0.15rem 0.6rem; border-radius:12px; background:rgba(212,175,55,0.15); color:var(--gold); font-weight:600; margin-left:0.4rem;">${b.source}</span>` : ''}
+                        <span class="order-date">${escapeHtml(dateStr)}</span>
+                        <span class="order-id-label" style="color: #3498db;">LEAD ID: ${escapeHtml(b.id)}</span>
+                        ${b.source ? `<span style="font-size:0.72rem; padding:0.15rem 0.6rem; border-radius:12px; background:rgba(212,175,55,0.15); color:var(--gold); font-weight:600; margin-left:0.4rem;">${escapeHtml(b.source)}</span>` : ''}
                     </div>
-                    <span class="item-badge ${statusClass}">${b.status}</span>
+                    <span class="item-badge ${statusClass}">${escapeHtml(b.status)}</span>
                 </div>
                 <div class="order-card-body">
                     <div class="order-details-col">
                         <div class="order-info-row">
                             <span class="order-info-label">Client Name</span>
-                            <span class="order-info-value">${b.name || 'N/A'}</span>
+                            <span class="order-info-value">${escapeHtml(b.name || 'N/A')}</span>
                         </div>
                         <div class="order-info-row">
                             <span class="order-info-label">Email Address</span>
-                            <span class="order-info-value">${b.email || 'N/A'}</span>
-                            ${b.email ? `<button class="copy-inline-btn" onclick="navigator.clipboard.writeText('${b.email}'); alert('Email Copied!')"><span class="material-symbols-rounded" style="font-size:0.9rem">content_copy</span> copy</button>` : ''}
+                            <span class="order-info-value">${escapeHtml(b.email || 'N/A')}</span>
+                            ${b.email ? `<button class="copy-inline-btn" onclick="navigator.clipboard.writeText('${jsString(b.email)}'); alert('Email Copied!')"><span class="material-symbols-rounded" style="font-size:0.9rem">content_copy</span> copy</button>` : ''}
                         </div>
                         ${b.contact ? `
                         <div class="order-info-row">
                             <span class="order-info-label">Phone / WhatsApp</span>
-                            <span class="order-info-value" style="font-weight:700; color:#4ade80;">${b.contact}</span>
-                            <button class="copy-inline-btn" onclick="navigator.clipboard.writeText('${b.contact}'); alert('Contact Copied!')"><span class="material-symbols-rounded" style="font-size:0.9rem">content_copy</span> copy</button>
+                            <span class="order-info-value" style="font-weight:700; color:#4ade80;">${escapeHtml(b.contact)}</span>
+                            <button class="copy-inline-btn" onclick="navigator.clipboard.writeText('${jsString(b.contact)}'); alert('Contact Copied!')"><span class="material-symbols-rounded" style="font-size:0.9rem">content_copy</span> copy</button>
                         </div>
                         ` : ''}
                         ${b.location ? `
                         <div class="order-info-row">
                             <span class="order-info-label">Location</span>
-                            <span class="order-info-value">${b.location}</span>
+                            <span class="order-info-value">${escapeHtml(b.location)}</span>
                         </div>
                         ` : ''}
                         <div class="order-info-row">
                             <span class="order-info-label">Brand / IG</span>
-                            <span class="order-info-value" style="font-weight:700; color:var(--gold);">${b.brand || 'N/A'}</span>
-                            ${b.brand ? `<button class="copy-inline-btn" onclick="navigator.clipboard.writeText('${b.brand}'); alert('Brand Handle Copied!')"><span class="material-symbols-rounded" style="font-size:0.9rem">content_copy</span> copy</button>` : ''}
+                            <span class="order-info-value" style="font-weight:700; color:var(--gold);">${escapeHtml(b.brand || 'N/A')}</span>
+                            ${b.brand ? `<button class="copy-inline-btn" onclick="navigator.clipboard.writeText('${jsString(b.brand)}'); alert('Brand Handle Copied!')"><span class="material-symbols-rounded" style="font-size:0.9rem">content_copy</span> copy</button>` : ''}
                         </div>
                         <div style="margin-top:0.4rem">
                             <span class="order-info-label" style="display:block; margin-bottom:0.2rem">Creative Brief / Requirements</span>
                             <div class="order-items-box" style="color:#ccc; font-size:0.85rem; line-height:1.4;">
-                                ${b.message || 'No requirements provided.'}
+                                ${escapeHtml(b.message || 'No requirements provided.')}
                             </div>
                         </div>
                     </div>
                     <div class="order-actions-col">
-                        <div class="order-amount-display" style="color: #3498db;">${b.budget || 'Custom'}</div>
-                        <span style="font-size:0.75rem; color:var(--muted); margin-bottom:0.5rem; display:block;">Service: <strong>${b.service}</strong></span>
+                        <div class="order-amount-display" style="color: #3498db;">${escapeHtml(b.budget || 'Custom')}</div>
+                        <span style="font-size:0.75rem; color:var(--muted); margin-bottom:0.5rem; display:block;">Service: <strong>${escapeHtml(b.service)}</strong></span>
                         <div class="order-card-buttons">
                             ${showAccept ? `<button class="btn-admin-primary" onclick="window._adminUpdateBookingStatus('${b.id}', 'accepted')" style="background:var(--green); color:#000;">Accept</button>` : ''}
                             ${showReject ? `<button class="btn-admin-secondary" onclick="window._adminUpdateBookingStatus('${b.id}', 'rejected')" style="color:var(--red); border-color:rgba(231,76,60,0.3); background:var(--red-dim);">Reject</button>` : ''}
-                            <a href="workflow.html?booking=${b.id}" target="_blank" class="btn-admin-secondary" style="display:inline-flex; align-items:center; justify-content:center; background:var(--gold); color:#000; border:none; padding: 0 0.8rem; height:34px; border-radius:4px; text-decoration:none; font-size:0.78rem; font-weight:700;">Workspace</a>
-                            <a href="${waLink}" target="_blank" class="btn-admin-secondary" style="display:inline-flex; align-items:center; justify-content:center; background:#25D366; color:#fff; border:none; padding: 0 0.8rem; height:34px; border-radius:4px; text-decoration:none; font-size:0.78rem; font-weight:700;">WhatsApp</a>
+                            ${waLink ? `<a href="${waLink}" target="_blank" rel="noopener" class="btn-admin-secondary" style="display:inline-flex; align-items:center; justify-content:center; background:#25D366; color:#fff; border:none; padding: 0 0.8rem; height:34px; border-radius:4px; text-decoration:none; font-size:0.78rem; font-weight:700;">WhatsApp</a>` : ''}
                             <button class="btn-admin-secondary btn-delete" onclick="window._adminDeleteBooking('${b.id}')" style="min-width:34px; padding:0; display:flex; align-items:center; justify-content:center;">
                                 <span class="material-symbols-rounded" style="font-size:1.1rem; color:var(--red)">delete</span>
                             </button>

@@ -480,11 +480,15 @@ export function openServiceBookingModal(packageName: string, price: number) {
       w3fData.append('investment', `₹${price.toLocaleString('en-IN')}`);
       w3fData.append('message', message);
 
-      await fetch('https://api.web3forms.com/submit', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
         body: w3fData
       });
+      const result = await response.json().catch(() => ({} as { success?: boolean; message?: string }));
+      if (!response.ok || result.success === false) {
+        throw new Error(result.message || 'Submission failed');
+      }
 
       // Dual-sync: Record booking to Firestore database for Admin Panel
       try {
@@ -525,6 +529,9 @@ function initContactForm() {
 
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+
+    const honeypot = new FormData(contactForm).get('website');
+    if (honeypot) return;
 
     const btn = contactForm.querySelector('button[type="submit"]') as HTMLButtonElement | null;
     const originalText = btn ? btn.innerText : 'Submit Application';
@@ -701,6 +708,48 @@ function initQuickQuoteModal() {
 }
 
 // ─── Package Prefill from Pricing Page ───
+function normLabel(value: string): string {
+  return value.toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+/** Marketing links use names that don't always match the contact dropdown. */
+const PACKAGE_ALIASES: Record<string, string> = {
+  'medium website': 'Business Website',
+  'business website': 'Business Website',
+  'premium website & store': 'Premium Website & App',
+  'premium website & app': 'Premium Website & App',
+  'website for hotel / houseboat / resort': 'Business Website',
+  'website for local business / shop': 'Starter Website',
+  'social page setup': 'Social Media Page Setup',
+  'social media page setup': 'Social Media Page Setup',
+  'social media management': 'Social Media Page Management',
+  'social media page management': 'Social Media Page Management',
+  'social media page setup & management': 'Social Media Page Management',
+  'social growth retainer': 'Social Media Growth Retainer',
+  'social media growth retainer': 'Social Media Growth Retainer',
+  'growth retainer': 'Social Media Growth Retainer',
+  'viral reel production': 'High-End Reel Production',
+  'high-end reel edit': 'High-End Reel Production',
+  'reel production & editing': 'High-End Reel Production',
+  'starter website': 'Starter Website',
+  'cinematic commercial shoot': 'Cinematic Commercial Shoot',
+  'high-end reel production': 'High-End Reel Production',
+};
+
+function matchSelectOption(select: HTMLSelectElement, raw: string): HTMLOptionElement | undefined {
+  const wanted = PACKAGE_ALIASES[normLabel(raw)] || raw;
+  const target = normLabel(wanted);
+  const options = Array.from(select.options).filter((opt) => opt.value.trim());
+
+  return (
+    options.find((opt) => normLabel(opt.value) === target || normLabel(opt.textContent || '') === target) ||
+    options.find((opt) => {
+      const value = normLabel(opt.value);
+      return value.length > 3 && (target.includes(value) || value.includes(target));
+    })
+  );
+}
+
 function initPackagePrefill() {
   const params = new URLSearchParams(window.location.search);
   const packageParam = params.get('package');
@@ -709,66 +758,46 @@ function initPackagePrefill() {
 
   if (!packageParam && !budgetParam && !messageParam) return;
 
-  // Pre-select the service dropdown
   if (packageParam) {
     const serviceSelect = document.getElementById('service') as HTMLSelectElement | null;
-    if (serviceSelect) {
-      const options = Array.from(serviceSelect.options);
-      const match = options.find(opt =>
-        opt.value.toLowerCase() === packageParam.toLowerCase() ||
-        opt.value.toLowerCase().includes(packageParam.toLowerCase()) ||
-        packageParam.toLowerCase().includes(opt.value.toLowerCase())
-      );
-      if (match) {
-        serviceSelect.value = match.value;
-      }
-    }
+    const match = serviceSelect ? matchSelectOption(serviceSelect, packageParam) : undefined;
+    if (serviceSelect && match) serviceSelect.value = match.value;
   }
 
-  // Pre-select budget dropdown
   if (budgetParam) {
     const budgetSelect = document.getElementById('budget') as HTMLSelectElement | null;
     if (budgetSelect) {
       const clean = (s: string) => s.replace(/[\s\u2013\u2014\-+/,$₹]/g, '').toLowerCase();
       const budgetClean = clean(budgetParam);
-      const options = Array.from(budgetSelect.options);
+      const options = Array.from(budgetSelect.options).filter((opt) => opt.value.trim());
 
-      let match = options.find(opt => opt.value.toLowerCase() === budgetParam.toLowerCase());
+      let match = options.find((opt) => opt.value.toLowerCase() === budgetParam.toLowerCase());
+      if (!match) match = options.find((opt) => clean(opt.value) === budgetClean);
       if (!match) {
-        match = options.find(opt => clean(opt.value) === budgetClean);
-      }
-      if (!match) {
-        // Fallback matching by budget range bracket
-        match = options.find(opt => {
+        match = options.find((opt) => {
           const optClean = clean(opt.value);
           if (budgetClean.includes('under') && optClean.includes('under')) return true;
           if ((budgetClean.includes('35k') || budgetClean.includes('40k')) && optClean.includes('40k')) return true;
-          if (budgetClean.includes('80k+') && optClean.includes('80k+')) return true;
+          if (budgetClean.includes('80k') && optClean.includes('80k')) return true;
           if (budgetClean.includes('15k') && optClean.includes('15k') && optClean.includes('40k')) return true;
           return false;
         });
       }
-      if (match) {
-        budgetSelect.value = match.value;
-      }
+      if (match) budgetSelect.value = match.value;
     }
   }
 
-  // Pre-fill message field if provided (e.g. test reel request)
   if (messageParam) {
     const messageField = document.getElementById('message') as HTMLTextAreaElement | null;
-    if (messageField) {
-      messageField.value = messageParam;
-    }
+    if (messageField && !messageField.value) messageField.value = messageParam;
   }
 
-  // Show the prefill notice banner
   const notice = document.getElementById('prefill-notice');
   const noticeText = document.getElementById('prefill-text');
   if (notice && noticeText) {
     const parts: string[] = [];
-    if (packageParam) parts.push(packageParam.replace(/\+/g, ' '));
-    if (budgetParam) parts.push(budgetParam.replace(/\+/g, ' '));
+    if (packageParam) parts.push(packageParam);
+    if (budgetParam) parts.push(budgetParam);
     noticeText.textContent = `Pre-selected: ${parts.join(' · ')}`;
     notice.style.display = 'block';
   }

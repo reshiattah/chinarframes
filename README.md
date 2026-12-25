@@ -1,164 +1,54 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/CHINAR_FRAMES-The_New_Cinema-D4AF37?style=for-the-badge&labelColor=000" alt="Chinar Frames" />
-</p>
+# Chinar Frames
 
-<h1 align="center">🎬 Chinar Frames</h1>
-<p align="center"><strong>The New Cinema — ESTD 2020</strong></p>
-<p align="center"><em>Premium cinematic presets, LUTs, color grading & visual storytelling from the heart of Kashmir.</em></p>
+Websites, social pages, and cinematic content for Kashmiri local brands. Studio in Srinagar.
 
-<p align="center">
-  <a href="https://www.instagram.com/chinar.frames/"><img src="https://img.shields.io/badge/Instagram-chinar.frames-E4405F?style=flat-square&logo=instagram&logoColor=white" /></a>
-  <a href="https://www.facebook.com/profile.php?id=61560358823904"><img src="https://img.shields.io/badge/Facebook-Chinar_Frames-1877F2?style=flat-square&logo=facebook&logoColor=white" /></a>
-  <a href="https://wa.me/917006604612"><img src="https://img.shields.io/badge/WhatsApp-Chat_Now-25D366?style=flat-square&logo=whatsapp&logoColor=white" /></a>
-</p>
+**Live:** https://chinarframes.vercel.app/
 
----
+## Pages
 
-## 🏔️ About
-
-**Chinar Frames** is a cinematic creative studio based in **Srinagar, Kashmir** — one of the most visually stunning places on Earth. Surrounded by the Dal Lake, snow-capped Himalayas, and the iconic Chinar trees that paint Kashmir gold every autumn, we draw our cinematic inspiration from the valley itself.
-
-Founded in **2020**, we set out with a clear mission: bridge the gap between Hollywood-grade color science and accessible digital tools for everyday creators. What started as a passion project in the valleys of Kashmir has grown into a global creator community.
-
-> *"Every frame tells a story. We make sure it's a cinematic one."*
-
----
-
-## 🎯 What We Do
-
-| Service | Description |
+| File | What it is |
 |---|---|
-| 🎨 **Photo Retouching** | Professional color correction & high-end retouching for weddings, portraits, and commercial shoots |
-| 🎬 **Video Color Grading** | Cinematic grading for Premiere Pro & DaVinci Resolve — from reels to full wedding films |
-| 📦 **Premium Presets & LUTs** | Handcrafted Lightroom presets and cinematic LUTs for Log & Rec.709 footage |
-| 🖼️ **Film Grain Overlays** | Real scanned 4K film grain and dust overlays for that authentic analog feel |
-| 🤝 **Brand Collaborations** | Creative partnerships with photographers, filmmakers, and content creators worldwide |
+| `index.html` | Home, case studies, quick quote |
+| `pricing.html` | Website, social, and video packages plus an estimate calculator |
+| `portfolio.html` | Work, filterable by websites vs social |
+| `contact.html` | Project form. Package links pre-select the service and budget |
+| `admin.html` | Private lead inbox. Not linked from the public site |
 
----
+Old shop, services, about, bundle, and freebies URLs redirect in `vercel.json`.
 
-## 🛠️ Tech Stack
+## Stack
 
-This website is built with a modern, performance-first approach:
+Vite, TypeScript, static HTML. Leads go to Web3Forms and, when Firebase env vars are set, to Firestore `service_bookings`.
 
-| Technology | Purpose |
-|---|---|
-| **HTML5** | Semantic structure with accessibility (ARIA) |
-| **CSS3** | Custom design system — dark theme with gold accents, 3D transforms, glassmorphism |
-| **TypeScript** | Interactive 3D wireframe canvas, SPA routing, form handling |
-| **Vite** | Lightning-fast dev server and optimized production builds |
-
-### Key Features
-
-- ⚡ **Single Page Application** — smooth AJAX page transitions with no full reloads
-- 🎨 **3D Wireframe Animation** — interactive canvas background responding to mouse movement
-- 🔒 **Security Hardened** — XSS sanitization, CSP headers, honeypot spam protection, rate-limited forms
-- 📱 **Fully Responsive** — desktop nav morphs into a mobile bottom bar
-- 🛡️ **Admin Panel** — password-protected dashboard with SHA-256 hashed authentication, session timeouts, and full CRUD for products, services, and portfolio
-- 🎭 **Scroll Animations** — intersection observer-driven fade-in effects
-- 🔍 **SEO Optimized** — meta descriptions, Open Graph tags, semantic HTML on every page
-
----
-
-## 📁 Project Structure
-
-```
-chinarframes/
-├── index.html          # Home — full-screen hero with 3D wireframe
-├── shop.html           # Shop — presets, LUTs, overlays, and bundles
-├── services.html       # Services — photo retouching & video grading
-├── portfolio.html      # Portfolio — curated gallery with filters
-├── bundle.html         # Bundle — ultimate creator toolkit deal
-├── contact.html        # Contact — form, WhatsApp, email, socials
-├── freebies.html       # Freebies — free preset & LUT samples
-├── about.html          # About — our story and mission
-├── admin.html          # Admin — protected content management panel
-├── src/
-│   ├── style.css       # Complete design system & responsive styles
-│   ├── main.ts         # 3D canvas, SPA router, security layer
-│   ├── admin.ts        # Admin panel logic with hashed auth
-│   └── admin.css       # Admin panel dark theme styles
-├── vite.config.js      # Multi-page Vite build configuration
-├── package.json
-└── tsconfig.json
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) v18+
-- npm or yarn
-
-### Installation
+## Run locally
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/chinarframes.git
+git clone https://github.com/reshiattah/chinarframes.git
 cd chinarframes
-
-# Install dependencies
 npm install
-
-# Start development server
 npm run dev
 ```
 
-The site will be live at **http://localhost:5173**
+Open http://localhost:5173
 
-### Production Build
+Copy `.env.example` to `.env` and fill in the Firebase web config before expecting the admin lead list to load.
 
 ```bash
 npm run build
 ```
 
-Output will be in the `dist/` directory, ready for deployment.
+## Admin
 
----
+`/admin.html` is a browser-only login. It does not sign into Firebase, so Firestore will refuse the bookings list until a real Firebase Auth user exists and the panel signs in with it. Editing products or pages in the admin only changes that browser's localStorage. It does not change the live HTML.
 
-## 🔐 Admin Panel
+Do not put the admin password in this README or in a commit message. The old password is already in git history. Treat it as public and change it.
 
-Access the admin panel at `/admin.html` to manage all website content:
+## Firestore rules
 
-- **Products** — Add, edit, delete shop items
-- **Services** — Manage grading & retouching offerings
-- **Portfolio** — Curate the gallery
-- **Pages** — Toggle page visibility
-- **Contact** — Update email, WhatsApp, and social links
-- **Settings** — Change brand name, tagline, and admin password
+`firestore.rules` limits public creates on `service_bookings` and `orders`. Deploy them from a machine that is logged into the Firebase project. Pushing this repo does not update Firebase by itself.
 
-> **Default password:** `admin123` (change it immediately after first login)
+## Contact
 
-### Security Features
-- 🔑 SHA-256 password hashing with salt
-- ⏱️ 30-minute session timeout
-- 🚫 Rate-limited login (5 attempts → 30s lockout)
-- 🧹 XSS input sanitization on all fields
-
----
-
-## 📬 Contact
-
-| Channel | Details |
-|---|---|
-| 📧 **Email** | [crecode1@gmail.com](mailto:crecode1@gmail.com) |
-| 💬 **WhatsApp** | [+91 7006604612](https://wa.me/917006604612) |
-| 📸 **Instagram** | [@chinar.frames](https://www.instagram.com/chinar.frames/) |
-| 📘 **Facebook** | [Chinar Frames](https://www.facebook.com/profile.php?id=61560358823904) |
-| 📍 **Location** | Srinagar, Kashmir, India |
-
----
-
-## 📄 License
-
-© 2026 **Chinar Frames**. All rights reserved.
-
-All presets, LUTs, overlays, and digital products are proprietary. The website source code is for personal/portfolio use only. Unauthorized redistribution of digital products is strictly prohibited.
-
----
-
-<p align="center">
-  <strong>Chinar Frames</strong> · The New Cinema · Srinagar, Kashmir 🏔️<br>
-  <sub>Crafted with 🤎 from the valley of Chinars</sub>
-</p>
+- WhatsApp: +91 7006604612
+- Instagram: [@chinar.frames](https://www.instagram.com/chinar.frames/)
+- Srinagar, Kashmir

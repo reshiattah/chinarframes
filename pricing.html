@@ -469,7 +469,7 @@
             <li style="color:var(--gold);"><span style="margin-right:0.35rem;">•</span>Hashtag Strategy &amp; Algorithm
               Optimisation</li>
           </ul>
-          <a href="contact.html?package=Social+Media+Page+Management&budget=₹15k+-+₹40k+/+$200+-+$500"
+          <a href="contact.html?package=Social+Media+Page+Management&budget=Under+₹15k+/+$200"
             class="btn btn-glow" style="width:100%; justify-content:center;">Get Started</a>
         </div>
 
@@ -533,7 +533,7 @@
             <li>Hollywood-Grade Rec.709 Color Science</li>
             <li>On-Location: Srinagar, Dal Lake, Gulmarg, Pahalgam</li>
           </ul>
-          <a href="contact.html?package=Cinematic+Commercial+Shoot&budget=₹40k+-+₹80k+/+$500-$1000" class="btn btn-glow"
+          <a href="contact.html?package=Cinematic+Commercial+Shoot&budget=₹15k+-+₹40k+/+$200+-+$500" class="btn btn-glow"
             style="width:100%; justify-content:center;">Book Production</a>
         </div>
 
@@ -815,7 +815,7 @@
           <p style="font-size:.73rem; color:var(--text-muted); margin-top:1rem;">* Final quote confirmed during strategy
             call. Official B2B invoices with MSME Reg: UDYAM-JK-21-0104817. International pricing available in
             USD/GBP/EUR.</p>
-          <a href="contact.html" class="btn btn-glow"
+          <a href="contact.html" id="invoice-cta" class="btn btn-glow"
             style="width:100%; justify-content:center; margin-top:1.5rem; border-radius:8px;">Book Strategy Call</a>
         </div>
       </div>
@@ -929,6 +929,20 @@
 
       document.getElementById('invoice-lines').innerHTML = lines;
       document.getElementById('invoice-total').textContent = '₹' + total.toLocaleString('en-IN');
+
+      const cta = document.getElementById('invoice-cta');
+      if (cta) {
+        let budget = '₹80k+ / $1000+';
+        if (subtotal < 15000) budget = 'Under ₹15k / $200';
+        else if (subtotal < 40000) budget = '₹15k - ₹40k / $200 - $500';
+        else if (subtotal < 80000) budget = '₹40k - ₹80k / $500 - $1000';
+        const params = new URLSearchParams({
+          package: pkgLabel,
+          budget: budget,
+          message: 'Estimate calculator: ' + pkgLabel + ' — ₹' + total.toLocaleString('en-IN') + ' including 18% GST.'
+        });
+        cta.href = 'contact.html?' + params.toString();
+      }
     }
     recalcInvoice();
 
