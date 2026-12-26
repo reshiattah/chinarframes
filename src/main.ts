@@ -923,57 +923,9 @@ function initInsightsModal() {
   });
 }
 
-// ─── Dynamic Number Counter Animation ───
+// ─── Static Locked Metrics (No fluctuating number animations) ───
 function initAnimatedCounters() {
-  const counterElements = document.querySelectorAll<HTMLElement>('.stat-num, .result-metric');
-  if (!counterElements.length) return;
-
-  const animateEl = (el: HTMLElement) => {
-    const rawText = el.dataset.finalText || el.textContent?.trim() || '';
-    if (!el.dataset.finalText) el.dataset.finalText = rawText;
-    const match = rawText.match(/^([+-]?)(\d+(?:\.\d+)?)(.*)$/);
-    if (!match) return;
-
-    const prefix = match[1] || '';
-    const targetVal = parseFloat(match[2]);
-    const suffix = match[3] || '';
-    const isDecimal = match[2].includes('.');
-    const duration = 900;
-    const startTime = performance.now();
-
-    function update(currentTime: number) {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const easeOut = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      const currentVal = targetVal * easeOut;
-
-      el.textContent = `${prefix}${isDecimal ? currentVal.toFixed(1) : Math.round(currentVal)}${suffix}`;
-
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      } else {
-        el.textContent = rawText;
-      }
-    }
-
-    requestAnimationFrame(update);
-  };
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const el = entry.target as HTMLElement;
-            obs.unobserve(el);
-            animateEl(el);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    counterElements.forEach((el) => observer.observe(el));
-  }
+  // Intentionally kept static so business metrics stay consistent & credible.
 }
 
 // ─── Initialize On Page Load ───
