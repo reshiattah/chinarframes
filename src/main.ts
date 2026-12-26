@@ -228,12 +228,17 @@ function initVideoPlayer() {
 // ─── Video Performance & Viewport Observers ───
 function initPerformanceVideos() {
   const heroVideo = document.getElementById('hero-video') as HTMLVideoElement | null;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (heroVideo) {
-    heroVideo.muted = true;
-    heroVideo.playsInline = true;
-    requestAnimationFrame(() => {
-      heroVideo.play().catch(() => {});
-    });
+    if (prefersReducedMotion) {
+      heroVideo.pause();
+    } else {
+      heroVideo.muted = true;
+      heroVideo.playsInline = true;
+      requestAnimationFrame(() => {
+        heroVideo.play().catch(() => {});
+      });
+    }
   }
 
   // Preview clips: Only observe actual <video> elements

@@ -2052,3 +2052,24 @@ section,
     font-size: 0.78rem;
   }
 }
+
+/* Keep these above the fixed video overlay */
+.seasonal-banner,
+.cta-section {
+  position: relative;
+  z-index: 10;
+}
+
+/* Remove the hard edge under the hero */
+.hero-fullscreen .hero-overlay,
+.hero-fullscreen::after {
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .site-video-bg { display: none; }
+  * { animation: none !important; transition: none !important; }
+  .fade-in-up { opacity: 1; transform: none; }
+}
