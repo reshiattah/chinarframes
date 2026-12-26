@@ -2067,6 +2067,74 @@ section,
   mask-image: linear-gradient(to bottom, #000 65%, transparent);
 }
 
+/* Let the houseboat video show clearly without muddiness */
+.site-video-bg { opacity: 0.6; }
+.hero-fullscreen .hero-overlay {
+  background: radial-gradient(ellipse at center, rgba(8,8,10,.6) 0%, rgba(8,8,10,.3) 70%);
+}
+.hero-fullscreen::after { height: 20%; }
+
+/* Desktop Top Navigation Bar (visible >= 769px; mobile uses ⋮ menu) */
+.desktop-topbar {
+  display: none;
+}
+@media (min-width: 769px) {
+  .desktop-topbar {
+    position: fixed;
+    top: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 950;
+    width: min(calc(100% - 3rem), var(--max-w));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 1.25rem;
+    background: rgba(10, 10, 14, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+  .desktop-topbar-brand {
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    text-transform: lowercase;
+  }
+  .desktop-topbar-links {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+  .desktop-topbar-links a {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    transition: color 0.2s ease;
+  }
+  .desktop-topbar-links a:hover,
+  .desktop-topbar-links a.active {
+    color: var(--gold);
+  }
+  .desktop-topbar-cta {
+    padding: 0.48rem 1.1rem;
+    border-radius: var(--radius-pill);
+    background: var(--gold);
+    color: #000 !important;
+    font-weight: 700 !important;
+  }
+  .desktop-topbar-cta:hover {
+    background: #fff;
+    color: #000 !important;
+  }
+  .dots-menu-btn {
+    display: none;
+  }
+}
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .site-video-bg { display: none; }
