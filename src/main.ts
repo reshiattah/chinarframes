@@ -236,12 +236,13 @@ function initPerformanceVideos() {
     });
   }
 
-  // Preview clips: Only play when scrolled into view, pause when out
-  const previewVideos = document.querySelectorAll<HTMLVideoElement>('.result-video-preview');
+  // Preview clips: Only observe actual <video> elements
+  const previewVideos = document.querySelectorAll<HTMLVideoElement>('video.result-video-preview');
   if (previewVideos.length > 0 && 'IntersectionObserver' in window) {
     const previewObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const vid = entry.target as HTMLVideoElement;
+        if (typeof vid.play !== 'function' || typeof vid.pause !== 'function') return;
         if (entry.isIntersecting) {
           vid.play().catch(() => {});
         } else {
@@ -928,7 +929,8 @@ function initAnimatedCounters() {
   if (!counterElements.length) return;
 
   const animateEl = (el: HTMLElement) => {
-    const rawText = el.textContent?.trim() || '';
+    const rawText = el.dataset.finalText || el.textContent?.trim() || '';
+    if (!el.dataset.finalText) el.dataset.finalText = rawText;
     const match = rawText.match(/^([+-]?)(\d+(?:\.\d+)?)(.*)$/);
     if (!match) return;
 
@@ -936,7 +938,7 @@ function initAnimatedCounters() {
     const targetVal = parseFloat(match[2]);
     const suffix = match[3] || '';
     const isDecimal = match[2].includes('.');
-    const duration = 1200;
+    const duration = 900;
     const startTime = performance.now();
 
     function update(currentTime: number) {
