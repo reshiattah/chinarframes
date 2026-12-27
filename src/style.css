@@ -988,9 +988,45 @@ section { position: relative; z-index: 10; }
 .pricing-features li { font-size:.85rem; color:var(--text-secondary); display:flex; align-items:flex-start; gap:.6rem; }
 .pricing-features li::before { content:'✓'; color:var(--gold); font-weight:700; font-size:.85rem; flex-shrink:0; margin-top:.1rem; }
 
-/* ─── Contact Form ─── */
-.contact-form-wrap { max-width: 680px; margin: 0 auto; }
-.form-group { margin-bottom: 1.4rem; }
+input, select, textarea { font-size: 16px !important; }
+
+/* ─── Touch Targets & Responsive Polish ─── */
+.filter-btn, .tab-btn { min-height: 44px; padding: 0.5rem 1rem; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.nav-link, .nav-dropdown-footer a, .control-btn { min-height: 44px; }
+footer a, footer .social-links a { padding: 0.5rem; display: inline-block; min-height: 44px; }
+
+/* ─── Quick Quote Modal ─── */
+.qq-overlay {
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+}
+.qq-card {
+  background: rgba(16, 16, 22, 0.95);
+  backdrop-filter: blur(16px);
+  width: min(92vw, 420px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 2rem;
+  border-radius: var(--card-radius);
+  position: relative;
+}
+.qq-close {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+/* ─── Scroll Cue for Pricing Tabs ─── */
+.tab-bar {
+  mask-image: linear-gradient(to right, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, black 90%, transparent 100%);
+}
 .form-label {
   display: block;
   font-size: .74rem;
