@@ -1,0 +1,40 @@
+name: Daily Uptime Check
+
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  uptime-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check site uptime and response time
+        run: |
+          set -euo pipefail
+          START=$(date +%s%3N)
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://chinarframes.vercel.app)
+          END=$(date +%s%3N)
+          RT=$((END - START))
+          IST=$(TZ='Asia/Kolkata' date '+%Y-%m-%d %H:%M:%S')
+          if [ "$HTTP_CODE" = "200" ]; then
+            STATUS="✅ UP"
+          else
+            STATUS="❌ DOWN ($HTTP_CODE)"
+          fi
+          echo "| $IST | $STATUS | ${RT}ms |" >> STATUS.md
+
+      - name: Commit and push
+        run: |
+          git config user.name "reshiattah"
+          git config user.email "blackhorse0.edu@gmail.com"
+          git add STATUS.md
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: daily uptime check $(TZ='Asia/Kolkata' date '+%Y-%m-%d')"
+          git push
