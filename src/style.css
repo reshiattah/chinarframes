@@ -967,7 +967,7 @@ section { position: relative; z-index: 10; }
   color: var(--gold);
   margin-bottom: .8rem;
 }
-.pricing-name { font-size: 1.4rem; font-weight: 800; margin-bottom: .4rem; }
+.pricing-name { font-size: 1.4rem; font-weight: 800; margin-bottom: .4rem; min-height: 3.4rem; line-height: 1.2; }
 .pricing-desc { font-size: .85rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6; }
 .pricing-price {
   font-size: clamp(2rem, 4vw, 2.8rem);
@@ -977,6 +977,12 @@ section { position: relative; z-index: 10; }
   margin-bottom: .2rem;
 }
 .pricing-price span { font-size: .9rem; color: var(--text-muted); font-weight: 400; }
+#invoice-pkg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23FFC800' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.6rem;
+}
 .pricing-divider { height:1px; background:var(--border); margin: 1.5rem 0; }
 .pricing-features { list-style:none; display:flex; flex-direction:column; gap:.75rem; flex:1; margin-bottom:2rem; }
 .pricing-features li { font-size:.85rem; color:var(--text-secondary); display:flex; align-items:flex-start; gap:.6rem; }
@@ -2101,10 +2107,12 @@ section,
     align-items: center;
     justify-content: space-between;
     padding: 0.65rem 1.25rem;
-    background: rgba(10, 10, 14, 0.72);
+    background: rgba(10, 10, 14, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: var(--radius-pill);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
   .desktop-topbar-brand {
     font-weight: 800;
