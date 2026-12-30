@@ -1,8 +1,8 @@
-# Chinar Frames
+﻿# Chinar Frames
 
 Websites, social pages, and cinematic content for Kashmiri local brands. Studio in Srinagar.
 
-**Live:** https://chinarframes.vercel.app/
+**Live:** https://www.chinarframes.com/
 
 ## Pages
 
@@ -52,3 +52,4 @@ Do not put the admin password in this README or in a commit message. The old pas
 - WhatsApp: +91 7006604612
 - Instagram: [@chinar.frames](https://www.instagram.com/chinar.frames/)
 - Srinagar, Kashmir
+

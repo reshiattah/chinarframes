@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
+      "destination": "https://www.chinarframes.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/services(.*)",
       "destination": "/",
       "permanent": true

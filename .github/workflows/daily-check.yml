@@ -1,4 +1,4 @@
-name: Daily Uptime Check
+﻿name: Daily Uptime Check
 
 on:
   schedule:
@@ -19,14 +19,14 @@ jobs:
         run: |
           set -euo pipefail
           START=$(date +%s%3N)
-          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://chinarframes.vercel.app)
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://www.chinarframes.com)
           END=$(date +%s%3N)
           RT=$((END - START))
           IST=$(TZ='Asia/Kolkata' date '+%Y-%m-%d %H:%M:%S')
           if [ "$HTTP_CODE" = "200" ]; then
-            STATUS="✅ UP"
+            STATUS="âœ… UP"
           else
-            STATUS="❌ DOWN ($HTTP_CODE)"
+            STATUS="âŒ DOWN ($HTTP_CODE)"
           fi
           echo "| $IST | $STATUS | ${RT}ms |" >> STATUS.md
 
@@ -38,3 +38,4 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "chore: daily uptime check $(TZ='Asia/Kolkata' date '+%Y-%m-%d')"
           git push
+
