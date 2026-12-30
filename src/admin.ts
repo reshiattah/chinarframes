@@ -1,7 +1,7 @@
 import './admin.css';
 import { db } from './firebase';
 import { collection, getDocs, doc, updateDoc, deleteDoc, query, orderBy } from 'firebase/firestore';
-import { signOut } from 'firebase/auth';
+import { signOut, signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from './firebase';
 
 // ════════════════════════════════════════════
@@ -174,7 +174,6 @@ const DEFAULT_SETTINGS: SiteSettings = {
     footer: '© 2026 Chinar Frames. The New Cinema.',
 };
 
-const ADMIN_USERNAME = 'adminatcf';
 const ADMIN_PASSWORD = '331633';
 
 // ─── Security Helpers ───
@@ -276,39 +275,38 @@ function initAuth() {
             return;
         }
 
-        const username = ($('#login-email') as HTMLInputElement).value.trim();
+        const email = ($('#login-email') as HTMLInputElement).value.trim();
         const inputPassword = ($('#login-password') as HTMLInputElement).value;
 
         const submitBtn = $('#login-form button[type="submit"]') as HTMLButtonElement;
         submitBtn.disabled = true;
         submitBtn.textContent = 'Authenticating...';
 
-        const isValid = username.toLowerCase() === ADMIN_USERNAME.toLowerCase() && inputPassword === password;
-
-        if (isValid) {
-            loginAttempts = 0;
-            sessionStorage.setItem('cf_auth', 'true');
-            hide($('#login-screen'));
-            show($('#admin-dashboard'));
-            $('#login-error').textContent = '';
-            refreshAll();
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Login';
-            ($('#login-password') as HTMLInputElement).value = '';
-            return;
-        }
-
-        loginAttempts++;
-        if (loginAttempts >= MAX_ATTEMPTS) {
-            lockoutUntil = Date.now() + LOCKOUT_MS;
-            loginAttempts = 0;
-            $('#login-error').textContent = `Account locked. Try again in 30s.`;
-        } else {
-            $('#login-error').textContent = 'Invalid username or password.';
-        }
-        
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Login';
+        // Firebase Auth handles credential verification and lockout server-side.
+        signInWithEmailAndPassword(auth, email, inputPassword)
+            .then(() => {
+                loginAttempts = 0;
+                sessionStorage.setItem('cf_auth', 'true');
+                hide($('#login-screen'));
+                show($('#admin-dashboard'));
+                $('#login-error').textContent = '';
+                refreshAll();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Login';
+                ($('#login-password') as HTMLInputElement).value = '';
+            })
+            .catch(() => {
+                loginAttempts++;
+                if (loginAttempts >= MAX_ATTEMPTS) {
+                    lockoutUntil = Date.now() + LOCKOUT_MS;
+                    loginAttempts = 0;
+                    $('#login-error').textContent = `Too many attempts. Try again in 30s.`;
+                } else {
+                    $('#login-error').textContent = 'Invalid email or password.';
+                }
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Login';
+            });
     });
 
     $('#logout-btn').addEventListener('click', (e) => {
