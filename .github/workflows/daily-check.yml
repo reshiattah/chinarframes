@@ -3,13 +3,13 @@
 on:
   schedule:
     # Run 3 times daily at 3:30, 11:30, and 19:30 IST (every 8 hours)
-    - cron: '30 3 * * *'
-    - cron: '30 11 * * *'
-    - cron: '30 19 * * *'
+    - cron: '0 22 * * *'
+    - cron: '0 6 * * *'
+    - cron: '0 14 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
@@ -24,7 +24,8 @@ jobs:
         run: |
           set -euo pipefail
           START=$(date +%s%3N)
-          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://www.chinarframes.com)
+          HTTP_CODE=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 30 https://www.chinarframes.com || true)
+          HTTP_CODE=${HTTP_CODE:-000}
           END=$(date +%s%3N)
           RT=$((END - START))
           IST=$(TZ='Asia/Kolkata' date '+%Y-%m-%d %H:%M:%S')
@@ -36,19 +37,6 @@ jobs:
           echo "## $IST | $STATUS | ${RT}ms" >> STATUS.md
           echo "status=$STATUS" >> $GITHUB_OUTPUT
           echo "response_ms=$RT" >> $GITHUB_OUTPUT
-
-      - name: Commit and push daily status (only if DOWN)
-        if: steps.check.outputs.status == '❌ DOWN'
-        run: |
-          git config user.name "reshiattah"
-          git config user.email "blackhorse0.edu@gmail.com"
-          git add STATUS.md
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
-          git commit -m "chore: daily uptime check - $(TZ='Asia/Kolkata' date '+%Y-%m-%d %H:%M:%S')"
-          git push
 
       - name: Always commit status log (even if UP)
         if: always()
